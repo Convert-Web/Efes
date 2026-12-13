@@ -3,4 +3,4 @@ Allow: /
 Disallow: /404.html
 Disallow: /outils/
 
-Sitemap: https://convert-web.github.io/Efes/sitemap.xml
+Sitemap: https://efes.convertweb.fr/sitemap.xml

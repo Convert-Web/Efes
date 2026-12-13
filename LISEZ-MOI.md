@@ -1,7 +1,7 @@
 # Otantik Efes · site internet
 
 Site du restaurant turc Otantik Efes, 88 rue Jean Jaurès, 77130 Montereau-Fault-Yonne.
-Site statique (HTML, CSS, JavaScript sans dépendance), hébergé sur GitHub Pages : https://convert-web.github.io/Efes/
+Site statique (HTML, CSS, JavaScript sans dépendance), hébergé sur GitHub Pages : https://efes.convertweb.fr/ (fichier `CNAME`, réglé dans Settings → Pages → Custom domain). L'ancienne adresse https://convert-web.github.io/Efes/ renvoie automatiquement vers la nouvelle. Pour changer d'adresse, remplacer `https://efes.convertweb.fr/` dans toutes les pages `.html`, `sitemap.xml` et `robots.txt` ; la page `404.html` garde `<base href="/">`.
 
 ## Modifier la carte, les prix ou les horaires
 
