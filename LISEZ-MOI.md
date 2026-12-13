@@ -11,7 +11,7 @@ Tout se fait dans `js/donnees.js` :
 - **Produits** : `prix` = prix seul ; `menu` = prix « avec frites » (sandwichs) ; `option: 'sauces'` = sauce obligatoire au choix ; `photo` = photo d'illustration.
 - **Listes** : sauces, boissons et suppléments (fromage 0,50 €, œuf 1,00 €) sont en haut du fichier.
 
-Après une modification, changer `?v=20261110b` dans les 5 fichiers HTML pour forcer la mise à jour chez les visiteurs.
+Après une modification, changer `?v=20261213a` dans les 5 fichiers HTML pour forcer la mise à jour chez les visiteurs.
 
 ## Comment le client commande
 
