@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
-Disallow: /outils/
 
 Sitemap: https://efes.convertweb.fr/sitemap.xml
