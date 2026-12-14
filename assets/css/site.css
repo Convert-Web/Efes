@@ -1197,6 +1197,7 @@ body { background: var(--creme); }
 }
 .rayon-titre::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: var(--trait); }
 .rayon-titre:first-child { margin-top: 6px; }
+.rayon-accroche { grid-column: 1 / -1; margin: -2px 0 6px; color: var(--gris); font-size: .86rem; line-height: 1.4; }
 /* Ordinateur : les boutons des rayons restent aussi collés en haut pendant qu'on parcourt la carte */
 @media (min-width: 1024px) {
   .filtres {
