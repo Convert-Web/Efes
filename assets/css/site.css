@@ -1227,3 +1227,13 @@ fieldset.invalide legend { color: var(--rouge-fonce); }
   .bj-boutons { justify-content: center; }
 }
 .rayon-titre { font-weight: 800; color: var(--rouge-fonce); }
+
+/* ---------- Aperçu avant signature (à retirer à la signature du gérant) ----------
+   Bandeau discret en haut de chaque page ; sur l'accueil il reste fixe et pousse l'en-tête vers le bas. */
+.apercu-bandeau { position: relative; z-index: 50; background: var(--noir); color: #fff; font-size: .8rem; line-height: 1.3; text-align: center; padding: 7px 16px; }
+.apercu-bandeau a { color: inherit; font-weight: 700; text-underline-offset: 2px; }
+html.avec-apercu { --haut-securite: calc(env(safe-area-inset-top, 0px) + 44px); }
+html.avec-apercu .apercu-bandeau { position: fixed; top: 0; left: 0; right: 0; height: calc(env(safe-area-inset-top, 0px) + 44px); padding: env(safe-area-inset-top, 0px) 16px 0; display: flex; align-items: center; justify-content: center; }
+html.avec-apercu dialog { --haut-securite: env(safe-area-inset-top, 0px); }
+.apercu-panier { margin: 0; font-size: .9rem; text-align: center; }
+.apercu-mention { background: #fff; border-left: 4px solid var(--rouge); padding: 12px 14px; border-radius: 6px; }
