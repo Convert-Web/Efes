@@ -89,14 +89,14 @@ button { cursor: pointer; }
 .btn-noir small { font-size: .75rem; font-weight: 500; opacity: .8; }
 .btn-noir svg { width: 26px; height: 26px; }
 .btn-petit { min-height: 44px; padding: 0 1.2em; font-size: .78rem; }
-.btn-whatsapp { --bg: #1aa260; --bd: #1aa260; box-shadow: 0 10px 20px -10px rgba(26,162,96,.8); }
+.btn-whatsapp { --bg: #0f7d48; --bd: #0f7d48; box-shadow: 0 10px 20px -10px rgba(26,162,96,.8); }
 .btn-plein { width: 100%; }
 @media (hover: hover) {
   .btn:hover { --bg: var(--rouge-fonce); --bd: var(--rouge-fonce); transform: translateY(-2px); }
   .btn-blanc:hover { --bg: var(--jaune); --bd: var(--jaune); --fg: var(--noir); }
   .btn-contour:hover { --bg: var(--blanc); --bd: var(--blanc); --fg: var(--rouge); }
   .btn-noir:hover { --bg: #000; --bd: #000; }
-  .btn-whatsapp:hover { --bg: #138a50; --bd: #138a50; }
+  .btn-whatsapp:hover { --bg: #0c6a3c; --bd: #0c6a3c; }
 }
 
 .rond {
@@ -1187,3 +1187,42 @@ body { background: var(--creme); }
 .tableau-defilant:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 /* Très petits téléphones : le logo se réduit à « Efes » pour laisser la place au statut ouvert/fermé */
 @media (max-width: 374px) { .entete .logo-le { display: none; } }
+
+/* ---------- Parcours de commande simplifié (déc. 2026) ---------- */
+/* Carte affichée rayon par rayon, chaque rayon avec son titre */
+.rayon-titre {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 26px 0 4px;
+  font-family: var(--f-titre); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--rouge);
+  scroll-margin-top: 68px; /* s'ajoute au scroll-padding-top de la page (en-tête) : place pour la barre des rayons */
+}
+.rayon-titre::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: var(--trait); }
+.rayon-titre:first-child { margin-top: 6px; }
+/* Ordinateur : les boutons des rayons restent aussi collés en haut pendant qu'on parcourt la carte */
+@media (min-width: 1024px) {
+  .filtres {
+    position: sticky; top: calc(var(--entete) + var(--haut-securite)); flex-wrap: nowrap; justify-content: safe center; overflow-x: auto;
+    margin-inline: calc(var(--gauche) * -1); padding: 10px var(--gauche); margin-bottom: 8px;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .rayon-titre { font-size: 2.6rem; margin-top: 40px; }
+}
+/* Fiche : champ « Autre » sous les boutons, erreur sur un groupe de boutons */
+.saisie-autre { margin-top: 10px; }
+fieldset.invalide legend { color: var(--rouge-fonce); }
+/* Panier en étapes numérotées */
+.etape-panier, .commande .etape-panier {
+  display: flex; align-items: center; gap: 10px; margin: 2px 0 12px;
+  font-family: var(--f); font-size: 1rem; font-weight: 800; line-height: 1.2; color: var(--noir); text-transform: none; letter-spacing: 0;
+}
+.etape-panier span {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--rouge); color: var(--blanc); font-size: .86rem; font-weight: 800;
+}
+/* Bandeau « Commandez en 2 minutes » : texte seul, sans maquette de téléphone */
+@media (min-width: 860px) {
+  .bj-wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .bj-texte { justify-items: center; text-align: center; max-width: 720px; margin-inline: auto; }
+  .bj-texte p { margin-inline: auto; }
+  .bj-boutons { justify-content: center; }
+}
+.rayon-titre { font-weight: 800; color: var(--rouge-fonce); }
