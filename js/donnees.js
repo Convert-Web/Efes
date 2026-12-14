@@ -1,14 +1,14 @@
 /* =====================================================================
-   OTANTIK EFES · Réglages du restaurant + carte
+   RESTAURANT EFES · Réglages du restaurant + carte
    C'est le seul fichier à modifier au quotidien (prix, horaires, plats).
-   Carte et prix recopiés du flyer du restaurant.
+   Carte et prix recopiés de la carte papier du restaurant.
    ===================================================================== */
 
 window.EFES = {
 
   /* ---------- Réglages ---------- */
   reglages: {
-    nom: 'Otantik Efes',
+    nom: 'Efes',
     adresse: '88 rue Jean Jaurès',
     codePostal: '77130',
     ville: 'Montereau-Fault-Yonne',
@@ -16,7 +16,8 @@ window.EFES = {
     telephoneIntl: '+33164700366',
     /* Numéro MOBILE qui reçoit les commandes sur WhatsApp (format international, sans +), ex. '33612345678'.
        Vide = pas de WhatsApp : le client voit sa commande à l'écran et appelle le restaurant pour la passer. */
-    whatsapp: '33763676191',        // numéro de démonstration (ConvertWEB) : mettre le mobile du restaurant à la signature
+    /* ▼▼▼ LA SEULE LIGNE À CHANGER À LA SIGNATURE : le mobile WhatsApp du restaurant (ex. 06 12 34 56 78 → '33612345678') ▼▼▼ */
+    whatsapp: '33763676191',
     email: null,                      // ['nom', 'domaine.fr'] : écrit en deux morceaux contre les robots de spam
     uberEats: '',
     googleMaps: 'https://www.google.com/maps/search/?api=1&query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne',
@@ -58,10 +59,10 @@ window.EFES = {
   categories: [
     { id: 'assiettes',       nom: 'Assiettes',          photo: 'p:assiette-mixte', accroche: 'Salade, tomates, oignons, frites et blé cassé, avec la sauce de votre choix.' },
     { id: 'sandwichs',       nom: 'Sandwichs',          photo: 'p:kebab',          accroche: 'Avec ou sans frites, sauce au choix.', supplements: true },
-    { id: 'salades-pizzas',  nom: 'Pizzas turques',     photo: 'p:pizza-turque',   accroche: 'La pizza turque et la salade composée.' },
+    { id: 'salades-pizzas',  nom: 'Salades et pizzas',  photo: 'p:pizza-turque',   accroche: 'La pizza turque et la salade composée.' },
     { id: 'accompagnements', nom: 'Accompagnements',    photo: 'frites',           accroche: 'À ajouter à votre commande.' },
     { id: 'desserts',        nom: 'Desserts',           photo: 'sans-photo',       accroche: 'Pour finir en douceur.' },
-    { id: 'boissons',        nom: 'Boissons',           photo: 'p:coca',           accroche: 'Canettes 33 cl bien fraîches.' },
+    { id: 'boissons',        nom: 'Boissons',           photo: 'p:coca',           accroche: 'Canettes 33 cl au choix.' },
   ],
 
   /* ---------- Produits ----------
@@ -120,6 +121,19 @@ window.EFES = {
     { id: 'doner',         formule: 'menu', surtitre: 'Le classique turc',          titre: 'Sandwich Döner kebab',   accent: 'Döner kebab', texte: 'Döner veau et dinde, salade, tomates, oignons. Avec frites et la sauce de votre choix.' },
     { id: 'pizza-turque',  formule: 'seul', surtitre: 'Pâte fine et épices',        titre: 'Pizza turque',           accent: 'turque', texte: 'La vraie pizza turque, à garnir de döner et de frites si vous avez faim.' },
     { id: 'assiette-mixte',formule: 'seul', surtitre: 'Pour les grosses faims',     titre: 'Assiette Mixte',         accent: 'Mixte',  texte: 'Brochette de poulet, merguez, côtelette d’agneau et döner.' },
+  ],
+
+  /* Bières : affichées pour information, servies au restaurant uniquement (pas de vente en ligne ni à emporter :
+     il faudrait une licence à emporter, le contrôle de l'âge et, après 22 h, le permis de vente de nuit).
+     Liste vide = le bloc disparaît. Prix recopiés de la carte papier. */
+  bieres: [
+    { nom: 'Heineken', volume: '25 cl', prix: 2.50 },
+    { nom: '1664', volume: '25 cl', prix: 2.50 },
+    { nom: 'Kronenbourg', volume: '25 cl', prix: 2.00 },
+    { nom: 'Efes', volume: 'bière turque, 33 cl', prix: 3.00 },
+    { nom: 'Bavaria 8.6', volume: '50 cl', prix: 3.00 },
+    { nom: 'Desperados', volume: '33 cl', prix: 3.50 },
+    { nom: 'Smirnoff', volume: '', prix: 3.50 },
   ],
 
   /* Plats mis en avant (bloc « Les préférés ») */

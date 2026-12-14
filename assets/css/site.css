@@ -1048,3 +1048,142 @@ p, blockquote, q, h1, h2, h3 { hanging-punctuation: first; }
   .horaires td:last-child { white-space: nowrap; }
   .infos-boutons { grid-template-columns: 1fr; }
 }
+
+/* =====================================================================
+   THÈME « CARTE DU RESTAURANT EFES » : velours bordeaux, filets et titres
+   dorés, « Efes » en écriture calligraphiée, titres à empattements,
+   carreaux ottomans en filigrane, liste à points de conduite comme sur la
+   carte papier du restaurant.
+   ===================================================================== */
+:root {
+  --rouge: #8a1c3a;
+  --rouge-vif: #a3274a;
+  --rouge-fonce: #5c0f24;
+  --jaune: #e6bc63;
+  --jaune-fonce: #c99a3c;
+  --or: #e6bc63;
+  --or-clair: #f3d999;
+  --creme: #f8f1e4;
+  --creme-2: #f1e2c8;
+  --gris: #6c5a58;
+  --f-titre: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --f-script: 'Playball', 'Brush Script MT', cursive;
+  --velours: radial-gradient(130% 100% at 70% 20%, #a12a4a 0%, #7e1833 45%, #4e0b1d 100%);
+  --carreaux: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e6bc63' stroke-opacity='.13' stroke-width='1.4'%3E%3Cpath d='M0 48C18 40 30 30 48 0C66 30 78 40 96 48C78 56 66 66 48 96C30 66 18 56 0 48Z'/%3E%3Cpath d='M48 22c6 8 12 14 22 26c-10 12-16 18-22 26c-6-8-12-14-22-26c10-12 16-18 22-26Z'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='3' fill='%23e6bc63' fill-opacity='.16'/%3E%3C/svg%3E");
+  --ombre: 0 14px 34px -14px rgba(78, 11, 29, .3);
+}
+
+/* Fond crème, comme le papier */
+body { background: var(--creme); }
+.fond-creme { background: #f2e7d4; }
+.rayons, .etapes, .faq { background: var(--creme); }
+.carte { background: var(--creme); }
+
+/* En-tête et bandeau du haut : velours bordeaux à carreaux dorés */
+.entete.plein { background: rgba(94, 15, 37, .96); }
+.hero { background: var(--carreaux), radial-gradient(55% 42% at var(--soleil-x) var(--soleil-y), rgba(230, 188, 99, .22) 0%, rgba(230, 188, 99, 0) 70%), var(--velours); }
+.hero-rayons { background: repeating-conic-gradient(from 0deg, rgba(243, 217, 153, .06) 0deg 7deg, rgba(255, 255, 255, 0) 7deg 18deg); }
+.dune-1 { fill: rgba(40, 4, 14, .35); }
+.dune-2 { fill: var(--creme); }
+
+/* Logo façon carte : « Restaurant » en petites capitales, « Efes » calligraphié en or */
+.logo-nom { font-family: var(--f-titre); font-weight: 700; gap: .3em; align-items: baseline; }
+.logo-le { font-family: var(--f-titre); color: var(--or-clair); font-size: .52em; letter-spacing: .16em; text-transform: uppercase; }
+.logo-mot { font-family: var(--f-script); color: var(--or); font-size: 1.7em; letter-spacing: 0; font-weight: 400; text-shadow: 0 2px 0 rgba(40, 4, 14, .55); }
+
+/* Titres à empattements, surtitres calligraphiés */
+.diapo-sur { font-family: var(--f-script); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.2rem; background: none; border: 0; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--or-clair); }
+.diapo-sur svg { display: none; }
+.diapo h2 { font-family: var(--f-titre); font-weight: 800; text-transform: none; letter-spacing: -.005em; line-height: 1.02; font-size: clamp(2.3rem, 11vw, 3rem); text-shadow: 0 8px 30px rgba(40, 0, 10, .45); }
+@media (min-width: 768px) { .diapo h1, .diapo h2 { font-size: clamp(3.2rem, 6.2vw, 4.8rem); } }
+.diapo h2 .accent { font-family: var(--f-script); font-weight: 400; color: var(--or); background: none; padding: 0 .06em 0 0; }
+.titre-carte { font-family: var(--f-titre); font-weight: 800; font-size: 2.5rem; color: var(--rouge-fonce); }
+.titre-carte em { font-family: var(--f-script); font-weight: 400; color: var(--rouge); font-size: 1.12em; }
+@media (min-width: 768px) { .titre-carte { font-size: clamp(3rem, 5vw, 3.8rem); } }
+.duo-titre, .faq-tete h2 { font-family: var(--f-titre); font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--rouge-fonce); font-size: 1.9rem; line-height: 1.05; }
+.etapes-titre { font-family: var(--f-titre); font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--rouge-fonce); font-size: 1.3rem; }
+.offre h3 { font-family: var(--f-titre); font-weight: 800; text-transform: none; letter-spacing: 0; font-size: 1.4rem; line-height: 1.05; color: var(--rouge-fonce); }
+.offre-rouge h3 { color: var(--blanc); }
+.offre-rouge { background: var(--carreaux), var(--velours); }
+.offre-rouge .offre-prix { color: var(--or); }
+.offre-rond-jaune { background: #f3dfb0; }
+@media (min-width: 768px) { .offre h3 { font-size: 1.6rem; } }
+
+/* Fiches de la carte : nom à empattements, prix sur filet doré */
+.plat h3 { font-family: var(--f-titre); font-weight: 700; font-size: 1.12rem; color: var(--rouge-fonce); line-height: 1.15; }
+.plat-prix strong { color: var(--rouge); }
+.fiche-corps h2 { font-family: var(--f-titre); font-weight: 800; color: var(--rouge-fonce); }
+.panier-tete h2 { font-family: var(--f-titre); font-weight: 800; }
+.badge-prix::before { background: var(--or); }
+.badge-prix strong { color: var(--rouge-fonce); }
+.badge-prix small { color: var(--rouge-fonce); }
+.etape-num { background: var(--rouge); box-shadow: 0 0 0 3px rgba(230, 188, 99, .55); }
+
+/* Bandeau commande : bordeaux et or (au lieu du jaune) */
+.bandeau-jaune { background: var(--carreaux), var(--velours); color: var(--blanc); }
+.bandeau-jaune .bj-texte h2 { font-family: var(--f-titre); font-weight: 800; color: var(--or); letter-spacing: 0; }
+.bandeau-jaune .bj-texte p { color: rgba(255, 255, 255, .88); }
+.bandeau-jaune .btn-noir { --bg: var(--or); --bd: var(--or); --fg: var(--rouge-fonce); }
+.bandeau-jaune .lien-sobre { color: var(--blanc); }
+.bj-deco i { border-color: rgba(230, 188, 99, .08); }
+.pied-rouge { background: var(--carreaux), var(--velours); }
+
+/* ---------- « Nos assiettes » : la carte papier, avec ses points de conduite ---------- */
+.carte-efes { position: relative; overflow: hidden; color: var(--blanc); padding: 56px 0 48px; margin-top: 28px; background: var(--carreaux), var(--velours); }
+.carte-efes::before, .carte-efes::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, transparent, var(--or) 20%, var(--or) 80%, transparent); opacity: .7; }
+.carte-efes::before { top: 14px; } .carte-efes::after { bottom: 14px; }
+.ce-grille { position: relative; display: grid; gap: 26px; }
+.ce-sur { margin: 0; font-family: var(--f-script); font-size: 1.5rem; color: var(--or-clair); line-height: 1; }
+.carte-efes h2 { margin: 2px 0 10px; font-family: var(--f-titre); font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--or); letter-spacing: .02em; text-transform: uppercase; }
+.ce-intro { margin: 0 0 12px; max-width: 52ch; font-size: .92rem; line-height: 1.5; color: rgba(255, 255, 255, .92); }
+.ce-sauces { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ce-sauces li { font-size: .78rem; font-weight: 600; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(243, 217, 153, .45); color: var(--or-clair); }
+.ce-liste { list-style: none; margin: 0; padding: 0; display: grid; }
+.ce-liste button {
+  width: 100%; min-height: 46px; display: flex; align-items: baseline; gap: 8px; padding: 10px 4px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .07);
+  background: none; color: var(--blanc); text-align: left; font: inherit; cursor: pointer; border-radius: 6px; transition: background .2s ease;
+}
+.ce-nom { font-family: var(--f-titre); font-weight: 700; font-size: 1.08rem; line-height: 1.25; min-width: 0; }
+.ce-nom small { font-family: var(--f); font-weight: 500; font-size: .74rem; color: rgba(255, 255, 255, .78); }
+.ce-liste i, .bieres-liste i { flex: 1 1 18px; min-width: 18px; border-bottom: 2px dotted rgba(243, 217, 153, .5); transform: translateY(-4px); }
+.ce-liste b { flex: none; font-weight: 800; font-size: 1rem; color: var(--or); }
+@media (hover: hover) { .ce-liste button:hover { background: rgba(255, 255, 255, .07); } }
+.ce-liste button:focus-visible { outline: 3px solid var(--or); outline-offset: 1px; }
+.ce-visuel { display: none; }
+@media (min-width: 900px) {
+  .carte-efes { padding: 84px 0 76px; }
+  .ce-grille { grid-template-columns: 1.15fr .85fr; align-items: center; column-gap: 56px; }
+  .carte-efes h2 { font-size: 3.6rem; }
+  .ce-visuel { display: grid; justify-items: center; gap: 14px; text-align: center; }
+  .ce-visuel img { width: 100%; max-width: 440px; height: auto; filter: drop-shadow(0 30px 28px rgba(30, 0, 8, .55)); }
+  .ce-horaires { margin: 0; font-family: var(--f-titre); font-weight: 800; font-size: 1.6rem; line-height: 1.15; color: var(--blanc); }
+}
+
+/* ---------- Bières : information seulement (servies au restaurant) ---------- */
+.bieres { padding: 30px 0 6px; background: var(--creme); }
+.bieres-boite { max-width: 760px; margin-inline: auto; border: 1.5px solid #d9c29a; border-radius: var(--r); padding: 20px; background: #fbf6ec; }
+.bieres-tete h2 { margin: 0; font-family: var(--f-titre); font-weight: 800; font-size: 1.5rem; color: var(--rouge-fonce); }
+.bieres-tete p { margin: 4px 0 10px; font-size: .84rem; color: var(--gris); font-weight: 500; }
+.bieres-liste { list-style: none; margin: 0; padding: 0; display: grid; column-gap: 32px; }
+.bieres-liste li { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; font-size: .92rem; }
+.bieres-liste span { font-weight: 600; }
+.bieres-liste small { font-weight: 500; color: var(--gris); }
+.bieres-liste i { border-bottom-color: rgba(138, 28, 58, .3); }
+.bieres-liste b { color: var(--rouge); font-weight: 800; }
+.bieres-loi { margin: 12px 0 0; font-size: .78rem; font-weight: 600; color: var(--noir); }
+@media (min-width: 640px) { .bieres-liste { grid-template-columns: 1fr 1fr; } .bieres-boite { padding: 24px 28px; } }
+
+/* Finitions du thème */
+::selection { background: var(--or); color: var(--rouge-fonce); }
+.diapo-visuel img { filter: drop-shadow(0 22px 18px rgba(30, 0, 8, .55)); }
+.hero .soleil { box-shadow: 0 0 0 14px rgba(230, 188, 99, .14), 0 0 0 30px rgba(230, 188, 99, .07), 0 30px 60px -20px rgba(30, 0, 8, .6); }
+@media (min-width: 768px) { .hero .soleil { box-shadow: 0 0 0 26px rgba(230, 188, 99, .12), 0 0 0 56px rgba(230, 188, 99, .06), 0 50px 90px -30px rgba(30, 0, 8, .65); } }
+.bandeau-jaune .telephone { color: var(--noir); }
+/* Chiffres alignés (Playfair dessine des chiffres « elzéviriens » par défaut : 11h ressemblerait à IIh) */
+.diapo h2, .titre-carte, .duo-titre, .faq-tete h2, .etapes-titre, .offre h3, .plat h3, .fiche-corps h2, .ce-nom, .carte-efes h2, .ce-horaires, .bieres-tete h2, .bandeau-jaune .bj-texte h2, .logo-nom { font-variant-numeric: lining-nums; }
+/* Tableau des pages légales : défile dans son cadre sur petit écran au lieu d'élargir la page */
+.tableau-defilant { overflow-x: auto; margin: 12px 0; }
+.tableau-defilant table { margin: 0; min-width: 480px; }
+.tableau-defilant:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+/* Très petits téléphones : le logo se réduit à « Efes » pour laisser la place au statut ouvert/fermé */
+@media (max-width: 374px) { .entete .logo-le { display: none; } }
