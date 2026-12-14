@@ -1,5 +1,5 @@
 /* =====================================================================
-   OTANTIK EFES · Moteur du site
+   RESTAURANT EFES · Moteur du site
    Diaporama, rayons, carte, fiche produit, panier, commande WhatsApp
    ou par téléphone, horaires. Aucune dépendance, aucun cookie : le panier reste dans le
    navigateur.
@@ -335,6 +335,15 @@
   function majPrixAffiches() {
     $$('[data-prix-de]').forEach(el => { const p = parId[el.dataset.prixDe]; if (p) el.textContent = euros(prixDe(p, el.dataset.formulePrix)); });
   }
+
+  /* Bières : liste d'information (servies au restaurant, pas de commande en ligne) */
+  function rendreBieres() {
+    const bloc = $('[data-bieres-bloc]'); if (!bloc) return;
+    const liste = T.bieres || [];
+    bloc.hidden = !liste.length;
+    bloc.querySelector('[data-bieres]').innerHTML = liste.map(b => `<li><span>${echap(b.nom)}${b.volume ? ` <small>(${echap(b.volume)})</small>` : ''}</span><i aria-hidden="true"></i><b>${euros(b.prix)}</b></li>`).join('');
+  }
+  rendreBieres();
 
   /* ---------- Fiche produit ---------- */
   const fiche = $('#fiche');

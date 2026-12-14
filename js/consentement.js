@@ -1,5 +1,5 @@
 /* =====================================================================
-   OTANTIK EFES · Consentement, mesure d'audience, e-mail protégé
+   RESTAURANT EFES · Consentement, mesure d'audience, e-mail protégé
    Chargé sur toutes les pages.
    - Bannière : « Accepter » et « Refuser » ont le même poids (recommandation
      CNIL). Le choix est gardé 6 mois dans le navigateur (pas de cookie).
