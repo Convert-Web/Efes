@@ -12,6 +12,7 @@
   const OPTIONS = T.options || {};
   const SUPPS = T.supplements || [];
   const R = T.reglages;
+  const apercu = !!R.apercu && !/[?&]essai\b/.test(location.search);
   const parWhatsApp = !!R.whatsapp;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -639,6 +640,12 @@
       <p class="petit-texte">Pas de WhatsApp ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a></p>`
       : `<button class="btn btn-plein" type="button" data-envoyer>${icone('tel')}Commander par téléphone</button>
       <p class="petit-texte">Votre commande s’affiche, prête à lire : vous appelez le ${R.telephone} et vous payez au comptoir.</p>`}`;
+    /* APERÇU : tant que le gérant n'a pas signé, pas de commande en ligne, seulement par téléphone
+       (sauf avec ?essai dans l'adresse, pour la démonstration au gérant) */
+    if (apercu) pied.innerHTML = `
+      <div class="total"><span>Total</span><strong class="prix">${euros(totalPanier())}</strong></div>
+      <p class="apercu-panier">Ce site est un aperçu : la commande en ligne n’est pas encore ouverte. Pour commander, appelez le <b>${R.telephone}</b>.</p>
+      <a class="btn btn-plein" href="tel:${R.telephoneIntl}">${icone('tel')}Commander par téléphone</a>`;
   }
 
   /* Panier → menu en un geste : le client choisit juste sa boisson */

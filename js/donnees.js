@@ -35,6 +35,7 @@ window.EFES = {
     },
     delaiPreparation: 15,             // minutes, pour le premier créneau de retrait proposé
     diviseurPrix: 1,
+    apercu: true,                     // APERÇU avant signature : bandeau + commande par téléphone seulement. À la signature : false.
 
     /* Mesure d'audience GoatCounter (gratuite, sans cookie). Vide = aucune mesure. */
     analytics: { goatcounter: '' },
