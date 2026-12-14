@@ -259,7 +259,7 @@
     if (enSections()) {
       $('[data-carte]').innerHTML = T.categories.map(c => {
         const plats = T.produits.filter(p => p.cat === c.id);
-        return plats.length ? `<h3 class="rayon-titre" id="rayon-${c.id}" data-section="${c.id}">${echap(c.nom)}</h3>${plats.map(cartePlat).join('')}` : '';
+        return plats.length ? `<h3 class="rayon-titre" id="rayon-${c.id}" data-section="${c.id}">${echap(c.nom)}</h3>${c.accroche ? `<p class="rayon-accroche">${echap(c.accroche)}</p>` : ''}${plats.map(cartePlat).join('')}` : '';
       }).join('');
       $('[data-vide]').hidden = true;
       plus.hidden = true;
