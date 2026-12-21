@@ -134,18 +134,15 @@
       const p = parId[d.id];
       return `<div class="diapo${i === 0 ? ' active' : ''}" id="diapo-${i}" role="tabpanel" aria-roledescription="diapositive" aria-label="${i + 1} sur ${diapos.length}"${i ? ' aria-hidden="true"' : ''}>
         <div class="diapo-texte">
-          <span class="diapo-sur">${icone('etincelle')}${echap(d.surtitre)}</span>
+          <span class="diapo-sur">${echap(d.surtitre)}</span>
           <h2>${titreDiapo(d)}</h2>
           <p>${echap(d.texte)}</p>
-          <button class="btn btn-faim btn-hero" type="button" data-plat="${p.id}" data-formule="${d.formule}"${i ? ' tabindex="-1"' : ''}>Commander${icone('droite')}</button>
+          <button class="btn btn-faim btn-hero" type="button" data-plat="${p.id}" data-formule="${d.formule}"${i ? ' tabindex="-1"' : ''}>Commander</button>
         </div>
         <div class="diapo-visuel">
           <span class="soleil" aria-hidden="true"></span>
           ${detour(detourPlat(p), { alt: p.nom, lazy: i > 0, sizes: '(min-width: 768px) 560px, 300px' })}
           <div class="badge-prix"><small>${d.formule === 'menu' ? 'Le menu' : 'Seulement'}</small><strong>${prixBadge(prixDe(p, d.formule))}</strong></div>
-          <svg class="etincelle e1" aria-hidden="true"><use href="#i-etincelle"/></svg>
-          <svg class="etincelle e2" aria-hidden="true"><use href="#i-etincelle"/></svg>
-          <svg class="etincelle e3" aria-hidden="true"><use href="#i-etincelle"/></svg>
         </div>
       </div>`;
     }).join('');
@@ -355,7 +352,7 @@
       <span class="fav-img">${detour(detourPlat(p), { alt: '', sizes: '64px' })}</span>
       <span class="fav-texte">
         <b>${echap(p.nom)}</b>
-        <span class="fav-note">${icone('etoile')}${p.avis ? `${p.avis[0]} % recommandé · ${p.avis[1]} avis` : echap(p.desc || '')}</span>
+        <span class="fav-note">${p.avis ? `${icone('etoile')}${p.avis[0]} % recommandé · ${p.avis[1]} avis` : echap(p.desc || '')}</span>
         <span class="fav-prix prix">${euros(prixDe(p))}${p.menu ? ` · ${F.court} ${euros(prixDe(p, 'menu'))}` : ''}</span>
       </span>
       <button class="btn-ajouter" type="button" data-plat="${p.id}" aria-label="Ajouter au panier : ${echap(p.nom)}">${icone('plus')}<span>Ajouter</span></button>
@@ -637,7 +634,7 @@
       ${economie() > 0 ? `<p class="economie">${icone('check')}Vous économisez <b>${euros(economie())}</b> par rapport à la livraison Uber Eats</p>` : ''}
       ${parWhatsApp ? `<button class="btn btn-whatsapp btn-plein" type="button" data-envoyer>${icone('whatsapp')}Envoyer ma commande</button>
       <p class="petit-texte">WhatsApp s’ouvre avec votre commande déjà écrite : il suffit d’appuyer sur <b>Envoyer</b>. Vous payez au comptoir.</p>
-      <p class="petit-texte">Pas de WhatsApp ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a></p>`
+      <p class="petit-texte">Vous n’avez pas WhatsApp ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a></p>`
       : `<button class="btn btn-plein" type="button" data-envoyer>${icone('tel')}Commander par téléphone</button>
       <p class="petit-texte">Votre commande s’affiche, prête à lire : vous appelez le ${R.telephone} et vous payez au comptoir.</p>`}`;
     /* APERÇU : tant que le gérant n'a pas signé, pas de commande en ligne, seulement par téléphone
