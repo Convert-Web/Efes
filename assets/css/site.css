@@ -193,29 +193,17 @@ button { cursor: pointer; }
 .nav-panier.plein .prix { color: var(--rouge); }
 @media (min-width: 1024px) { .nav-basse { display: none; } }
 
-/* ---------- Hero rouge : soleil du désert, rayons, dunes ---------- */
+/* ---------- Haut de page : le plat sur un disque, sans halo ni décor ---------- */
 .hero {
   --soleil-x: 50%; --soleil-y: calc(var(--entete) + var(--haut-securite) + 100px); /* en px : ne bouge pas si la hauteur du bandeau change */
   position: relative; overflow: hidden; color: var(--blanc); isolation: isolate;
   background:
-    radial-gradient(60% 45% at var(--soleil-x) var(--soleil-y), rgba(210,70,110,.5) 0%, rgba(200,50,90,0) 70%),
     radial-gradient(140% 100% at 70% 30%, #f3352a 0%, var(--rouge) 42%, #a8070f 100%);
   padding: calc(var(--entete) + var(--haut-securite) + 2px) 0 64px;
 }
 .hero-deco { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-/* rayons de soleil (façon enseigne de fast-food), très discrets */
-.hero-rayons {
-  position: absolute; left: var(--soleil-x); top: var(--soleil-y); width: 170vmax; height: 170vmax; translate: -50% -50%; will-change: rotate;
-  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.075) 0deg 7deg, rgba(255,255,255,0) 7deg 18deg);
-  -webkit-mask-image: radial-gradient(closest-side, #000 8%, transparent 62%); mask-image: radial-gradient(closest-side, #000 10%, transparent 92%);
-  animation: tourne 120s linear 1.5s infinite;
-}
-@keyframes tourne { to { rotate: 360deg; } }
 .hero-grain { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); opacity: .1; }
 .hero > .wrap { position: relative; z-index: 1; }
-.hero-dunes { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 46px; z-index: 0; display: block; }
-.dune-1 { fill: rgba(110, 0, 8, .35); }
-.dune-2 { fill: var(--blanc); }
 
 .diapos { position: relative; display: grid; min-height: 460px; }
 .diapo {
@@ -246,8 +234,6 @@ button { cursor: pointer; }
 }
 .diapo p { margin: 0; max-width: 40ch; font-size: .92rem; line-height: 1.5; color: rgba(255,255,255,.92); }
 .btn-hero { min-height: 54px; padding: 0 22px 0 28px; font-size: .95rem; margin-top: 4px; box-shadow: 0 16px 30px -14px rgba(60,0,0,.75), inset 0 -3px 0 rgba(0,0,0,.12); }
-.btn-hero svg { width: 18px; height: 18px; transition: transform .2s ease; }
-@media (hover: hover) { .btn-hero:hover svg { transform: translateX(3px); } }
 
 .diapo-visuel { position: relative; min-width: 0; display: grid; place-items: center; order: -1; height: 196px; }
 .diapo-visuel > * { grid-area: 1 / 1; }
@@ -282,11 +268,6 @@ button { cursor: pointer; }
 .badge-prix small { font-size: .75rem; font-weight: 800; color: var(--noir); line-height: 1.1; }
 .badge-prix strong { font-size: 1.45rem; font-weight: 900; line-height: 1; letter-spacing: -.04em; color: var(--rouge); }
 .badge-prix strong sup { font-size: .45em; vertical-align: super; margin-left: 1px; }
-.etincelle { position: absolute; color: var(--jaune); width: 16px; height: 16px; animation: scintille 2.6s ease-in-out infinite; }
-.etincelle.e1 { left: 6%; top: 10%; }
-.etincelle.e2 { right: 24%; bottom: 6%; width: 11px; height: 11px; animation-delay: .9s; color: var(--blanc); }
-.etincelle.e3 { left: 20%; bottom: 14%; width: 10px; height: 10px; animation-delay: 1.6s; }
-@keyframes scintille { 0%, 100% { scale: .6; opacity: .5; } 50% { scale: 1.1; opacity: 1; } }
 .fleche-deco { display: none; }
 
 /* points : la barre jaune avance pendant l'affichage du plat */
@@ -306,7 +287,6 @@ button { cursor: pointer; }
 
 @media (min-width: 768px) {
   .hero { --soleil-x: 72%; --soleil-y: calc(var(--entete) + var(--haut-securite) + 249px); padding: calc(var(--entete) + var(--haut-securite) + 24px) 0 96px; }
-  .hero-dunes { height: 80px; }
   .diapos { min-height: 450px; }
   .diapo { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 24px; }
   .diapo-texte { gap: 18px; }
@@ -321,20 +301,11 @@ button { cursor: pointer; }
   .badge-prix { right: 3%; top: 4%; width: 134px; height: 134px; }
   .badge-prix small { font-size: .8rem; }
   .badge-prix strong { font-size: 2.35rem; }
-  .etincelle { width: 26px; height: 26px; }
-  .etincelle.e1 { left: 4%; top: 14%; }
-  .etincelle.e2 { right: 12%; bottom: 12%; width: 18px; height: 18px; }
-  .etincelle.e3 { left: 14%; bottom: 22%; width: 14px; height: 14px; }
   .hero-commandes { margin-top: 10px; }
 }
 
 /* ---------- Barre des rayons ---------- */
 .rayons { position: relative; background: var(--blanc); box-shadow: 0 16px 30px -24px rgba(0,0,0,.25); z-index: 2; }
-.pilule {
-  position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
-  background: var(--jaune); color: var(--noir); font-weight: 800; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase;
-  padding: 9px 26px; border-radius: 999px; box-shadow: 0 8px 18px -8px rgba(217,162,43,.8); white-space: nowrap;
-}
 .rayons-wrap { display: flex; align-items: center; gap: 6px; padding-block: 26px 10px; }
 .rayons-liste {
   display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; flex: 1; min-width: 0; scroll-behavior: smooth;
@@ -864,17 +835,10 @@ dialog::backdrop { background: rgba(29, 10, 10, .6); backdrop-filter: blur(3px);
 
 .etapes { background: var(--blanc); border-top: 1px solid var(--gris-clair); padding-block: 18px 20px; }
 .etapes-titre { margin: 0 0 12px; text-align: center; font-weight: 800; font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; }
-.etapes-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.etapes-liste li { display: grid; justify-items: center; gap: 6px; text-align: center; font-size: .8rem; line-height: 1.3; color: var(--gris); }
-.etapes-liste b { display: block; color: var(--noir); font-size: .9rem; }
-.etape-num { width: 34px; height: 34px; border-radius: 50%; background: var(--rouge); color: var(--blanc); font-weight: 900; display: grid; place-items: center; font-size: .95rem; }
 @media (min-width: 768px) {
   .etapes { padding-block: 26px; }
   .etapes .wrap { display: flex; align-items: center; justify-content: center; gap: 40px; }
   .etapes-titre { margin: 0; font-size: 1rem; }
-  .etapes-liste { display: flex; gap: 32px; }
-  .etapes-liste li { display: flex; align-items: center; gap: 10px; text-align: left; font-size: .9rem; }
-  .etapes-liste b { display: inline; }
 }
 
 /* Sur mobile, un seul bouton par plat : « Ajouter » en pleine largeur */
@@ -1081,10 +1045,7 @@ body { background: var(--creme); }
 
 /* En-tête et bandeau du haut : velours bordeaux à carreaux dorés */
 .entete.plein { background: rgba(94, 15, 37, .96); }
-.hero { background: var(--carreaux), radial-gradient(55% 42% at var(--soleil-x) var(--soleil-y), rgba(230, 188, 99, .22) 0%, rgba(230, 188, 99, 0) 70%), var(--velours); }
-.hero-rayons { background: repeating-conic-gradient(from 0deg, rgba(243, 217, 153, .06) 0deg 7deg, rgba(255, 255, 255, 0) 7deg 18deg); }
-.dune-1 { fill: rgba(40, 4, 14, .35); }
-.dune-2 { fill: var(--creme); }
+.hero { background: var(--carreaux), var(--velours); }
 
 /* Logo façon carte : « Restaurant » en petites capitales, « Efes » calligraphié en or */
 .logo-nom { font-family: var(--f-titre); font-weight: 700; gap: .3em; align-items: baseline; }
@@ -1117,7 +1078,6 @@ body { background: var(--creme); }
 .badge-prix::before { background: var(--or); }
 .badge-prix strong { color: var(--rouge-fonce); }
 .badge-prix small { color: var(--rouge-fonce); }
-.etape-num { background: var(--rouge); box-shadow: 0 0 0 3px rgba(230, 188, 99, .55); }
 
 /* Bandeau commande : bordeaux et or (au lieu du jaune) */
 .bandeau-jaune { background: var(--carreaux), var(--velours); color: var(--blanc); }
@@ -1237,3 +1197,28 @@ html.avec-apercu .apercu-bandeau { position: fixed; top: 0; left: 0; right: 0; h
 html.avec-apercu dialog { --haut-securite: env(safe-area-inset-top, 0px); }
 .apercu-panier { margin: 0; font-size: .9rem; text-align: center; }
 .apercu-mention { background: #fff; border-left: 4px solid var(--rouge); padding: 12px 14px; border-radius: 6px; }
+
+/* =====================================================================
+   Plus « fait main », moins « fait par une IA » (21/12/2026)
+   Ni étincelles, ni halo, ni rayons qui tournent, ni vague décorative,
+   ni pastilles partout, ni petites capitales espacées, ni flèche sur
+   les boutons. L'écriture manuscrite et les lettres usées restent.
+   ===================================================================== */
+/* Fond clair neutre au lieu du crème */
+:root { --creme: #f5f5f3; --creme-2: #ebebe8; }
+.fond-creme { background: #eeeeeb; }
+/* Le disque derrière le plat : à plat, sans anneaux lumineux */
+.hero .soleil { background: var(--jaune); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .45); }
+@media (min-width: 768px) { .hero .soleil { box-shadow: 0 50px 90px -34px rgba(0, 0, 0, .5); } }
+/* Ouvert ou fermé : du texte, sans point vert ni pastille */
+.statut, .entete .statut { background: none; border: 0; padding: 0; gap: 0; }
+.statut::before { content: none; }
+/* Sous le plat : une ligne d'infos au lieu de trois pastilles */
+.hero .rassure { gap: 6px 20px; }
+.hero .rassure li { padding: 0; background: none; border: 0; border-radius: 0; }
+/* Texte normal au lieu des petites capitales espacées */
+.btn, .btn-faim, .nav a, .rayon span, .offre p, .offre-lien, .badge, .pied-titre, .champ legend, .champ > label, .commande h3, .suggestions h3, .total, .avis-carte .nom, .ligne-nom { text-transform: none; letter-spacing: normal; }
+/* Comment commander : une phrase, pas trois ronds numérotés */
+.etapes .wrap { display: block; text-align: center; }
+.etapes-titre { margin: 0 0 4px; }
+.etapes-texte { margin: 0 auto; max-width: 46em; font-size: .92rem; line-height: 1.5; color: var(--gris); }
