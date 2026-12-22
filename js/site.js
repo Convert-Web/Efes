@@ -45,13 +45,15 @@
   /* Dimensions (version 420 px) de chaque plat détouré, pour réserver la place avant le chargement */
   const DIMS = {"assiette":[420,171],"frites":[414,420],"kebab":[420,225],"pide":[420,420],"sans-photo":[420,419]};
   /* Photos propres à chaque plat (assets/img/plats/<id>-420.webp…) : utilisées en priorité */
-  const PLATS = {"agneau":[420,205],"americain":[420,265],"assiette-classique":[420,301],"assiette-mixte":[420,270],"cheese":[420,306],"chicken-curry":[420,218],"coca":[229,420],"kebab":[420,223],"kefta":[420,219],"panini-viande":[420,223],"paprika":[420,202],"pizza-turque":[420,270],"salade-mixte":[420,308]};
+  const PLATS = {"agneau":[420,205],"americain":[420,265],"assiette-classique":[420,301],"assiette-mixte":[420,270],"cheese":[420,306],"chicken-curry":[420,218],"coca":[229,420],"kebab":[420,223],"kefta":[420,219],"panini-viande":[420,223],"paprika":[420,202],"pizza-turque":[420,270],"salade-mixte":[420,308],"assiette-cotelettes":[420,299],"assiette-kofte":[420,302],"assiette-adana":[420,286],"assiette-poulet":[420,289],"assiette-agneau":[420,286],"assiette-merguez":[420,310],"assiette-chika":[420,289],"assiette-escalope":[420,305],"assiette-steak":[420,286],"assiette-ailes":[420,286],"ble":[420,229],"baklava":[420,238],"merguez":[420,212],"mixte":[420,295]};
+  /* Plats du grand bandeau : une version 1200 px en plus, pour les grands écrans très fins (MacBook, iMac) */
+  const GRANDES = new Set(['assiette-mixte', 'kebab', 'pizza-turque']);
   function detour(cle, { alt = '', lazy = true, cls = '', sizes = '(min-width: 768px) 240px, 45vw' } = {}) {
     const c = detourDe(cle);
     const plat = c.startsWith('p:') ? c.slice(2) : null;
     const base = plat ? `assets/img/plats/${plat}` : `assets/img/cut/${c}`;
     const [w, h] = (plat ? PLATS[plat] : DIMS[c]) || [420, 420];
-    return `<img class="${cls}" src="${base}-420.webp" srcset="${base}-160.webp 160w, ${base}-420.webp 420w, ${base}-600.webp 600w, ${base}-840.webp 840w" sizes="${sizes}" width="${w}" height="${h}" alt="${echap(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+    return `<img class="${cls}" src="${base}-420.webp" srcset="${base}-160.webp 160w, ${base}-420.webp 420w, ${base}-600.webp 600w, ${base}-840.webp 840w${GRANDES.has(plat) ? `, ${base}-1200.webp 1200w` : ''}" sizes="${sizes}" width="${w}" height="${h}" alt="${echap(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
   }
 
   const BADGES = { n1: ['badge-n1', 'N°1 des ventes'], populaire: ['badge-populaire', 'Populaire'], maison: ['badge-maison', 'Signature'], vege: ['badge-vege', 'Végétarien'] };
@@ -144,7 +146,7 @@
         </div>
         <div class="diapo-visuel">
           <span class="soleil" aria-hidden="true"></span>
-          ${detour(detourPlat(p), { alt: p.nom, lazy: i > 0, sizes: '(min-width: 768px) 560px, 300px' })}
+          ${detour(d.photo || detourPlat(p), { alt: p.nom, lazy: i > 0, sizes: '(min-width: 768px) 560px, 278px' })}
           <div class="badge-prix"><small>${d.formule === 'menu' ? 'Le menu' : 'Seulement'}</small><strong>${prixBadge(prixDe(p, d.formule))}</strong></div>
         </div>
       </div>`;

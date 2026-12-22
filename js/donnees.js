@@ -62,7 +62,7 @@ window.EFES = {
     { id: 'sandwichs',       nom: 'Sandwichs',          photo: 'p:kebab',          accroche: 'Avec ou sans frites, sauce au choix.', supplements: true },
     { id: 'salades-pizzas',  nom: 'Salades et pizzas',  photo: 'p:pizza-turque',   accroche: 'La pizza turque et la salade composée.' },
     { id: 'accompagnements', nom: 'Accompagnements',    photo: 'frites',           accroche: 'À ajouter à votre commande.' },
-    { id: 'desserts',        nom: 'Desserts',           photo: 'sans-photo',       accroche: 'Pour finir en douceur.' },
+    { id: 'desserts',        nom: 'Desserts',           photo: 'p:baklava',       accroche: 'Pour finir en douceur.' },
     { id: 'boissons',        nom: 'Boissons',           photo: 'p:coca',           accroche: 'Canettes 33 cl au choix.' },
   ],
 
@@ -72,18 +72,18 @@ window.EFES = {
   produits: [
     // Assiettes
     { id: 'assiette-efes',      cat: 'assiettes', nom: 'Assiette Efes',              desc: 'Brochettes poulet, agneau et adana, avec döner.', prix: 12.00, option: 'sauces', tags: ['maison'], photo: 'p:assiette-mixte' },
-    { id: 'assiette-mixte',     cat: 'assiettes', nom: 'Assiette Mixte',             desc: 'Brochette de poulet, merguez, côtelette d’agneau et döner.', prix: 11.00, option: 'sauces', tags: ['populaire'], photo: 'p:assiette-mixte' },
-    { id: 'assiette-cotelette', cat: 'assiettes', nom: 'Côtelettes d’agneau',        desc: '2 côtelettes d’agneau.', prix: 10.00, option: 'sauces', photo: 'p:assiette-classique' },
+    { id: 'assiette-mixte',     cat: 'assiettes', nom: 'Assiette Mixte',             desc: 'Brochette de poulet, merguez, côtelette d’agneau et döner.', prix: 11.00, option: 'sauces', tags: ['populaire'], photo: 'p:mixte' },
+    { id: 'assiette-cotelette', cat: 'assiettes', nom: 'Côtelettes d’agneau',        desc: '2 côtelettes d’agneau.', prix: 10.00, option: 'sauces', photo: 'p:assiette-cotelettes' },
     { id: 'assiette-doner',     cat: 'assiettes', nom: 'Assiette Döner kebab',       desc: 'Döner veau et dinde.', prix: 8.50, option: 'sauces', tags: ['n1'], photo: 'p:assiette-classique' },
-    { id: 'assiette-kofte',     cat: 'assiettes', nom: 'Assiette Köfte kebab',       desc: '4 köfte de bœuf.', prix: 8.50, option: 'sauces', photo: 'assiette' },
-    { id: 'assiette-adana',     cat: 'assiettes', nom: 'Assiette Adana kebab',       desc: 'Brochette de viande hachée de bœuf.', prix: 8.50, option: 'sauces', photo: 'assiette' },
-    { id: 'assiette-poulet',    cat: 'assiettes', nom: 'Assiette Brochette de poulet', desc: 'Brochette de poulet grillée.', prix: 8.50, option: 'sauces', photo: 'assiette' },
-    { id: 'assiette-agneau',    cat: 'assiettes', nom: 'Assiette Brochette d’agneau',  desc: 'Brochette d’agneau grillée.', prix: 9.00, option: 'sauces', photo: 'assiette' },
-    { id: 'assiette-merguez',   cat: 'assiettes', nom: 'Assiette Merguez',           desc: '3 merguez.', prix: 8.50, option: 'sauces', photo: 'assiette' },
-    { id: 'assiette-chika',     cat: 'assiettes', nom: 'Assiette Chicken Chika fromage', desc: 'Poulet et fromage.', prix: 9.00, option: 'sauces', photo: 'p:assiette-classique' },
-    { id: 'assiette-escalope',  cat: 'assiettes', nom: 'Assiette Escalope de poulet', desc: 'Escalope de poulet.', prix: 9.00, option: 'sauces', photo: 'p:assiette-classique' },
-    { id: 'assiette-steak',     cat: 'assiettes', nom: 'Assiette Steak haché',       desc: '3 steaks hachés.', prix: 8.50, option: 'sauces', photo: 'p:assiette-classique' },
-    { id: 'assiette-ailes',     cat: 'assiettes', nom: 'Assiette Ailes de poulet',   desc: 'Ailes de poulet.', prix: 8.50, option: 'sauces', photo: 'p:assiette-classique' },
+    { id: 'assiette-kofte',     cat: 'assiettes', nom: 'Assiette Köfte kebab',       desc: '4 köfte de bœuf.', prix: 8.50, option: 'sauces', photo: 'p:assiette-kofte' },
+    { id: 'assiette-adana',     cat: 'assiettes', nom: 'Assiette Adana kebab',       desc: 'Brochette de viande hachée de bœuf.', prix: 8.50, option: 'sauces', photo: 'p:assiette-adana' },
+    { id: 'assiette-poulet',    cat: 'assiettes', nom: 'Assiette Brochette de poulet', desc: 'Brochette de poulet grillée.', prix: 8.50, option: 'sauces', photo: 'p:assiette-poulet' },
+    { id: 'assiette-agneau',    cat: 'assiettes', nom: 'Assiette Brochette d’agneau',  desc: 'Brochette d’agneau grillée.', prix: 9.00, option: 'sauces', photo: 'p:assiette-agneau' },
+    { id: 'assiette-merguez',   cat: 'assiettes', nom: 'Assiette Merguez',           desc: '3 merguez.', prix: 8.50, option: 'sauces', photo: 'p:assiette-merguez' },
+    { id: 'assiette-chika',     cat: 'assiettes', nom: 'Assiette Chicken Chika fromage', desc: 'Poulet et fromage.', prix: 9.00, option: 'sauces', photo: 'p:assiette-chika' },
+    { id: 'assiette-escalope',  cat: 'assiettes', nom: 'Assiette Escalope de poulet', desc: 'Escalope de poulet.', prix: 9.00, option: 'sauces', photo: 'p:assiette-escalope' },
+    { id: 'assiette-steak',     cat: 'assiettes', nom: 'Assiette Steak haché',       desc: '3 steaks hachés.', prix: 8.50, option: 'sauces', photo: 'p:assiette-steak' },
+    { id: 'assiette-ailes',     cat: 'assiettes', nom: 'Assiette Ailes de poulet',   desc: 'Ailes de poulet.', prix: 8.50, option: 'sauces', photo: 'p:assiette-ailes' },
     { id: 'plat-du-jour',       cat: 'assiettes', nom: 'Plat du jour',               desc: 'Demandez le plat du jour au comptoir ou par téléphone.', prix: 8.50, photo: 'p:assiette-classique' },
 
     // Sandwichs (prix sans frites / avec frites)
@@ -92,7 +92,7 @@ window.EFES = {
     { id: 'adana',      cat: 'sandwichs', nom: 'Sandwich Adana',             desc: 'Brochette de viande hachée de bœuf.', prix: 5.00, menu: 5.50, option: 'sauces', tags: ['maison'], photo: 'kebab' },
     { id: 'poulet',     cat: 'sandwichs', nom: 'Sandwich Brochette poulet',  desc: 'Brochette de poulet grillée.', prix: 5.00, menu: 5.50, option: 'sauces', photo: 'p:paprika' },
     { id: 'agneau',     cat: 'sandwichs', nom: 'Sandwich Brochette agneau',  desc: 'Brochette d’agneau grillée.', prix: 5.50, menu: 6.00, option: 'sauces', photo: 'p:agneau' },
-    { id: 'merguez',    cat: 'sandwichs', nom: 'Sandwich Merguez',           desc: 'Merguez grillées.', prix: 5.00, menu: 5.50, option: 'sauces', photo: 'p:kefta' },
+    { id: 'merguez',    cat: 'sandwichs', nom: 'Sandwich Merguez',           desc: 'Merguez grillées.', prix: 5.00, menu: 5.50, option: 'sauces', photo: 'p:merguez' },
     { id: 'chika',      cat: 'sandwichs', nom: 'Sandwich Chicken Chika fromage', desc: 'Poulet et fromage fondu.', prix: 5.50, menu: 6.00, option: 'sauces', photo: 'p:chicken-curry' },
     { id: 'americain',  cat: 'sandwichs', nom: 'Sandwich Américain',         desc: 'Steak haché dans une baguette.', prix: 5.00, menu: 5.50, option: 'sauces', photo: 'p:americain' },
     { id: 'hamburger',  cat: 'sandwichs', nom: 'Hamburger',                  desc: 'Steak haché dans un pain burger.', prix: 3.00, menu: 4.00, option: 'sauces', photo: 'p:cheese' },
@@ -106,10 +106,10 @@ window.EFES = {
 
     // Accompagnements
     { id: 'frites', cat: 'accompagnements', nom: 'Assiette de frites',     desc: 'Frites dorées.', prix: 2.50, photo: 'frites' },
-    { id: 'ble',    cat: 'accompagnements', nom: 'Assiette de blé cassé', desc: 'Boulgour, l’accompagnement des assiettes.', prix: 2.50, photo: 'sans-photo' },
+    { id: 'ble',    cat: 'accompagnements', nom: 'Assiette de blé cassé', desc: 'Boulgour, l’accompagnement des assiettes.', prix: 2.50, photo: 'p:ble' },
 
     // Desserts
-    { id: 'baklava',      cat: 'desserts', nom: 'Baklava à la pistache', desc: 'Feuilleté à la pistache, la portion.', prix: 4.00, tags: ['maison'], photo: 'sans-photo' },
+    { id: 'baklava',      cat: 'desserts', nom: 'Baklava à la pistache', desc: 'Feuilleté à la pistache, la portion.', prix: 4.00, tags: ['maison'], photo: 'p:baklava' },
     { id: 'fromage-turc', cat: 'desserts', nom: 'Fromage turc',          desc: 'Dessert turc.', prix: 4.50, photo: 'sans-photo' },
 
     // Boissons
@@ -121,7 +121,7 @@ window.EFES = {
     { id: 'assiette-efes', formule: 'seul', surtitre: 'La spécialité de la maison', titre: 'Assiette Efes',          accent: 'Efes',   texte: 'Brochettes poulet, agneau et adana, avec döner. Salade, frites et blé cassé.' },
     { id: 'doner',         formule: 'menu', surtitre: 'Le classique turc',          titre: 'Sandwich Döner kebab',   accent: 'Döner kebab', texte: 'Döner veau et dinde, salade, tomates, oignons. Avec frites et la sauce de votre choix.' },
     { id: 'pizza-turque',  formule: 'seul', surtitre: 'Pâte fine et épices',        titre: 'Pizza turque',           accent: 'turque', texte: 'La vraie pizza turque, à garnir de döner et de frites si vous avez faim.' },
-    { id: 'assiette-mixte',formule: 'seul', surtitre: 'Pour les grosses faims',     titre: 'Assiette Mixte',         accent: 'Mixte',  texte: 'Brochette de poulet, merguez, côtelette d’agneau et döner.' },
+    { id: 'assiette-mixte',formule: 'seul', photo: 'p:assiette-mixte', surtitre: 'Pour les grosses faims',     titre: 'Assiette Mixte',         accent: 'Mixte',  texte: 'Brochette de poulet, merguez, côtelette d’agneau et döner.' },
   ],
 
   /* Bières : affichées pour information, servies au restaurant uniquement (pas de vente en ligne ni à emporter :
