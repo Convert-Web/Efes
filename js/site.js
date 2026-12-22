@@ -29,8 +29,12 @@
   const prixDe = (p, formule) => arrondi(((formule === 'menu' ? p.menu : p.prix) || 0) / (R.diviseurPrix || 1));
   const echap = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  /* Recherche : « baklavas », « boeuf » ou « brochette agneau » trouvent aussi leur plat */
+  const cherchable = s => norm(s).replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, ' ').trim();
+  const motsDe = s => cherchable(s).split(' ').filter(Boolean).map(m => (m.length > 3 ? m.replace(/[sx]$/, '') : m));
   const icone = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const lire = (cle, defaut) => { try { const v = localStorage.getItem(cle); return v ? JSON.parse(v) : defaut; } catch (e) { return defaut; } };
+  const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
   const suivre = nom => { if (window.mesure) window.mesure(nom); };
   const ecrire = (cle, v) => { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 
@@ -41,13 +45,29 @@
   /* Dimensions (version 420 px) de chaque plat détouré, pour réserver la place avant le chargement */
   const DIMS = {"assiette":[420,171],"frites":[414,420],"kebab":[420,225],"pide":[420,420],"sans-photo":[420,419]};
   /* Photos propres à chaque plat (assets/img/plats/<id>-420.webp…) : utilisées en priorité */
-  const PLATS = {"agneau":[420,205],"americain":[420,265],"assiette-classique":[420,301],"assiette-mixte":[420,270],"cheese":[420,306],"chicken-curry":[420,218],"coca":[229,420],"kebab":[420,223],"kefta":[420,219],"panini-viande":[420,223],"paprika":[420,202],"pizza-turque":[420,270],"salade-mixte":[420,308]};
-  function detour(cle, { alt = '', lazy = true, cls = '', sizes = '(min-width: 768px) 240px, 45vw' } = {}) {
+  const PLATS = {"agneau":[420,205],"americain":[420,265],"assiette-classique":[420,301],"assiette-mixte":[420,270],"cheese":[420,306],"chicken-curry":[420,218],"coca":[229,420],"kebab":[420,223],"kefta":[420,219],"panini-viande":[420,223],"paprika":[420,202],"pizza-turque":[420,270],"salade-mixte":[420,308],"assiette-cotelettes":[420,299],"assiette-kofte":[420,302],"assiette-adana":[420,286],"assiette-poulet":[420,289],"assiette-agneau":[420,286],"assiette-merguez":[420,310],"assiette-chika":[420,289],"assiette-escalope":[420,305],"assiette-steak":[420,286],"assiette-ailes":[420,286],"ble":[420,229],"baklava":[420,238],"merguez":[420,212],"mixte":[420,295]};
+  /* Plats du grand bandeau : une version 1200 px en plus, pour les grands écrans très fins (MacBook, iMac) */
+  const GRANDES = new Set(['assiette-mixte', 'kebab', 'pizza-turque']);
+  /* Photos de la carte : chacune se charge un écran avant d'arriver sous les yeux, au lieu de toutes à l'ouverture du site */
+  const guetteur = 'IntersectionObserver' in window ? new IntersectionObserver(vus => vus.forEach(({ isIntersecting, target: img }) => {
+    if (!isIntersecting) return;
+    guetteur.unobserve(img);
+    img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+    img.removeAttribute('data-srcset'); img.removeAttribute('data-src');
+  }), { rootMargin: '900px 0px' }) : null;
+  const guetterPhotos = racine => {
+    if (!guetteur) return;
+    guetteur.disconnect();
+    $$('img[data-src]', racine).forEach(img => guetteur.observe(img));
+  };
+  function detour(cle, { alt = '', lazy = true, plusTard = false, cls = '', sizes = '(min-width: 768px) 240px, 45vw' } = {}) {
     const c = detourDe(cle);
     const plat = c.startsWith('p:') ? c.slice(2) : null;
     const base = plat ? `assets/img/plats/${plat}` : `assets/img/cut/${c}`;
     const [w, h] = (plat ? PLATS[plat] : DIMS[c]) || [420, 420];
-    return `<img class="${cls}" src="${base}-420.webp" srcset="${base}-160.webp 160w, ${base}-420.webp 420w, ${base}-600.webp 600w, ${base}-840.webp 840w" sizes="${sizes}" width="${w}" height="${h}" alt="${echap(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+    const attend = plusTard && guetteur;
+    const d = attend ? `src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'/%3E" data-` : '';
+    return `<img class="${cls}" ${d}src="${base}-420.webp" ${attend ? 'data-' : ''}srcset="${base}-160.webp 160w, ${base}-420.webp 420w, ${base}-600.webp 600w, ${base}-840.webp 840w${GRANDES.has(plat) ? `, ${base}-1200.webp 1200w` : ''}" sizes="${sizes}" width="${w}" height="${h}" alt="${echap(alt)}"${attend ? ' decoding="async"' : lazy ? ' loading="lazy" decoding="async"' : ''}>`;
   }
 
   const BADGES = { n1: ['badge-n1', 'N°1 des ventes'], populaire: ['badge-populaire', 'Populaire'], maison: ['badge-maison', 'Signature'], vege: ['badge-vege', 'Végétarien'] };
@@ -111,9 +131,8 @@
     } else {
       for (let i = 0; i < 8 && !liste.length; i++) ajouterJour(i, (jour + i) % 7, i === 0 ? minutes : 0);
     }
-    const resultat = liste.slice(0, 40);
-    resultat.differe = !immediat;
-    return resultat;
+    liste.differe = !immediat;
+    return liste;
   }
 
   /* ---------- Diaporama du haut ---------- */
@@ -141,8 +160,8 @@
         </div>
         <div class="diapo-visuel">
           <span class="soleil" aria-hidden="true"></span>
-          ${detour(detourPlat(p), { alt: p.nom, lazy: i > 0, sizes: '(min-width: 768px) 560px, 300px' })}
-          <div class="badge-prix"><small>${d.formule === 'menu' ? 'Le menu' : 'Seulement'}</small><strong>${prixBadge(prixDe(p, d.formule))}</strong></div>
+          ${detour(d.photo || detourPlat(p), { alt: p.nom, lazy: i > 0, sizes: '(min-width: 768px) 560px, 278px' })}
+          <div class="badge-prix"><small>${d.formule === 'menu' ? 'Avec frites' : 'Seulement'}</small><strong>${prixBadge(prixDe(p, d.formule))}</strong></div>
         </div>
       </div>`;
     }).join('');
@@ -160,7 +179,13 @@
       btnPause.innerHTML = icone(pauseVoulue ? 'lecture' : 'pause');
     };
     const aller = i => {
+      const avant = courant, sens = i < avant ? -1 : 1;
       courant = (i + diapos.length) % diapos.length;
+      if (courant === avant) return;
+      /* Le nouveau plat arrive d'un côté, l'ancien repart de l'autre */
+      const entre = $('#diapo-' + courant), sort = $('#diapo-' + avant);
+      entre.classList.add('pose'); entre.style.setProperty('--cote', sens); void entre.offsetWidth; entre.classList.remove('pose');
+      sort.style.setProperty('--cote', -sens);
       $$('.diapo').forEach((el, k) => {
         const actif = k === courant;
         el.classList.toggle('active', actif);
@@ -174,18 +199,22 @@
     $('[data-points]').addEventListener('animationend', e => { if (e.animationName === 'minuteur') aller(courant + 1); });
     $('[data-points]').addEventListener('click', e => { const b = e.target.closest('[data-point]'); if (b) aller(Number(b.dataset.point)); });
     btnPause.addEventListener('click', () => { pauseVoulue = !pauseVoulue; majLecture(); });
-    hero.addEventListener('mouseenter', () => { survol = true; majLecture(); });
-    hero.addEventListener('mouseleave', () => { survol = false; majLecture(); });
+    /* Survol à la souris seulement : sur un téléphone, un simple toucher laisserait le défilé en pause */
+    hero.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { survol = true; majLecture(); } });
+    hero.addEventListener('pointerleave', () => { if (survol) { survol = false; majLecture(); } });
     hero.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { focusClavier = true; majLecture(); } });
     hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) { focusClavier = false; majLecture(); } });
     // glisser du doigt
-    let x0 = null;
-    hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    let depart = null;
+    hero.addEventListener('touchstart', e => { depart = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
     hero.addEventListener('touchend', e => {
-      if (x0 == null) return;
-      const dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) aller(courant + (dx < 0 ? 1 : -1));
+      if (!depart) return;
+      const dx = e.changedTouches[0].clientX - depart[0], dy = e.changedTouches[0].clientY - depart[1]; depart = null;
+      /* Un vrai glissé de côté : faire défiler la page ne change pas de plat */
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) aller(courant + (dx < 0 ? 1 : -1));
     });
+    hero.addEventListener('touchcancel', () => { depart = null; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => hero.classList.toggle('hors-ecran', !e.isIntersecting)).observe(hero);
     majLecture();
   }
 
@@ -199,8 +228,16 @@
     $('[data-rayons]').innerHTML = T.categories.map(c =>
       `<button class="rayon" type="button" role="tab" data-rayon="${c.id}" aria-selected="false">${detour(c.photo, { alt: '', sizes: '(min-width: 768px) 74px, 60px' })}<span>${c.nom}</span></button>`).join('');
     $$('[data-defiler]').forEach(b => b.addEventListener('click', () => {
-      const l = $('[data-rayons]'); l.scrollBy({ left: Number(b.dataset.defiler) * l.clientWidth * .7, behavior: 'smooth' });
+      const l = $('[data-rayons]'); l.scrollBy({ left: Number(b.dataset.defiler) * l.clientWidth * .7, behavior: mouvementReduit ? 'auto' : 'smooth' });
     }));
+    majFleches();
+    window.addEventListener('resize', majFleches);
+  }
+  /* Les flèches n'apparaissent que si tous les rayons ne tiennent pas à l'écran */
+  function majFleches() {
+    const l = $('[data-rayons]'), tient = l.scrollWidth <= l.clientWidth + 1;
+    $$('[data-defiler]').forEach(b => { b.hidden = tient; });
+    l.classList.toggle('tient', tient);
   }
 
   function rendreFiltres() {
@@ -230,7 +267,7 @@
       : badges({ tags: (p.tags || []).slice(0, 1) });
     return `<article class="plat" data-plat-ligne="${p.id}">
       <button class="coeur" type="button" data-favori="${p.id}" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${echap(p.nom)}">${icone('coeur')}</button>
-      <button class="plat-image" type="button" data-plat="${p.id}" tabindex="-1" aria-hidden="true">${detour(detourPlat(p), { alt: p.nom, sizes: '(min-width: 1100px) 230px, (min-width: 768px) 210px, 150px' })}</button>
+      <button class="plat-image" type="button" data-plat="${p.id}" tabindex="-1" aria-hidden="true">${detour(detourPlat(p), { alt: p.nom, plusTard: true, sizes: '(min-width: 1100px) 230px, (min-width: 768px) 210px, 150px' })}</button>
       <div class="plat-note">${note}</div>
       <h3>${echap(p.nom)}</h3>
       <p>${echap(p.desc || catParId[p.cat].accroche)}</p>
@@ -243,7 +280,14 @@
   }
 
   function platsVisibles() {
-    if (recherche) return T.produits.filter(p => norm(p.nom + ' ' + p.desc + ' ' + catParId[p.cat].nom).includes(recherche));
+    if (recherche) {
+      const mots = motsDe(recherche);
+      return T.produits.filter(p => {
+        const texte = ' ' + cherchable([p.nom, p.desc, catParId[p.cat].nom, ...(p.option === 'boissons' ? OPTIONS.boissons.liste : [])].join(' '));
+        /* Un mot court doit être au début d'un mot de la carte : « œuf » ne doit pas trouver « bœuf » */
+        return mots.every(m => texte.includes(m.length > 4 ? m : ' ' + m));
+      });
+    }
     if (filtre === 'favoris') return T.produits.filter(p => favoris.has(p.id));
     if (filtre === 'tout') return melange;
     return T.produits.filter(p => p.cat === filtre);
@@ -268,6 +312,7 @@
       plus.hidden = liste.length <= limite;
       plus.textContent = `Voir plus (${liste.length - Math.min(limite, liste.length)})`;
     }
+    guetterPhotos($('[data-carte]'));
     rendreFiltres();
     majRayonActif(true);
   }
@@ -315,7 +360,7 @@
     let minuteur;
     champ.addEventListener('input', () => {
       clearTimeout(minuteur);
-      minuteur = setTimeout(() => { recherche = norm(champ.value.trim()); limite = PAR_PAGE; rendreCarte(); }, 120);
+      minuteur = setTimeout(() => { recherche = motsDe(champ.value).length ? champ.value.trim() : ''; limite = PAR_PAGE; rendreCarte(); }, 120);
     });
     $('[data-voir-plus]').addEventListener('click', () => { limite += PAR_PAGE; rendreCarte(); });
     $('[data-filtres]').addEventListener('click', e => { const f = e.target.closest('[data-filtre]'); if (f) choisirFiltre(f.dataset.filtre, false); });
@@ -325,15 +370,20 @@
         const id = c.dataset.favori;
         if (favoris.has(id)) favoris.delete(id); else favoris.add(id);
         ecrire('efes.favoris.v1', [...favoris]);
-        if (filtre === 'favoris' && !favoris.size) filtre = 'tout';
-        rendreCarte();
-        return toast(favoris.has(id) ? `${parId[id].nom} ajouté aux favoris` : 'Retiré des favoris');
+        if (filtre === 'favoris') { if (!favoris.size) filtre = 'tout'; rendreCarte(); }
+        else {
+          const oui = favoris.has(id);
+          c.setAttribute('aria-pressed', String(oui));
+          c.setAttribute('aria-label', `${oui ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${parId[id].nom}`);
+          rendreFiltres();
+        }
+        return toast(favoris.has(id) ? `Ajouté aux favoris : ${parId[id].nom}` : 'Retiré des favoris');
       }
       const d = e.target.closest('[data-ajout-direct]');
       if (d) {
         const p = parId[d.dataset.ajoutDirect];
         ajouterAuPanier(p.id, { ...ligneVide });
-        toast(`${p.nom} ajouté au panier`, { panier: true });
+        toast(`Ajouté : ${p.nom}`, { panier: true });
       }
     });
     $('[data-pied-carte]').innerHTML = T.categories.slice(0, 7).map(c => `<li><a href="#carte" data-aller-rayon="${c.id}">${c.nom}</a></li>`).join('');
@@ -387,6 +437,7 @@
   const fiche = $('#fiche');
   const ficheForm = $('[data-fiche-form]');
   let ficheProduit = null;
+  const QTE_MAX = 20;
 
   function ouvrirFiche(id, formule) {
     const p = parId[id]; if (!p) return;
@@ -420,11 +471,11 @@
         </fieldset>` : ''}
         ${suppsDe(p).length ? `<fieldset class="champ">
           <legend>Suppléments <small>(facultatif)</small></legend>
-          <div class="pastilles-choix">${suppsDe(p).map(x => `<label class="option"><input type="checkbox" name="supp" value="${x.id}"><span>${echap(x.nom.replace(/^Supplément /, ''))} <small class="prix">+ ${euros(x.prix)}</small></span></label>`).join('')}</div>
+          <div class="pastilles-choix">${suppsDe(p).map(x => `<label class="option"><input type="checkbox" name="supp" value="${x.id}"><span>${echap(majuscule(x.nom.replace(/^Supplément /, '')))} <small class="prix">+ ${euros(x.prix)}</small></span></label>`).join('')}</div>
         </fieldset>` : ''}
         ${p.base ? `<div class="champ"><label for="f-base">Base de la pizza <small>(obligatoire)</small></label><input class="saisie" id="f-base" name="base" placeholder="Ex. tomate ou crème fraîche" maxlength="60" required aria-describedby="err-base"><p class="erreur" id="err-base" hidden>Indiquez la base de votre pizza.</p></div>` : ''}
         ${p.choix ? `<div class="champ"><label for="f-viandes">${p.choix > 1 ? `Vos ${p.choix} viandes` : 'Votre viande'} <small>(obligatoire)</small></label><input class="saisie" id="f-viandes" name="viandes" placeholder="${p.choix > 1 ? 'Ex. kebab et poulet' : 'Ex. kebab'}" maxlength="90" required aria-describedby="err-viandes"><p class="erreur" id="err-viandes" hidden>${p.choix > 1 ? `Indiquez vos ${p.choix} viandes.` : 'Indiquez votre viande.'}</p></div>` : ''}
-        <div class="champ"><label for="f-note">Une précision ? <small>(sans oignons, bien cuit…)</small></label><textarea class="zone" id="f-note" name="note" maxlength="160" placeholder="${p.option === 'sauces' ? 'Ex. sans oignons, sauce à part' : 'Ex. sans tomates'}"></textarea></div>
+        <div class="champ"><label for="f-note">Une précision ? <small>${p.option === 'sauces' ? '(sans oignons, bien cuit…)' : '(facultatif)'}</small></label><textarea class="zone" id="f-note" name="note" maxlength="160" placeholder="${p.option === 'sauces' ? 'Ex. sans oignons, sauce à part' : ''}"></textarea></div>
       </div>
       <div class="fiche-pied">
         <div class="quantite" role="group" aria-label="Quantité">
@@ -458,6 +509,7 @@
     if (bloc) bloc.hidden = o.formule !== 'menu';
     $('[data-fiche-total]', ficheForm).textContent = euros((prixDe(ficheProduit, o.formule) + prixSupps(ficheProduit, o.supp)) * o.qte);
     $('[data-qte="-1"]', ficheForm).disabled = o.qte <= 1;
+    $('[data-qte="1"]', ficheForm).disabled = o.qte >= QTE_MAX;
   }
 
   ficheForm.addEventListener('change', majFiche);
@@ -465,7 +517,7 @@
     const b = e.target.closest('[data-qte]');
     if (b) {
       const out = $('output[name="qte"]', ficheForm);
-      out.textContent = Math.min(20, Math.max(1, Number(out.textContent) + Number(b.dataset.qte)));
+      out.textContent = Math.min(QTE_MAX, Math.max(1, Number(out.textContent) + Number(b.dataset.qte)));
       majFiche();
     }
     if (e.target.closest('[data-fermer-fiche]')) fermerDialog(fiche);
@@ -491,15 +543,41 @@
     const o = lireFiche();
     ajouterAuPanier(ficheProduit.id, o);
     fermerDialog(fiche);
-    toast(`${o.qte > 1 ? o.qte + ' × ' : ''}${ficheProduit.nom}${o.formule === 'menu' ? ' ' + F.court : ''} ajouté`, { panier: true });
+    toast(`Ajouté : ${o.qte > 1 ? o.qte + ' × ' : ''}${ficheProduit.nom}${o.formule === 'menu' ? ' ' + F.court : ''}`, { panier: !panierDlg.open });
   });
 
   /* ---------- Fenêtres ---------- */
-  let dernierFocus = null;
+  /* Le bouton « retour » du téléphone ferme la fenêtre ouverte au lieu de quitter le site */
+  let retourPret = false, retourEnCours = false, hauteur = 0;
+  const armerRetour = () => { if (!retourPret && !retourEnCours) { hauteur = window.scrollY; history.scrollRestoration = 'manual'; history.pushState({ efes: 1 }, ''); retourPret = true; } };
+  /* La page reste exactement où elle était quand la fenêtre se ferme */
+  const remettre = () => {
+    if (Math.abs(window.scrollY - hauteur) > 1) window.scrollTo({ top: hauteur, behavior: 'instant' });
+    requestAnimationFrame(() => { if (!retourPret) history.scrollRestoration = 'auto'; });
+  };
+  let apresRetour = null; // ce qu'il reste à faire une fois la fenêtre refermée (ex. aller à la carte)
+  window.addEventListener('popstate', () => {
+    if (retourEnCours) {
+      /* C'est nous qui venons de reculer, après avoir fermé une fenêtre */
+      retourEnCours = false;
+      remettre();
+      if (apresRetour) { requestAnimationFrame(apresRetour); apresRetour = null; }
+    } else {
+      if (!retourPret) return;
+      retourPret = false;
+      remettre();
+      fermerDialog(fiche.open ? fiche : panierDlg);
+    }
+    if (fiche.open || panierDlg.open) armerRetour();
+  });
+
+  const retourFocus = new Map();
   function ouvrirDialog(d) {
-    dernierFocus = document.activeElement;
+    if (d.open) return;
+    retourFocus.set(d, document.activeElement);
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
     document.body.classList.add('verrou');
+    armerRetour();
   }
   function fermerDialog(d) {
     if (typeof d.close === 'function' && d.open) d.close(); else d.removeAttribute('open');
@@ -507,11 +585,39 @@
   const panierDlg = $('#panier');
   [fiche, panierDlg].forEach(d => {
     d.addEventListener('close', () => {
-      if (!fiche.open && !panierDlg.open) document.body.classList.remove('verrou');
-      if (dernierFocus && document.contains(dernierFocus)) dernierFocus.focus({ preventScroll: true });
+      if (!fiche.open && !panierDlg.open) {
+        document.body.classList.remove('verrou');
+        if (retourPret) { retourPret = false; retourEnCours = true; history.back(); }
+      }
+      const f = retourFocus.get(d);
+      if (f && document.contains(f)) f.focus({ preventScroll: true });
     });
-    d.addEventListener('click', e => { if (e.target === d) fermerDialog(d); });
+    /* Clic à côté de la fenêtre = fermer, mais pas si on a commencé à appuyer dedans (ex. en sélectionnant du texte) */
+    let appuiDehors = false;
+    d.addEventListener('pointerdown', e => { appuiDehors = e.target === d; });
+    d.addEventListener('click', e => { if (e.target === d && appuiDehors) fermerDialog(d); });
   });
+
+  /* La poignée en haut de la fiche (téléphone) : on la tire vers le bas pour fermer */
+  (() => {
+    let depart = null, dernier = 0, vitesse = 0, quand = 0;
+    const poignee = e => e.touches.length === 1 && window.innerWidth < 640 && e.target.closest('.fiche-visuel') && !e.target.closest('button');
+    fiche.addEventListener('touchstart', e => { if (poignee(e)) { depart = dernier = e.touches[0].clientY; vitesse = 0; quand = e.timeStamp; fiche.classList.add('tiree'); } }, { passive: true });
+    fiche.addEventListener('touchmove', e => {
+      if (depart == null) return;
+      const y = e.touches[0].clientY; vitesse = (y - dernier) / Math.max(1, e.timeStamp - quand); dernier = y; quand = e.timeStamp;
+      fiche.style.translate = `0 ${Math.max(0, y - depart)}px`;
+    }, { passive: true });
+    const lacher = () => {
+      if (depart == null) return;
+      const tire = dernier - depart; depart = null;
+      fiche.classList.remove('tiree'); void fiche.offsetWidth;
+      fiche.style.translate = '';
+      if (tire > 110 || (tire > 30 && vitesse > .6)) fermerDialog(fiche);
+    };
+    fiche.addEventListener('touchend', lacher);
+    fiche.addEventListener('touchcancel', () => { dernier = depart; lacher(); });
+  })();
 
   /* ---------- Panier ---------- */
   let panier = lire(CLE_PANIER, []).filter(l => parId[l.id]);
@@ -524,7 +630,7 @@
   function ajouterAuPanier(id, o) {
     const k = cleLigne(id, o);
     const existante = panier.find(l => l.k === k);
-    if (existante) existante.qte = Math.min(20, existante.qte + o.qte);
+    if (existante) existante.qte = Math.min(QTE_MAX, existante.qte + o.qte);
     else panier.push({ k, id, formule: o.formule, boisson: o.boisson, base: o.base, viandes: o.viandes, option: o.option || '', supp: o.supp || [], note: o.note, qte: o.qte });
     commandeEnvoyee = false;
     suivre('ajout-panier');
@@ -535,6 +641,30 @@
   const nbArticles = () => panier.reduce((s, l) => s + l.qte, 0);
 
   function sauver() { ecrire(CLE_PANIER, panier); majCompteurs(); rendrePanier(); rendreReprise(); }
+
+  /* Changer une quantité ne redessine que la ligne concernée : rien ne clignote et le doigt (ou le clavier) reste sur le bouton */
+  function changerQuantite(i, delta) {
+    const l = panier[i]; if (!l) return;
+    if (l.qte + delta <= 0) return supprimerLigne(i);
+    l.qte = Math.min(QTE_MAX, l.qte + delta);
+    ecrire(CLE_PANIER, panier);
+    majCompteurs();
+    const li = $$('.ligne', panierDlg)[i];
+    $('output', li).textContent = l.qte;
+    $('.ligne-prix', li).textContent = euros(prixLigne(l));
+    const plus = $('[data-delta="1"]', li);
+    if (l.qte >= QTE_MAX) { if (document.activeElement === plus) $('[data-delta="-1"]', li).focus(); plus.disabled = true; } else plus.disabled = false;
+    const menu = $('.passer-menu', li); if (menu) menu.outerHTML = propositionMenu(l, i);
+    $('.total .prix', panierDlg).textContent = euros(totalPanier());
+    const eco = $('.economie b', panierDlg); if (eco) eco.textContent = euros(economie());
+  }
+  function supprimerLigne(i) {
+    panier.splice(i, 1);
+    sauver();
+    if (!panierDlg.open) return;
+    const suivante = $$('.ligne', panierDlg)[Math.min(i, panier.length - 1)];
+    (suivante ? $('[data-ligne-suppr]', suivante) : $('[data-fermer-panier]', panierDlg)).focus({ preventScroll: true });
+  }
 
   function majCompteurs() {
     const n = nbArticles();
@@ -560,7 +690,23 @@
     return d;
   }
 
-  const brouillon = lire('efes.client.v1', { nom: '', retrait: '', remarque: '' });
+  /* Le prénom est retenu d'une fois sur l'autre ; l'heure et le mot pour la cuisine seulement pour la commande en cours (3 h) */
+  const brouillon = { nom: '', retrait: '', remarque: '', ...lire('efes.client.v1', {}) };
+  if (!(Date.now() - brouillon.date < 3 * 3600 * 1000)) brouillon.retrait = brouillon.remarque = '';
+  const garderBrouillon = () => { brouillon.date = Date.now(); ecrire('efes.client.v1', brouillon); };
+
+  /* L'heure avance pendant qu'on remplit le panier : la liste des heures suit. Renvoie false si l'heure choisie est passée. */
+  function majRetrait() {
+    const champ = $('#c-retrait', panierDlg); if (!champ) return true;
+    const options = creneauxRetrait(), choisie = champ.value;
+    if (options.length === champ.options.length && options.every((o, i) => o === champ.options[i].value)) return true;
+    const immediat = /^Dès que possible/.test(choisie);
+    const garde = options.includes(choisie) ? choisie : immediat && !options.differe ? options[0] : '';
+    champ.innerHTML = options.map(o => `<option>${echap(o)}</option>`).join('');
+    champ.value = garde || options[0];
+    brouillon.retrait = garde;
+    return !!garde;
+  }
 
   function rendrePanier() {
     const corps = $('[data-panier-corps]'), pied = $('[data-panier-pied]');
@@ -582,7 +728,7 @@
         <div class="envoye-icone">${icone('whatsapp')}</div>
         <strong>Plus qu’une étape</strong>
         <p>WhatsApp s’est ouvert avec votre commande déjà écrite. Appuyez sur <b>Envoyer</b> dans WhatsApp pour nous la transmettre.</p>
-        <p>WhatsApp ne s’est pas ouvert ? Appelez-nous au <a href="tel:${R.telephoneIntl}"><b>${R.telephone}</b></a>.</p>
+        <p>WhatsApp ne s’est pas ouvert ? <a href="${echap(lienWhatsApp(dernierMessage))}" target="_blank" rel="noopener"><b>Ouvrir WhatsApp</b></a> ou appelez-nous au <a href="tel:${R.telephoneIntl}"><b>${R.telephone}</b></a>.</p>
       </div>`;
       pied.innerHTML = `<button class="btn btn-plein" type="button" data-vider>${icone('check')}C’est envoyé, vider le panier</button>
         <button class="lien-discret" type="button" data-retour style="justify-self:center">Revenir à ma commande</button>`;
@@ -602,14 +748,14 @@
       <ul class="lignes">${panier.map((l, i) => {
         const p = parId[l.id];
         return `<li class="ligne">
-          <span class="ligne-img">${detour(detourPlat(p), { alt: '', sizes: '62px' })}</span>
+          <span class="ligne-img">${detour(detourPlat(p), { alt: '', lazy: false, sizes: '62px' })}</span>
           <div><div class="ligne-nom">${echap(p.nom)}</div>${detailLigne(l).map(t => `<div class="ligne-detail">${echap(t)}</div>`).join('')}</div>
           <div class="ligne-prix prix">${euros(prixLigne(l))}</div>
           <div class="ligne-actions">
             <div class="quantite petite" role="group" aria-label="Quantité de ${echap(p.nom)}">
               <button type="button" data-ligne-qte="${i}" data-delta="-1" aria-label="Retirer un">−</button>
               <output>${l.qte}</output>
-              <button type="button" data-ligne-qte="${i}" data-delta="1" aria-label="Ajouter un">+</button>
+              <button type="button" data-ligne-qte="${i}" data-delta="1" aria-label="Ajouter un"${l.qte >= QTE_MAX ? ' disabled' : ''}>+</button>
             </div>
             <button class="lien-discret" type="button" data-ligne-suppr="${i}">Supprimer</button>
           </div>
@@ -628,7 +774,6 @@
         <div class="champ"><label for="c-remarque">Un mot pour la cuisine ? <small>(facultatif)</small></label><input class="saisie" id="c-remarque" name="remarque" maxlength="140" value="${echap(brouillon.remarque)}" placeholder="Ex. couverts, sauces à part"></div>
         <p class="erreur" id="err-envoi" role="alert" hidden></p>
       </form>`;
-    panierOuvertA = Date.now();
     pied.innerHTML = `
       <div class="total"><span>Total</span><strong class="prix">${euros(totalPanier())}</strong></div>
       ${economie() > 0 ? `<p class="economie">${icone('check')}Vous économisez <b>${euros(economie())}</b> par rapport à la livraison Uber Eats</p>` : ''}
@@ -643,6 +788,14 @@
       <div class="total"><span>Total</span><strong class="prix">${euros(totalPanier())}</strong></div>
       <p class="apercu-panier">Ce site est un aperçu : la commande en ligne n’est pas encore ouverte. Pour commander, appelez le <b>${R.telephone}</b>.</p>
       <a class="btn btn-plein" href="tel:${R.telephoneIntl}">${icone('tel')}Commander par téléphone</a>`;
+  }
+
+  function ouvrirPanier() {
+    rendrePanier();
+    if (panierDlg.open) return;
+    panierOuvertA = Date.now();
+    ouvrirDialog(panierDlg);
+    $('[data-panier-corps]').scrollTop = 0;
   }
 
   /* Panier → menu en un geste : le client choisit juste sa boisson */
@@ -663,13 +816,15 @@
   function suggestions() {
     const dans = new Set(panier.map(l => l.id));
     const rayons = new Set(panier.map(l => parId[l.id].cat));
-    const enMenu = panier.some(l => l.formule === 'menu' || Object.keys(l.choix || {}).some(k => /boisson/i.test(k)));
-    /* Un plat qui peut passer en menu propose déjà sa boisson : on ne la propose pas deux fois */
+    /* « En menu » = avec frites ; la boisson n'est comprise (et déjà proposée) que si « boissonsMenu » est rempli */
+    const enMenu = panier.some(l => l.formule === 'menu');
     const peutMenu = panier.some(l => l.formule !== 'menu' && parId[l.id].menu);
+    const boissonComprise = T.boissonsMenu.length > 0;
     const manque = {
-      boisson: !rayons.has('boissons') && !enMenu && !peutMenu,
+      boisson: !rayons.has('boissons') && !(boissonComprise && (enMenu || peutMenu)),
       dessert: !rayons.has('desserts'),
-      accompagnement: !enMenu && !rayons.has('accompagnements') && !rayons.has('assiettes') && !dans.has('pizza-turque-frites'),
+      /* Un sandwich sans frites a déjà son bouton « Ajouter les frites » : pas de seconde proposition */
+      accompagnement: !enMenu && !(peutMenu && !boissonComprise) && !rayons.has('accompagnements') && !rayons.has('assiettes') && !dans.has('pizza-turque-frites'),
     };
     const dispo = type => SUGGESTIONS[type].filter(id => parId[id] && !dans.has(id));
     const liste = [];
@@ -723,11 +878,12 @@
     if (!d) return;
     d.lignes.forEach(l => ajouterAuPanier(l.id, { formule: l.formule, boisson: l.boisson || '', base: l.base || '', viandes: l.viandes || '', option: l.option || '', supp: l.supp || [], note: l.note || '', qte: l.qte }));
     suivre('recommander');
-    rendrePanier();
-    ouvrirDialog(panierDlg);
+    ouvrirPanier();
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-recommander]')) recommander(); });
 
+  let dernierMessage = '';
+  const lienWhatsApp = texte => `https://wa.me/${R.whatsapp}?text=${encodeURIComponent(texte)}`;
   function messageWhatsApp(f) {
     const lignes = panier.map(l => {
       const p = parId[l.id];
@@ -751,60 +907,63 @@
   panierDlg.addEventListener('click', e => {
     const q = e.target.closest('[data-ligne-qte]');
     if (q) {
-      const i = Number(q.dataset.ligneQte), l = panier[i];
-      l.qte += Number(q.dataset.delta);
-      if (l.qte <= 0) panier.splice(i, 1);
-      return sauver();
+      return changerQuantite(Number(q.dataset.ligneQte), Number(q.dataset.delta));
     }
     const m = e.target.closest('[data-menu-ligne]');
     if (m) {
-      const l = panier[Number(m.dataset.menuLigne)];
+      const i = Number(m.dataset.menuLigne), l = panier[i];
       if (!l) return;
-      panier.splice(panier.indexOf(l), 1);
-      ajouterAuPanier(l.id, { formule: 'menu', boisson: m.dataset.boisson || '', base: l.base, viandes: l.viandes, option: l.option, supp: l.supp, note: l.note, qte: l.qte });
+      /* La ligne garde sa place ; si le même plat avec frites est déjà dans le panier, les deux se rejoignent */
+      l.formule = 'menu'; l.boisson = m.dataset.boisson || ''; l.k = cleLigne(l.id, l);
+      const jumelle = panier.find(x => x !== l && x.k === l.k);
+      if (jumelle) { jumelle.qte = Math.min(QTE_MAX, jumelle.qte + l.qte); panier.splice(i, 1); }
+      sauver();
+      const li = $$('.ligne', panierDlg)[panier.indexOf(jumelle || l)];
+      if (li) $('[data-delta="1"]', li).focus({ preventScroll: true });
       suivre('passage-menu');
-      return toast(`${parId[l.id].nom} : ${F.court}`);
+      return toast(`C’est noté : ${F.court}`);
     }
     const sug = e.target.closest('[data-suggestion]');
     if (sug) {
       const p = parId[sug.dataset.suggestion];
       if (!ajoutDirect(p)) return ouvrirFiche(p.id);
-      ajouterAuPanier(p.id, { ...ligneVide }); return toast(`${p.nom} ajouté`);
+      ajouterAuPanier(p.id, { ...ligneVide });
+      const li = $$('.ligne', panierDlg).pop(); if (li) $('[data-delta="1"]', li).focus({ preventScroll: true });
+      return toast(`Ajouté : ${p.nom}`);
     }
     const s = e.target.closest('[data-ligne-suppr]');
-    if (s) { panier.splice(Number(s.dataset.ligneSuppr), 1); return sauver(); }
-    if (e.target.closest('[data-fermer-panier]')) return fermerDialog(panierDlg);
-    if (e.target.closest('[data-vider]')) { panier = []; commandeEnvoyee = false; sauver(); fermerDialog(panierDlg); return toast('Merci, à tout de suite !'); }
+    if (s) return supprimerLigne(Number(s.dataset.ligneSuppr));
+    const fermer = e.target.closest('[data-fermer-panier]');
+    if (fermer) {
+      if (fermer.matches('a')) { e.preventDefault(); apresRetour = () => $('#carte').scrollIntoView({ behavior: mouvementReduit ? 'auto' : 'smooth' }); }
+      return fermerDialog(panierDlg);
+    }
+    if (e.target.closest('[data-vider]')) { panier = []; commandeEnvoyee = false; brouillon.retrait = brouillon.remarque = ''; garderBrouillon(); sauver(); fermerDialog(panierDlg); return toast('Merci, à tout de suite !'); }
     if (e.target.closest('[data-retour]')) { commandeEnvoyee = false; return rendrePanier(); }
     if (e.target.closest('[data-envoyer]')) {
       const form = $('[data-commande]', panierDlg);
       const errEnvoi = $('#err-envoi', panierDlg);
+      const refuser = texte => { errEnvoi.textContent = texte; errEnvoi.hidden = false; errEnvoi.scrollIntoView({ block: 'nearest' }); };
       errEnvoi.hidden = true;
-      // Anti-robot : le champ piège doit rester vide et un humain met au moins 3 s à remplir
-      if (form.site.value || Date.now() - panierOuvertA < 3000) {
-        errEnvoi.textContent = 'Vérifiez votre commande puis appuyez à nouveau sur « Envoyer ».';
-        errEnvoi.hidden = false;
-        return;
-      }
-      const nom = form.nom.value.trim().replace(/\s+/g, ' ');
+      const nom = form.nom.value.trim().replace(/\s+/g, ' ').replace(/’/g, "'");
       if (!verifierChamp(form.nom, /^[\p{L}][\p{L}' -]{1,39}$/u.test(nom))) { form.nom.focus(); return; }
+      if (!majRetrait()) { refuser('L’heure choisie est passée. Voici les heures encore possibles : choisissez, puis appuyez à nouveau sur « Envoyer ».'); form.retrait.focus(); return; }
+      // Anti-robot : le champ piège doit rester vide et un humain met au moins 1,5 s à lire son panier
+      if (form.site.value || Date.now() - panierOuvertA < 1500) return refuser('Vérifiez votre commande puis appuyez à nouveau sur « Envoyer ».');
       // Une commande par minute au maximum
       const derniere = Number(lire('efes.dernier-envoi.v1', 0));
       const attente = Math.ceil((60000 - (Date.now() - derniere)) / 1000);
-      if (attente > 0) {
-        errEnvoi.textContent = `Une commande vient d’être envoyée. Patientez ${attente} s avant d’en envoyer une autre, ou appelez-nous.`;
-        errEnvoi.hidden = false;
-        return;
-      }
+      if (attente > 0 && attente <= 60) return refuser(`Une commande vient d’être envoyée. Patientez ${attente} s avant d’en envoyer une autre, ou appelez-nous.`);
       const f = { nom, retrait: form.retrait.value, remarque: form.remarque.value.trim() };
       ecrire('efes.dernier-envoi.v1', Date.now());
       if (parWhatsApp) {
-        window.open(`https://wa.me/${R.whatsapp}?text=${encodeURIComponent(messageWhatsApp(f))}`, '_blank', 'noopener');
+        window.open(lienWhatsApp(messageWhatsApp(f)), '_blank', 'noopener');
         suivre('commande-whatsapp');
       } else {
         dernierRecap = { retrait: f.retrait.replace(/^Dès que possible \((vers [^)]+)\)$/, 'dès que possible, $1'), texte: messageWhatsApp(f).split('\n').slice(2).join('\n') };
         suivre('commande-telephone');
       }
+      dernierMessage = parWhatsApp ? messageWhatsApp(f) : '';
       ecrire(CLE_DERNIERE, { date: Date.now(), lignes: panier.map(({ id, formule, boisson, base, viandes, option, supp, note, qte }) => ({ id, formule, boisson, base, viandes, option, supp, note, qte })) });
       commandeEnvoyee = true;
       rendrePanier();
@@ -814,14 +973,17 @@
     const form = e.target.closest('[data-commande]'); if (!form) return;
     brouillon.nom = form.nom.value; brouillon.retrait = form.retrait.value; brouillon.remarque = form.remarque.value;
     if (e.target.name === 'nom' && e.target.value.trim().length >= 2) verifierChamp(e.target, true);
-    ecrire('efes.client.v1', brouillon);
+    garderBrouillon();
   });
-  panierDlg.addEventListener('change', e => { if (e.target.name === 'retrait') { brouillon.retrait = e.target.value; ecrire('efes.client.v1', brouillon); } });
+  panierDlg.addEventListener('change', e => { if (e.target.name === 'retrait') { brouillon.retrait = e.target.value; garderBrouillon(); } });
 
   /* ---------- Toast ---------- */
   let minuteurToast;
   function toast(txt, { panier = false } = {}) {
     const t = $('[data-toast]');
+    /* Une fenêtre ouverte passe devant toute la page : le message s'affiche dedans, sinon on ne le verrait pas */
+    const hote = panierDlg.open ? panierDlg : document.body;
+    if (t.parentNode !== hote) { t.classList.remove('visible'); hote.append(t); void t.offsetWidth; }
     t.innerHTML = `${icone('check')}<span>${echap(txt)}</span>${panier ? '<button class="toast-action" type="button" data-ouvrir-panier>Voir le panier</button>' : ''}`;
     t.classList.toggle('avec-action', panier);
     t.classList.add('visible');
@@ -852,7 +1014,7 @@
     if (o) { e.preventDefault(); return ouvrirFiche(o.dataset.ouvrirPlat, o.dataset.formule); }
     const r = e.target.closest('[data-rayon], [data-aller-rayon]');
     if (r) { e.preventDefault(); return choisirFiltre(r.dataset.rayon || r.dataset.allerRayon); }
-    if (e.target.closest('[data-ouvrir-panier]')) { suivre('ouverture-panier'); rendrePanier(); return ouvrirDialog(panierDlg); }
+    if (e.target.closest('[data-ouvrir-panier]')) { suivre('ouverture-panier'); return ouvrirPanier(); }
   });
 
   /* En-tête : fond rouge plein dès qu'on quitte le haut de page */
@@ -882,7 +1044,9 @@
   });
   brancherNavBasse();
   surDefilement();
-  setInterval(majStatut, 60 * 1000);
+  setInterval(() => { majStatut(); if (panierDlg.open && document.activeElement.id !== 'c-retrait') majRetrait(); }, 60 * 1000);
+  /* Retour sur l'onglet après un moment : l'horaire et les heures de retrait se remettent à jour tout de suite */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { majStatut(); rendreHoraires(); if (panierDlg.open) majRetrait(); } });
 
   /* Pour les tests */
   window.__efes = { statut, creneauxRetrait, messageWhatsApp, panier: () => panier };

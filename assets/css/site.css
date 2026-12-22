@@ -214,7 +214,7 @@ button { cursor: pointer; }
 .diapo-texte { display: grid; gap: 12px; justify-items: start; min-width: 0; }
 /* entrée en cascade du texte */
 .diapo-texte > * { transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease; }
-.diapo:not(.active) .diapo-texte > * { transform: translateY(18px); opacity: 0; }
+.diapo:not(.active) .diapo-texte > * { transform: translateX(calc(var(--cote, 1) * 26px)); opacity: 0; }
 .diapo.active .diapo-texte > :nth-child(2) { transition-delay: .06s; }
 .diapo.active .diapo-texte > :nth-child(3) { transition-delay: .12s; }
 .diapo.active .diapo-texte > :nth-child(4) { transition-delay: .18s; }
@@ -250,7 +250,7 @@ button { cursor: pointer; }
   filter: drop-shadow(0 22px 18px rgba(70, 0, 0, .45));
   transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .5s ease;
 }
-.diapo:not(.active) .diapo-visuel img { transform: translateX(40px) scale(.85) rotate(8deg); opacity: 0; }
+.diapo:not(.active) .diapo-visuel img { transform: translateX(calc(var(--cote, 1) * 56px)) scale(.9) rotate(calc(var(--cote, 1) * 5deg)); opacity: 0; }
 .diapo.active .diapo-visuel img { animation: flotte 6s ease-in-out 1s infinite; }
 @keyframes flotte { 50% { translate: 0 -8px; rotate: -1deg; } }
 /* prix : pastille jaune dentelée, façon autocollant */
@@ -275,12 +275,12 @@ button { cursor: pointer; }
 .points { display: flex; }
 .points button { position: relative; width: 40px; height: 44px; border: 0; padding: 0; background: none; }
 .points button::before, .points button::after { content: ""; position: absolute; left: 8px; right: 8px; top: 19px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.35); }
-.points button::after { background: var(--jaune); right: auto; width: 0; }
+.points button::after { background: var(--jaune); transform: scaleX(0); transform-origin: left; }
 .points button[aria-selected="true"] { width: 68px; }
 .points button[aria-selected="true"]::before { background: rgba(255,255,255,.9); }
 .points button[aria-selected="true"]::after { animation: minuteur 7s linear forwards; }
 .hero.en-pause .points button::after { animation-play-state: paused; }
-@keyframes minuteur { from { width: 0; } to { width: calc(100% - 16px); } }
+@keyframes minuteur { to { transform: scaleX(1); } }
 .hero-pause { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--blanc); display: grid; place-items: center; padding: 0; opacity: .85; }
 .hero-pause svg { width: 16px; height: 16px; }
 @media (hover: hover) { .hero-pause:hover { background: rgba(255,255,255,.14); opacity: 1; } }
@@ -413,7 +413,7 @@ button { cursor: pointer; }
 .filtres::-webkit-scrollbar { display: none; }
 .filtre {
   flex: none; min-height: 44px; border: 1.5px solid var(--trait); background: var(--blanc); color: var(--noir); border-radius: 999px;
-  padding: 0 18px; font-size: .86rem; font-weight: 500; white-space: nowrap; transition: all .15s ease;
+  padding: 0 18px; font-size: .86rem; font-weight: 500; white-space: nowrap; transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
 }
 .filtre[aria-selected="true"] { background: var(--rouge); border-color: var(--rouge); color: var(--blanc); font-weight: 600; box-shadow: 0 8px 16px -8px rgba(163,23,63,.8); }
 .filtre:active { transform: scale(.96); }
@@ -450,13 +450,13 @@ button { cursor: pointer; }
 .plat-actions { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
 .btn-oeil {
   width: 44px; height: 44px; border-radius: 50%; border: 0; background: #efebe7; color: var(--noir);
-  display: grid; place-items: center; flex: none; transition: all .15s ease;
+  display: grid; place-items: center; flex: none; transition: background-color .18s ease, color .18s ease;
 }
 .btn-oeil svg { width: 18px; height: 18px; }
 .btn-ajouter {
   display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 12px; border-radius: 999px; flex: 1; max-width: 140px;
   border: 1.5px solid var(--noir); background: var(--noir); color: var(--blanc); font-weight: 600; font-size: .8rem; white-space: nowrap;
-  transition: all .15s ease;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
 }
 .btn-ajouter svg { width: 16px; height: 16px; }
 .btn-ajouter:active { background: var(--rouge); border-color: var(--rouge); }
@@ -678,7 +678,7 @@ dialog::backdrop { background: rgba(29, 10, 10, .6); backdrop-filter: blur(3px);
 .choix-formule { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .option { position: relative; }
 .option input { position: absolute; opacity: 0; pointer-events: none; }
-.option > span { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--gris-clair); background: var(--blanc); cursor: pointer; transition: all .15s ease; height: 100%; min-height: 44px; }
+.option > span { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--gris-clair); background: var(--blanc); cursor: pointer; transition: background-color .18s ease, border-color .18s ease; height: 100%; min-height: 44px; }
 .option > span b { font-weight: 800; }
 .option > span small { color: var(--gris); font-size: .76rem; }
 .option > span .prix { font-weight: 900; color: var(--rouge); font-size: 1.1rem; margin-top: 4px; }
@@ -766,7 +766,7 @@ dialog::backdrop { background: rgba(29, 10, 10, .6); backdrop-filter: blur(3px);
 .toast {
   position: fixed; z-index: 80; left: 50%; bottom: calc(var(--nav-basse) + var(--bas-securite) + 16px); transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
   background: var(--noir); color: var(--blanc); padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: .88rem;
-  display: flex; align-items: center; gap: 10px; box-shadow: var(--ombre-forte); transition: all .25s ease; max-width: calc(100vw - 32px);
+  display: flex; align-items: center; gap: 10px; box-shadow: var(--ombre-forte); transition: opacity .22s ease, transform .32s cubic-bezier(.2,.8,.2,1); max-width: calc(100vw - 32px);
 }
 .toast svg { width: 18px; height: 18px; color: var(--jaune); flex: none; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
@@ -1222,3 +1222,106 @@ html.avec-apercu dialog { --haut-securite: env(safe-area-inset-top, 0px); }
 .etapes .wrap { display: block; text-align: center; }
 .etapes-titre { margin: 0 0 4px; }
 .etapes-texte { margin: 0 auto; max-width: 46em; font-size: .92rem; line-height: 1.5; color: var(--gris); }
+
+/* =====================================================================
+   Corrections (22/12/2026)
+   ===================================================================== */
+/* Carte : la description d'un plat se lit en entier, elle n'est plus coupée par « … » */
+.plat p { display: block; -webkit-line-clamp: none; overflow: visible; }
+/* Fiche : le prix d'un supplément n'est pas plus gros que son nom */
+.pastilles-choix .option > span { gap: 6px; }
+.pastilles-choix .option small.prix { margin: 0; font-size: .8rem; font-weight: 700; opacity: 1; }
+/* Rayons : centrés quand ils tiennent tous à l'écran */
+.rayons-liste.tient { justify-content: center; }
+/* Ordinateur : la barre des rayons collée en haut a la couleur de la page, sans rectangle blanc au milieu */
+@media (min-width: 1024px) { .filtres { background: var(--creme); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+/* Un numéro de téléphone ne se coupe jamais en deux */
+.envoye a[href^="tel:"], .petit-texte a[href^="tel:"], .apercu-panier b { white-space: nowrap; }
+/* Recherche : la croix pour effacer aux couleurs du site (bleue par défaut dans Chrome) */
+.recherche input::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-left: 8px; cursor: pointer; background: var(--gris);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 5 10 10M15 5 5 15' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 5 10 10M15 5 5 15' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Message « ajouté » : le nom du plat s'affiche en entier, et le message ne recouvre plus le rond du panier */
+@media (max-width: 1023px) {
+  .toast.avec-action { bottom: calc(var(--nav-basse) + var(--bas-securite) + 34px); }
+  .toast.avec-action span { white-space: normal; line-height: 1.25; }
+}
+.toast:not(.avec-action) { width: max-content; }
+/* Message pendant que le panier est ouvert : en haut du panier, sans cacher ni les plats ni le bouton Envoyer */
+.panier .toast { top: calc(var(--haut-securite) + 13px); bottom: auto; transform: translate(-50%, -12px); }
+.panier .toast.visible { transform: translate(-50%, 0); }
+@media (min-width: 640px) { .panier .toast { left: auto; right: 225px; transform: translate(50%, -12px); } .panier .toast.visible { transform: translate(50%, 0); } }
+/* Pages légales sur ordinateur : « Commander » à droite de l'en-tête, pas au milieu */
+.page-legale .entete-wrap { display: flex; }
+.page-legale .entete-actions { margin-left: auto; }
+
+/* =====================================================================
+   Effets plus fluides et finitions (22/12/2026) : même design
+   ===================================================================== */
+/* Haut de page : tout s'arrête quand on ne le regarde plus (batterie, défilement plus fluide) */
+.diapo.active .diapo-visuel img { will-change: translate, rotate; }
+.hero.hors-ecran .diapo-visuel img, .hero.hors-ecran .points button::after { animation-play-state: paused; }
+.diapo.pose, .diapo.pose * { transition: none !important; }
+/* L'ancien texte s'efface avant que le nouveau n'arrive : deux titres ne se lisent plus l'un sur l'autre */
+.diapo:not(.active) .diapo-texte > * { transition: opacity .16s ease-out, transform .3s ease-in; }
+.diapo.active .diapo-texte > :nth-child(1) { transition-delay: .12s; }
+.diapo.active .diapo-texte > :nth-child(2) { transition-delay: .16s; }
+.diapo.active .diapo-texte > :nth-child(3) { transition-delay: .21s; }
+.diapo.active .diapo-texte > :nth-child(4) { transition-delay: .26s; }
+
+/* Fiche et panier : ils glissent à l'ouverture ET à la fermeture (avant, ils disparaissaient d'un coup) */
+dialog:not([open]) { pointer-events: none; }
+/* Place fixe même pendant la fermeture (Safari retire la fenêtre du premier plan tout de suite) */
+.fiche, .panier { position: fixed; inset-block: 0; z-index: 100; }
+@media (max-width: 639px) { .fiche-visuel { touch-action: none; } }
+@supports (transition-behavior: allow-discrete) {
+  .fiche[open] .fiche-boite, .panier[open] .panier-boite { animation: none; }
+  dialog { transition: translate .26s cubic-bezier(.4,0,.8,.4), opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  dialog[open] { transition: translate .38s cubic-bezier(.22,.9,.24,1), opacity .22s ease, display .38s allow-discrete, overlay .38s allow-discrete; }
+  dialog::backdrop { opacity: 0; transition: opacity .26s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  dialog[open]::backdrop { opacity: 1; }
+  .fiche, .panier { translate: 0 100%; }
+  .fiche[open], .panier[open] { translate: 0 0; }
+  @starting-style { .fiche[open], .panier[open] { translate: 0 100%; } dialog[open]::backdrop { opacity: 0; } }
+  @media (min-width: 640px) {
+    .fiche { translate: 0 18px; opacity: 0; } .fiche[open] { opacity: 1; }
+    .panier { translate: 100% 0; }
+    @starting-style { .fiche[open] { translate: 0 18px; opacity: 0; } .panier[open] { translate: 100% 0; } }
+  }
+}
+.fiche.tiree { transition: none; }
+@media (prefers-reduced-motion: reduce) { dialog::backdrop { transition: none !important; } }
+
+/* Questions fréquentes : la réponse se déroule en douceur (navigateurs récents) */
+@supports (interpolate-size: allow-keywords) {
+  html { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .3s cubic-bezier(.2,.8,.2,1), opacity .2s ease, content-visibility .3s allow-discrete; }
+  .faq details[open]::details-content { height: auto; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .faq details::details-content { transition: none !important; } }
+.faq summary::after { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+
+/* Boutons : une vraie réponse au doigt */
+.btn-ajouter:active, .fav .btn-ajouter:active { transform: scale(.95); }
+.quantite button { border-radius: 50%; transition: background-color .15s ease, transform .1s ease; }
+.quantite button:active:not(:disabled) { background: rgba(138, 28, 58, .12); transform: scale(.92); }
+@media (hover: hover) { .quantite button:hover:not(:disabled) { background: rgba(138, 28, 58, .08); } }
+
+/* Liste des heures : une flèche dessinée comme le reste du site */
+select.saisie {
+  -webkit-appearance: none; appearance: none; padding-right: 44px; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238a1c3a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 18px;
+}
+
+/* Les mêmes titres partout : panier, page introuvable et pages légales suivent la carte */
+.envoye strong:first-of-type, .panier-vide strong, .page-404 h1, .page-texte h1 { font-family: var(--f-titre); font-weight: 800; text-transform: none; letter-spacing: 0; line-height: 1.12; font-variant-numeric: lining-nums; }
+.envoye > strong, .panier-vide > strong { font-size: 1.65rem; color: var(--rouge-fonce); }
+.page-texte h1 { color: var(--rouge-fonce); text-wrap: balance; }
+.page-texte h2 { text-transform: none; letter-spacing: 0; font-size: 1.12rem; }
+.page-404 .code { font-variant-numeric: lining-nums; font-weight: 800; color: var(--or); }
+.page-404 h1 { font-size: clamp(1.7rem, 6vw, 2.5rem); text-wrap: balance; }
+/* Bières : cadre blanc comme les autres cartes (il restait en crème) */
+.bieres-boite { background: var(--blanc); border-color: var(--trait); }
