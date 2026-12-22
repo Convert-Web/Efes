@@ -147,7 +147,7 @@
         <div class="diapo-visuel">
           <span class="soleil" aria-hidden="true"></span>
           ${detour(d.photo || detourPlat(p), { alt: p.nom, lazy: i > 0, sizes: '(min-width: 768px) 560px, 278px' })}
-          <div class="badge-prix"><small>${d.formule === 'menu' ? 'Le menu' : 'Seulement'}</small><strong>${prixBadge(prixDe(p, d.formule))}</strong></div>
+          <div class="badge-prix"><small>${d.formule === 'menu' ? 'Avec frites' : 'Seulement'}</small><strong>${prixBadge(prixDe(p, d.formule))}</strong></div>
         </div>
       </div>`;
     }).join('');
@@ -165,7 +165,13 @@
       btnPause.innerHTML = icone(pauseVoulue ? 'lecture' : 'pause');
     };
     const aller = i => {
+      const avant = courant, sens = i < avant ? -1 : 1;
       courant = (i + diapos.length) % diapos.length;
+      if (courant === avant) return;
+      /* Le nouveau plat arrive d'un côté, l'ancien repart de l'autre */
+      const entre = $('#diapo-' + courant), sort = $('#diapo-' + avant);
+      entre.classList.add('pose'); entre.style.setProperty('--cote', sens); void entre.offsetWidth; entre.classList.remove('pose');
+      sort.style.setProperty('--cote', -sens);
       $$('.diapo').forEach((el, k) => {
         const actif = k === courant;
         el.classList.toggle('active', actif);
@@ -194,6 +200,7 @@
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) aller(courant + (dx < 0 ? 1 : -1));
     });
     hero.addEventListener('touchcancel', () => { depart = null; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => hero.classList.toggle('hors-ecran', !e.isIntersecting)).observe(hero);
     majLecture();
   }
 
@@ -453,7 +460,7 @@
         </fieldset>` : ''}
         ${p.base ? `<div class="champ"><label for="f-base">Base de la pizza <small>(obligatoire)</small></label><input class="saisie" id="f-base" name="base" placeholder="Ex. tomate ou crème fraîche" maxlength="60" required aria-describedby="err-base"><p class="erreur" id="err-base" hidden>Indiquez la base de votre pizza.</p></div>` : ''}
         ${p.choix ? `<div class="champ"><label for="f-viandes">${p.choix > 1 ? `Vos ${p.choix} viandes` : 'Votre viande'} <small>(obligatoire)</small></label><input class="saisie" id="f-viandes" name="viandes" placeholder="${p.choix > 1 ? 'Ex. kebab et poulet' : 'Ex. kebab'}" maxlength="90" required aria-describedby="err-viandes"><p class="erreur" id="err-viandes" hidden>${p.choix > 1 ? `Indiquez vos ${p.choix} viandes.` : 'Indiquez votre viande.'}</p></div>` : ''}
-        <div class="champ"><label for="f-note">Une précision ? <small>(sans oignons, bien cuit…)</small></label><textarea class="zone" id="f-note" name="note" maxlength="160" placeholder="${p.option === 'sauces' ? 'Ex. sans oignons, sauce à part' : 'Ex. sans tomates'}"></textarea></div>
+        <div class="champ"><label for="f-note">Une précision ? <small>${p.option === 'sauces' ? '(sans oignons, bien cuit…)' : '(facultatif)'}</small></label><textarea class="zone" id="f-note" name="note" maxlength="160" placeholder="${p.option === 'sauces' ? 'Ex. sans oignons, sauce à part' : ''}"></textarea></div>
       </div>
       <div class="fiche-pied">
         <div class="quantite" role="group" aria-label="Quantité">
@@ -575,6 +582,27 @@
     d.addEventListener('pointerdown', e => { appuiDehors = e.target === d; });
     d.addEventListener('click', e => { if (e.target === d && appuiDehors) fermerDialog(d); });
   });
+
+  /* La poignée en haut de la fiche (téléphone) : on la tire vers le bas pour fermer */
+  (() => {
+    let depart = null, dernier = 0, vitesse = 0, quand = 0;
+    const poignee = e => e.touches.length === 1 && window.innerWidth < 640 && e.target.closest('.fiche-visuel') && !e.target.closest('button');
+    fiche.addEventListener('touchstart', e => { if (poignee(e)) { depart = dernier = e.touches[0].clientY; vitesse = 0; quand = e.timeStamp; fiche.classList.add('tiree'); } }, { passive: true });
+    fiche.addEventListener('touchmove', e => {
+      if (depart == null) return;
+      const y = e.touches[0].clientY; vitesse = (y - dernier) / Math.max(1, e.timeStamp - quand); dernier = y; quand = e.timeStamp;
+      fiche.style.translate = `0 ${Math.max(0, y - depart)}px`;
+    }, { passive: true });
+    const lacher = () => {
+      if (depart == null) return;
+      const tire = dernier - depart; depart = null;
+      fiche.classList.remove('tiree'); void fiche.offsetWidth;
+      fiche.style.translate = '';
+      if (tire > 110 || (tire > 30 && vitesse > .6)) fermerDialog(fiche);
+    };
+    fiche.addEventListener('touchend', lacher);
+    fiche.addEventListener('touchcancel', () => { dernier = depart; lacher(); });
+  })();
 
   /* ---------- Panier ---------- */
   let panier = lire(CLE_PANIER, []).filter(l => parId[l.id]);
