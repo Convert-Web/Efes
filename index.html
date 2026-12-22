@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#6e1027">
+<meta name="theme-color" content="#8c1a2f">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://efes.convertweb.fr/">
 <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
@@ -26,17 +26,18 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Assiette de grillades d’Efes sur fond bordeaux">
+<meta property="og:image:alt" content="Restaurant Efes, spécialités turques à Montereau : une assiette de grillades sur fond bordeaux">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Restaurant Efes · Spécialités turques à Montereau">
 <meta name="twitter:description" content="88 rue Jean Jaurès à Montereau-Fault-Yonne. Ouvert 7j/7 de 11h à minuit.">
 <meta name="twitter:image" content="https://efes.convertweb.fr/assets/img/og-image.jpg">
-<meta name="twitter:image:alt" content="Assiette de grillades d’Efes sur fond bordeaux">
+<meta name="twitter:image:alt" content="Restaurant Efes, spécialités turques à Montereau : une assiette de grillades sur fond bordeaux">
 
-<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/plats/assiette-mixte-420.webp" imagesrcset="assets/img/plats/assiette-mixte-160.webp 160w, assets/img/plats/assiette-mixte-420.webp 420w, assets/img/plats/assiette-mixte-600.webp 600w, assets/img/plats/assiette-mixte-840.webp 840w" imagesizes="(min-width: 768px) 560px, 300px" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261221a">
+<link rel="preload" href="assets/fonts/alegreya-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/alegreya-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(min-width: 900px)" type="image/webp" href="assets/img/broche-1080.webp" imagesrcset="assets/img/broche-720.webp 720w, assets/img/broche-1080.webp 1080w, assets/img/broche-1440.webp 1440w" imagesizes="52vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 899px)" type="image/webp" href="assets/img/broche-large-800.webp" imagesrcset="assets/img/broche-large-480.webp 480w, assets/img/broche-large-800.webp 800w, assets/img/broche-large-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222a">
 
 <script type="application/ld+json">
 {
@@ -84,280 +85,108 @@
 </head>
 <body>
 <!-- APERÇU : à retirer à la signature du gérant -->
-<div class="apercu-bandeau" role="note"><span>Aperçu proposé par <a href="https://www.convertweb.fr/">ConvertWEB</a> : ce n’est pas encore le site officiel du restaurant.</span></div>
+<div class="apercu-bandeau" role="region" aria-label="Site d’aperçu"><span>Aperçu proposé par <a href="https://www.convertweb.fr/">ConvertWEB</a> : ce n’est pas encore le site officiel du restaurant.</span></div>
 
-<!-- Icônes -->
+<!-- Icônes, et « Efes » dans l'écriture de la carte papier -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="i-sac" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.08-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.02.89.9-2.94-.2-.31a8.2 8.2 0 1 1 6.82 3.69Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.76 2.76 0 0 0-.86 2.05 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.71c.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></symbol>
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-scooter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M15 17l-1.5-7H11M13.5 10h3l1.5 4.5M4 13h5l1.5 4"/><path d="M3 8h6"/></g></symbol>
-  <symbol id="i-horloge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-lieu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
-  <symbol id="i-etoile" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z"/></symbol>
-  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2V8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 10h6M9 14h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-oeil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/></g></symbol>
-  <symbol id="i-coeur" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-liste" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></g></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6" stroke-linecap="round"/></g></symbol>
-  <symbol id="i-loupe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></g></symbol>
-  <symbol id="i-gauche" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-droite" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-embleme" viewBox="0 0 32 44"><circle cx="16" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M3 22.5h26" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M16 16.5 25.5 30 16 43.5 6.5 30Zm0 7.5-4.2 6 4.2 6 4.2-6Z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
-  <symbol id="i-lecture" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
-  <symbol id="i-fleche-courbe" viewBox="0 0 80 60"><path d="M6 50C14 22 36 10 64 12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M52 2l16 10-14 13" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="efes" viewBox="-30 -750 1780 1010"><path fill="currentColor" d="M50 0Q34 0 26 -13Q19 -26 19 -47Q19 -76 28 -115Q38 -154 52 -196Q67 -238 82 -276Q97 -315 108 -342H53Q45 -342 45 -348Q45 -354 54 -364Q63 -375 75 -383Q87 -391 95 -391H129Q154 -450 176 -502Q198 -553 231 -611Q239 -625 246 -638Q253 -650 262 -660Q208 -653 152 -639Q95 -625 51 -603Q7 -581 -11 -551Q-12 -548 -15 -548Q-17 -548 -18 -552Q-20 -556 -19 -561Q-9 -587 6 -611Q21 -635 35 -649Q57 -672 95 -682Q133 -692 174 -695Q214 -698 243 -698H441Q476 -698 504 -700Q531 -703 550 -703Q581 -703 586 -688Q587 -684 588 -680Q588 -677 588 -672Q588 -652 579 -626Q570 -601 560 -578Q549 -554 543 -539Q542 -534 538 -532Q533 -530 529 -530Q524 -530 520 -532Q517 -534 518 -546Q520 -557 523 -572Q526 -587 526 -598Q526 -630 500 -648Q475 -665 437 -665Q409 -665 391 -660Q373 -656 362 -639Q322 -580 290 -518Q257 -456 229 -391H490Q493 -391 486 -379Q480 -367 470 -354Q461 -342 454 -342H207Q196 -314 181 -274Q166 -234 154 -195Q141 -156 134 -128Q128 -104 128 -85Q128 -60 144 -47Q159 -34 198 -34Q252 -34 306 -38Q360 -43 412 -58Q457 -71 492 -93Q528 -115 544 -148Q546 -152 550 -152Q557 -152 557 -141Q557 -139 556 -136Q556 -133 555 -129Q547 -103 536 -83Q525 -63 513 -49Q485 -15 441 -8Q397 0 353 0ZM493 248Q441 248 419 223Q397 198 397 169Q397 151 404 135Q412 119 425 112Q435 107 443 107Q454 107 463 114Q472 121 472 133Q472 136 472 138Q471 141 470 144Q464 149 458 159Q453 169 451 179Q450 181 450 184Q450 187 450 189Q450 202 458 211Q466 220 476 220Q502 220 526 201Q550 182 570 154Q591 125 607 96Q623 67 633 46Q679 -47 720 -148Q762 -249 799 -345H771Q753 -345 734 -339Q714 -333 703 -313Q687 -282 668 -247Q650 -212 627 -177Q623 -170 620 -170Q615 -170 615 -185Q615 -203 621 -215Q636 -240 650 -270Q665 -301 677 -329Q689 -357 695 -375Q700 -389 706 -394Q711 -399 729 -397L817 -390Q829 -422 840 -452Q852 -483 863 -511Q886 -569 916 -622Q946 -675 990 -708Q1035 -742 1099 -742Q1136 -743 1162 -731Q1188 -719 1200 -686Q1203 -677 1203 -665Q1203 -645 1193 -624Q1183 -603 1166 -595Q1161 -592 1155 -591Q1149 -590 1144 -590Q1131 -590 1121 -597Q1111 -604 1111 -617Q1111 -623 1114 -630Q1132 -643 1139 -667Q1140 -671 1140 -674Q1141 -677 1141 -680Q1141 -700 1126 -709Q1120 -714 1113 -716Q1106 -717 1099 -717Q1066 -717 1040 -686Q1008 -649 982 -595Q955 -541 934 -485Q914 -429 898 -386Q939 -386 978 -388Q1016 -389 1044 -392Q1072 -396 1078 -400Q1071 -381 1054 -370Q1038 -359 1005 -354Q982 -350 950 -348Q918 -347 884 -346L855 -262Q841 -222 822 -169Q802 -116 777 -58Q752 -1 722 53Q691 107 656 152Q620 196 580 222Q539 248 493 248ZM1201 -14Q1155 10 1104 10Q1061 10 1024 -11Q987 -32 974 -78Q968 -99 968 -122Q968 -160 982 -200Q995 -241 1017 -275Q1051 -328 1103 -363Q1155 -398 1218 -398Q1265 -398 1291 -374Q1317 -350 1317 -318Q1317 -280 1292 -252Q1266 -223 1225 -208Q1205 -201 1182 -198Q1160 -194 1140 -194Q1099 -194 1077 -205Q1058 -156 1058 -115Q1058 -78 1075 -54Q1092 -31 1129 -31Q1160 -31 1190 -48Q1221 -65 1248 -90Q1274 -115 1292 -138Q1306 -155 1316 -170Q1326 -185 1337 -204Q1348 -224 1363 -253Q1367 -260 1370 -260Q1376 -260 1376 -244Q1376 -235 1374 -224Q1371 -214 1365 -203Q1351 -178 1332 -148Q1312 -119 1292 -92Q1274 -68 1251 -48Q1228 -28 1201 -14ZM1110 -227Q1115 -224 1121 -223Q1127 -222 1133 -222Q1153 -222 1173 -232Q1193 -241 1207 -251Q1230 -267 1246 -289Q1262 -311 1264 -339Q1265 -351 1258 -360Q1252 -368 1236 -368Q1228 -368 1216 -365Q1200 -361 1184 -350Q1168 -339 1153 -324Q1148 -319 1136 -304Q1123 -290 1112 -272Q1101 -255 1101 -242Q1101 -231 1110 -227ZM1432 20Q1398 20 1368 11Q1338 2 1319 -17Q1300 -36 1300 -65Q1300 -87 1314 -108Q1327 -129 1352 -129Q1363 -129 1372 -124Q1381 -119 1384 -111Q1383 -110 1379 -104Q1375 -99 1374 -97Q1365 -79 1365 -64Q1365 -43 1380 -30Q1396 -17 1421 -17Q1454 -18 1478 -40Q1503 -63 1503 -94Q1503 -112 1495 -128Q1482 -155 1460 -174Q1439 -194 1420 -214Q1400 -234 1391 -262Q1387 -275 1387 -294Q1387 -313 1392 -332Q1397 -350 1407 -363Q1421 -382 1449 -398Q1484 -417 1531 -417Q1562 -417 1586 -409Q1604 -403 1618 -390Q1631 -376 1631 -354Q1631 -329 1616 -306Q1600 -284 1571 -279Q1553 -277 1539 -286Q1525 -294 1529 -318Q1556 -324 1568 -340Q1574 -349 1574 -358Q1574 -375 1560 -382Q1547 -388 1535 -388Q1520 -388 1506 -384Q1493 -381 1482 -373Q1460 -354 1460 -329Q1460 -325 1462 -320Q1463 -315 1464 -310Q1469 -297 1479 -286Q1489 -275 1499 -267Q1524 -249 1550 -228Q1577 -207 1590 -177Q1600 -156 1600 -134Q1600 -104 1585 -80Q1570 -55 1551 -41Q1584 -55 1616 -90Q1647 -126 1670 -161Q1685 -184 1698 -204Q1710 -225 1723 -250Q1727 -257 1730 -257Q1736 -257 1736 -240Q1736 -233 1734 -223Q1731 -213 1726 -203Q1708 -173 1692 -148Q1676 -122 1653 -92Q1607 -31 1555 -6Q1503 20 1432 20Z"/></symbol>
 </svg>
 
-<a class="sr" href="#carte">Aller à la carte</a>
+<main id="haut">
+  <a class="sr evitement" href="#carte">Aller à la carte</a>
 
-<!-- EN-TÊTE -->
-<header class="entete" id="entete">
-  <div class="wrap entete-wrap">
-    <a class="logo" href="#haut" aria-label="Restaurant Efes, retour en haut">
-      <span class="logo-nom"><span class="logo-le">Restaurant</span> <span class="logo-mot">Efes</span></span>
-    </a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#carte">La carte</a>
-      <a href="#assiettes">Nos assiettes</a>
-      <a href="#avis">Avis</a>
-      <a href="#infos">Nous trouver</a>
-    </nav>
-    <div class="entete-actions">
-      <span class="statut" data-statut>Horaires</span>
-      <a class="btn btn-faim grand-ecran" href="#carte">J’ai faim !</a>
-      <button class="rond rond-panier grand-ecran" type="button" data-ouvrir-panier aria-label="Ouvrir le panier">
-        <svg aria-hidden="true"><use href="#i-sac"/></svg>
-        <span class="compteur" data-compteur>0</span>
-      </button>
+  <!-- COUVERTURE -->
+  <section class="couverture" aria-labelledby="titre-efes">
+    <picture class="couverture-photo">
+      <source media="(min-width: 900px)" type="image/webp" srcset="assets/img/broche-720.webp 720w, assets/img/broche-1080.webp 1080w, assets/img/broche-1440.webp 1440w" sizes="52vw">
+      <img src="assets/img/broche-large-800.webp" srcset="assets/img/broche-large-480.webp 480w, assets/img/broche-large-800.webp 800w, assets/img/broche-large-1200.webp 1200w" sizes="100vw" alt="Le döner tranché au couteau, directement sur la broche" width="800" height="615" fetchpriority="high">
+    </picture>
+    <p class="couverture-haut"><span>88 rue Jean Jaurès, Montereau</span><span data-statut>Ouvert 7j/7, de 11h à minuit</span></p>
+    <div class="couverture-texte">
+      <h1 id="titre-efes"><span class="sr">Restaurant Efes, spécialités turques à Montereau-Fault-Yonne</span>
+        <svg class="mot-restaurant" viewBox="0 -760 3960 1000" aria-hidden="true"><path fill="currentColor" d="M18 0Q30 -50 50 -112Q71 -173 98 -240Q124 -307 152 -373Q180 -439 206 -500Q232 -560 266 -622Q273 -634 278 -644Q284 -654 291 -661Q252 -660 208 -652Q163 -643 122 -628Q82 -613 54 -593Q25 -573 17 -549Q16 -546 13 -546Q4 -546 4 -560Q4 -563 6 -569Q15 -595 28 -615Q42 -635 56 -649Q89 -683 130 -690Q171 -698 217 -698H460Q502 -698 535 -690Q568 -681 590 -666Q619 -647 632 -620Q645 -592 645 -562Q645 -516 625 -480Q605 -444 572 -418Q540 -392 500 -376Q460 -360 419 -352L387 -346Q411 -265 448 -200Q485 -135 525 -86Q565 -37 597 -2Q582 1 551 1Q524 1 499 0Q474 -2 474 -2Q449 -2 425 -29Q401 -56 379 -98Q357 -141 340 -188Q322 -234 310 -274Q299 -314 295 -336Q295 -339 294 -342Q294 -345 294 -349Q294 -355 296 -360Q299 -364 307 -365Q357 -371 398 -383Q439 -396 473 -418Q507 -441 528 -474Q549 -508 549 -554Q549 -591 528 -622Q508 -652 463 -662Q451 -665 438 -666Q424 -667 410 -668Q388 -638 364 -596Q340 -554 317 -508Q294 -461 274 -416Q253 -370 237 -332Q229 -311 214 -271Q198 -231 182 -184Q166 -137 154 -94Q143 -50 143 -22Q143 -7 147 0ZM827 -14Q781 10 730 10Q687 10 650 -11Q613 -32 600 -78Q594 -99 594 -122Q594 -160 608 -200Q621 -241 643 -275Q677 -328 729 -363Q781 -398 844 -398Q891 -398 917 -374Q943 -350 943 -318Q943 -280 918 -252Q892 -223 851 -208Q831 -201 808 -198Q786 -194 766 -194Q725 -194 703 -205Q684 -156 684 -115Q684 -78 701 -54Q718 -31 755 -31Q786 -31 816 -48Q847 -65 874 -90Q900 -115 918 -138Q932 -155 942 -170Q952 -185 963 -204Q974 -224 989 -253Q993 -260 996 -260Q1002 -260 1002 -244Q1002 -235 1000 -224Q997 -214 991 -203Q977 -178 958 -148Q938 -119 918 -92Q900 -68 877 -48Q854 -28 827 -14ZM736 -227Q741 -224 747 -223Q753 -222 759 -222Q779 -222 799 -232Q819 -241 833 -251Q856 -267 872 -289Q888 -311 890 -339Q891 -351 884 -360Q878 -368 862 -368Q854 -368 842 -365Q826 -361 810 -350Q794 -339 779 -324Q774 -319 762 -304Q749 -290 738 -272Q727 -255 727 -242Q727 -231 736 -227ZM1058 20Q1024 20 994 11Q964 2 945 -17Q926 -36 926 -65Q926 -87 940 -108Q953 -129 978 -129Q989 -129 998 -124Q1007 -119 1010 -111Q1009 -110 1005 -104Q1001 -99 1000 -97Q991 -79 991 -64Q991 -43 1006 -30Q1022 -17 1047 -17Q1080 -18 1104 -40Q1129 -63 1129 -94Q1129 -112 1121 -128Q1108 -155 1086 -174Q1065 -194 1046 -214Q1026 -234 1017 -262Q1013 -275 1013 -294Q1013 -313 1018 -332Q1023 -350 1033 -363Q1047 -382 1075 -398Q1110 -417 1157 -417Q1188 -417 1212 -409Q1230 -403 1244 -390Q1257 -376 1257 -354Q1257 -329 1242 -306Q1226 -284 1197 -279Q1179 -277 1165 -286Q1151 -294 1155 -318Q1182 -324 1194 -340Q1200 -349 1200 -358Q1200 -375 1186 -382Q1173 -388 1161 -388Q1146 -388 1132 -384Q1119 -381 1108 -373Q1086 -354 1086 -329Q1086 -325 1088 -320Q1089 -315 1090 -310Q1095 -297 1105 -286Q1115 -275 1125 -267Q1150 -249 1176 -228Q1203 -207 1216 -177Q1226 -156 1226 -134Q1226 -104 1211 -80Q1196 -55 1177 -41Q1210 -55 1242 -90Q1273 -126 1296 -161Q1311 -184 1324 -204Q1336 -225 1349 -250Q1353 -257 1356 -257Q1362 -257 1362 -240Q1362 -233 1360 -223Q1357 -213 1352 -203Q1334 -173 1318 -148Q1302 -122 1279 -92Q1233 -31 1181 -6Q1129 20 1058 20ZM1394 6Q1365 6 1350 -17Q1343 -28 1340 -43Q1337 -58 1337 -74Q1337 -90 1339 -106Q1341 -123 1344 -139Q1349 -165 1356 -186Q1362 -208 1369 -228V-229Q1361 -214 1349 -196Q1337 -179 1332 -171Q1325 -160 1321 -160Q1317 -160 1317 -169Q1317 -189 1329 -213Q1337 -229 1351 -254Q1365 -280 1380 -310Q1395 -340 1406 -368H1339Q1334 -368 1337 -376Q1340 -384 1346 -392Q1352 -399 1355 -399H1431Q1442 -425 1456 -455Q1471 -485 1490 -512Q1508 -538 1530 -555Q1552 -572 1577 -572Q1588 -572 1604 -572Q1621 -572 1625 -573Q1604 -559 1576 -518Q1548 -476 1515 -399H1616Q1619 -399 1614 -392Q1609 -384 1602 -376Q1594 -368 1587 -368H1501Q1488 -335 1472 -296Q1457 -257 1444 -220Q1432 -182 1426 -151Q1422 -132 1422 -116Q1422 -78 1446 -78Q1462 -78 1484 -94Q1506 -110 1528 -138Q1548 -164 1566 -194Q1585 -224 1598 -249Q1602 -256 1605 -256Q1611 -256 1611 -240Q1611 -232 1608 -222Q1606 -211 1600 -201Q1586 -177 1567 -148Q1548 -120 1528 -92Q1514 -74 1492 -51Q1469 -28 1444 -11Q1418 6 1394 6ZM1867 6Q1836 6 1824 -18Q1813 -42 1813 -77Q1813 -109 1819 -140Q1822 -154 1826 -168Q1829 -183 1834 -199Q1817 -168 1798 -139Q1780 -110 1761 -88Q1729 -49 1694 -23Q1658 3 1623 3Q1595 3 1576 -18Q1556 -38 1556 -89Q1556 -141 1574 -196Q1592 -251 1624 -298Q1657 -346 1702 -375Q1746 -404 1799 -404Q1816 -404 1836 -399Q1856 -394 1873 -380Q1890 -367 1896 -343Q1897 -345 1898 -346Q1900 -347 1901 -348Q1915 -370 1933 -385Q1951 -400 1973 -400Q1984 -400 2004 -399Q2024 -398 2033 -399Q2028 -395 2020 -383Q2011 -371 2004 -358Q1997 -346 1993 -339Q1966 -287 1944 -236Q1922 -185 1910 -138Q1907 -128 1906 -120Q1905 -111 1905 -103Q1905 -77 1922 -77Q1938 -77 1962 -97Q1997 -125 2024 -167Q2050 -209 2070 -248Q2074 -255 2077 -255Q2083 -255 2083 -238Q2083 -230 2080 -220Q2078 -210 2073 -201Q2059 -177 2036 -142Q2014 -107 1986 -74Q1958 -40 1928 -17Q1897 6 1867 6ZM1668 -81Q1671 -80 1677 -80Q1696 -80 1718 -96Q1740 -112 1762 -138Q1784 -163 1801 -189Q1845 -259 1866 -294Q1887 -329 1890 -334Q1885 -351 1872 -359Q1860 -367 1843 -367Q1821 -367 1796 -355Q1772 -343 1755 -326Q1729 -300 1706 -259Q1682 -218 1668 -178Q1653 -138 1653 -111Q1653 -86 1668 -81ZM2084 6Q2058 6 2042 -18Q2025 -43 2029 -95Q2031 -117 2039 -151Q2047 -185 2060 -224Q2074 -264 2091 -302Q2108 -339 2128 -368Q2139 -383 2150 -386Q2162 -390 2193 -390H2241Q2224 -366 2205 -330Q2186 -294 2170 -258Q2154 -223 2145 -199Q2143 -192 2137 -174Q2131 -157 2126 -136Q2121 -115 2121 -97Q2121 -81 2127 -70Q2133 -59 2149 -59Q2168 -60 2190 -83Q2212 -106 2234 -142Q2256 -178 2278 -218Q2299 -257 2316 -292Q2334 -326 2346 -345Q2361 -368 2378 -386Q2395 -403 2417 -403Q2425 -403 2438 -402Q2452 -402 2466 -402Q2479 -402 2484 -403Q2478 -399 2470 -387Q2462 -375 2454 -362Q2447 -350 2443 -342Q2417 -290 2392 -238Q2368 -185 2356 -138Q2351 -120 2351 -107Q2351 -77 2371 -77Q2385 -77 2411 -97Q2431 -113 2450 -138Q2471 -164 2489 -194Q2507 -224 2520 -249Q2524 -256 2527 -256Q2533 -256 2533 -240Q2533 -232 2530 -222Q2528 -211 2522 -201Q2508 -177 2489 -148Q2470 -120 2450 -92Q2436 -74 2413 -51Q2390 -28 2364 -11Q2339 6 2315 6Q2301 6 2289 0Q2277 -5 2269 -21Q2259 -42 2259 -78Q2259 -89 2260 -102Q2261 -114 2263 -127Q2248 -106 2232 -88Q2215 -70 2198 -52Q2160 -14 2134 -4Q2107 6 2084 6ZM2649 7Q2617 7 2603 -20Q2592 -44 2592 -77Q2592 -114 2603 -159Q2614 -204 2633 -251Q2640 -268 2652 -294Q2663 -320 2679 -345Q2665 -333 2646 -326Q2627 -318 2609 -318Q2595 -318 2586 -322Q2578 -306 2560 -270Q2542 -234 2512 -185Q2509 -180 2506 -186Q2504 -191 2504 -201Q2504 -209 2506 -218Q2508 -227 2512 -235Q2522 -254 2532 -274Q2542 -295 2550 -311Q2558 -327 2559 -331Q2541 -340 2532 -356Q2523 -373 2523 -389Q2523 -405 2530 -418Q2538 -431 2553 -438Q2562 -441 2570 -441Q2592 -441 2606 -427Q2605 -423 2604 -418Q2604 -414 2604 -409Q2604 -378 2629 -363Q2654 -348 2683 -352Q2697 -372 2715 -387Q2733 -402 2754 -402Q2765 -402 2786 -401Q2806 -400 2815 -401Q2809 -397 2801 -385Q2793 -373 2786 -360Q2779 -347 2775 -340Q2748 -288 2725 -236Q2702 -185 2690 -138Q2688 -129 2686 -122Q2685 -114 2685 -106Q2685 -76 2705 -76Q2719 -76 2745 -96Q2768 -115 2786 -138Q2806 -164 2824 -194Q2842 -224 2855 -249Q2860 -257 2862 -257Q2868 -257 2868 -239Q2868 -232 2866 -222Q2864 -212 2859 -203Q2844 -178 2825 -148Q2806 -119 2786 -91Q2773 -73 2750 -50Q2726 -27 2700 -10Q2673 7 2649 7ZM3124 6Q3093 6 3082 -18Q3070 -42 3070 -77Q3070 -109 3076 -140Q3079 -154 3082 -168Q3086 -183 3091 -199Q3074 -168 3056 -139Q3037 -110 3018 -88Q2986 -49 2950 -23Q2915 3 2880 3Q2852 3 2832 -18Q2813 -38 2813 -89Q2813 -141 2831 -196Q2849 -251 2882 -298Q2914 -346 2958 -375Q3003 -404 3056 -404Q3073 -404 3093 -399Q3113 -394 3130 -380Q3147 -367 3153 -343Q3154 -345 3156 -346Q3157 -347 3158 -348Q3172 -370 3190 -385Q3208 -400 3230 -400Q3241 -400 3261 -399Q3281 -398 3290 -399Q3285 -395 3276 -383Q3268 -371 3261 -358Q3254 -346 3250 -339Q3223 -287 3201 -236Q3179 -185 3167 -138Q3164 -128 3163 -120Q3162 -111 3162 -103Q3162 -77 3179 -77Q3195 -77 3219 -97Q3254 -125 3280 -167Q3307 -209 3327 -248Q3331 -255 3334 -255Q3340 -255 3340 -238Q3340 -230 3338 -220Q3335 -210 3330 -201Q3316 -177 3294 -142Q3271 -107 3243 -74Q3215 -40 3184 -17Q3154 6 3124 6ZM2925 -81Q2928 -80 2934 -80Q2953 -80 2975 -96Q2997 -112 3019 -138Q3041 -163 3058 -189Q3102 -259 3123 -294Q3144 -329 3147 -334Q3142 -351 3130 -359Q3117 -367 3100 -367Q3078 -367 3054 -355Q3029 -343 3012 -326Q2986 -300 2962 -259Q2939 -218 2924 -178Q2910 -138 2910 -111Q2910 -86 2925 -81ZM3558 6Q3524 6 3512 -14Q3499 -35 3499 -62Q3499 -95 3512 -142Q3525 -188 3542 -236Q3560 -283 3574 -320Q3578 -329 3578 -339Q3578 -350 3571 -355Q3564 -360 3553 -360Q3537 -360 3517 -350Q3486 -334 3458 -299Q3430 -264 3413 -226Q3394 -183 3379 -140Q3364 -97 3355 -70Q3349 -53 3344 -35Q3339 -17 3334 0H3237Q3237 0 3244 -25Q3250 -50 3260 -75Q3277 -119 3294 -163Q3312 -207 3325 -241Q3329 -251 3338 -278Q3346 -306 3354 -336Q3361 -366 3361 -385Q3361 -396 3358 -400Q3367 -400 3378 -400Q3390 -401 3400 -401Q3414 -401 3426 -400Q3439 -399 3443 -395Q3455 -386 3455 -369Q3455 -357 3450 -345Q3446 -333 3444 -325Q3458 -338 3473 -350Q3488 -362 3519 -381Q3537 -392 3564 -399Q3591 -406 3613 -406Q3670 -406 3670 -353Q3670 -344 3668 -333Q3667 -322 3662 -309Q3657 -293 3646 -265Q3635 -237 3624 -206Q3612 -174 3604 -146Q3596 -118 3596 -101Q3596 -77 3614 -77Q3630 -77 3654 -97Q3677 -116 3694 -138Q3715 -164 3732 -194Q3750 -223 3763 -248Q3768 -256 3770 -256Q3776 -256 3776 -239Q3776 -231 3774 -220Q3771 -210 3766 -201Q3752 -177 3733 -148Q3714 -119 3694 -92Q3680 -73 3657 -50Q3634 -27 3608 -10Q3582 6 3558 6ZM3809 6Q3780 6 3765 -17Q3758 -28 3755 -43Q3752 -58 3752 -74Q3752 -90 3754 -106Q3756 -123 3759 -139Q3764 -165 3770 -186Q3777 -208 3784 -228V-229Q3776 -214 3764 -196Q3752 -179 3747 -171Q3740 -160 3736 -160Q3732 -160 3732 -169Q3732 -189 3744 -213Q3752 -229 3766 -254Q3780 -280 3795 -310Q3810 -340 3821 -368H3754Q3749 -368 3752 -376Q3755 -384 3761 -392Q3767 -399 3770 -399H3846Q3857 -425 3872 -455Q3886 -485 3904 -512Q3923 -538 3945 -555Q3967 -572 3992 -572Q4003 -572 4020 -572Q4036 -572 4040 -573Q4019 -559 3991 -518Q3963 -476 3930 -399H4031Q4034 -399 4029 -392Q4024 -384 4016 -376Q4009 -368 4002 -368H3916Q3903 -335 3888 -296Q3872 -257 3860 -220Q3847 -182 3841 -151Q3837 -132 3837 -116Q3837 -78 3861 -78Q3877 -78 3899 -94Q3921 -110 3943 -138Q3963 -164 3982 -194Q4000 -224 4013 -249Q4017 -256 4020 -256Q4026 -256 4026 -240Q4026 -232 4024 -222Q4021 -211 4015 -201Q4001 -177 3982 -148Q3963 -120 3943 -92Q3929 -74 3906 -51Q3884 -28 3858 -11Q3833 6 3809 6Z"/></svg>
+        <svg class="mot-efes" viewBox="-60 -780 1830 1070" aria-hidden="true" data-plume>
+          <defs><mask id="plume" maskUnits="userSpaceOnUse" x="-60" y="-780" width="1830" height="1070"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path class="trait" pathLength="1" d="M518 -520C530 -590 560 -668 500 -682C400 -690 300 -688 230 -678C120 -662 30 -620 -20 -545" stroke-width="130" style="--t:0.25s;--d:0.22s"/><path class="trait" pathLength="1" d="M335 -690C280 -610 230 -490 180 -380C120 -250 60 -120 75 -40C90 10 250 -8 350 -18C450 -30 520 -80 548 -155" stroke-width="150" style="--t:0.49s;--d:0.34s"/><path class="trait" pathLength="1" d="M40 -365H500" stroke-width="90" style="--t:0.85s;--d:0.1s"/><path class="trait" pathLength="1" d="M1150 -590C1220 -640 1190 -735 1100 -735C960 -730 900 -560 845 -400C780 -230 740 -100 680 30C610 170 540 240 470 235C400 225 410 130 470 125" stroke-width="150" style="--t:0.97s;--d:0.42s"/><path class="trait" pathLength="1" d="M612 -170C660 -250 680 -330 712 -372C780 -372 950 -355 1085 -395" stroke-width="100" style="--t:1.41s;--d:0.24s"/><path class="trait" pathLength="1" d="M1085 -205C1200 -190 1310 -260 1300 -330C1290 -400 1170 -400 1090 -320C1000 -240 980 -130 1010 -60C1040 5 1130 10 1220 -50C1300 -110 1350 -190 1375 -265" stroke-width="130" style="--t:1.67s;--d:0.36s"/><path class="trait" pathLength="1" d="M1555 -300C1650 -320 1620 -405 1530 -405C1430 -400 1390 -310 1440 -250C1500 -180 1560 -150 1550 -80C1540 -20 1470 10 1400 -8C1320 -30 1320 -100 1380 -120" stroke-width="145" style="--t:2.05s;--d:0.34s"/><path class="trait" pathLength="1" d="M1430 5C1590 5 1660 -110 1735 -265" stroke-width="110" style="--t:2.41s;--d:0.18s"/></g></mask></defs>
+          <path class="encre" fill="currentColor" d="M50 0Q34 0 26 -13Q19 -26 19 -47Q19 -76 28 -115Q38 -154 52 -196Q67 -238 82 -276Q97 -315 108 -342H53Q45 -342 45 -348Q45 -354 54 -364Q63 -375 75 -383Q87 -391 95 -391H129Q154 -450 176 -502Q198 -553 231 -611Q239 -625 246 -638Q253 -650 262 -660Q208 -653 152 -639Q95 -625 51 -603Q7 -581 -11 -551Q-12 -548 -15 -548Q-17 -548 -18 -552Q-20 -556 -19 -561Q-9 -587 6 -611Q21 -635 35 -649Q57 -672 95 -682Q133 -692 174 -695Q214 -698 243 -698H441Q476 -698 504 -700Q531 -703 550 -703Q581 -703 586 -688Q587 -684 588 -680Q588 -677 588 -672Q588 -652 579 -626Q570 -601 560 -578Q549 -554 543 -539Q542 -534 538 -532Q533 -530 529 -530Q524 -530 520 -532Q517 -534 518 -546Q520 -557 523 -572Q526 -587 526 -598Q526 -630 500 -648Q475 -665 437 -665Q409 -665 391 -660Q373 -656 362 -639Q322 -580 290 -518Q257 -456 229 -391H490Q493 -391 486 -379Q480 -367 470 -354Q461 -342 454 -342H207Q196 -314 181 -274Q166 -234 154 -195Q141 -156 134 -128Q128 -104 128 -85Q128 -60 144 -47Q159 -34 198 -34Q252 -34 306 -38Q360 -43 412 -58Q457 -71 492 -93Q528 -115 544 -148Q546 -152 550 -152Q557 -152 557 -141Q557 -139 556 -136Q556 -133 555 -129Q547 -103 536 -83Q525 -63 513 -49Q485 -15 441 -8Q397 0 353 0ZM493 248Q441 248 419 223Q397 198 397 169Q397 151 404 135Q412 119 425 112Q435 107 443 107Q454 107 463 114Q472 121 472 133Q472 136 472 138Q471 141 470 144Q464 149 458 159Q453 169 451 179Q450 181 450 184Q450 187 450 189Q450 202 458 211Q466 220 476 220Q502 220 526 201Q550 182 570 154Q591 125 607 96Q623 67 633 46Q679 -47 720 -148Q762 -249 799 -345H771Q753 -345 734 -339Q714 -333 703 -313Q687 -282 668 -247Q650 -212 627 -177Q623 -170 620 -170Q615 -170 615 -185Q615 -203 621 -215Q636 -240 650 -270Q665 -301 677 -329Q689 -357 695 -375Q700 -389 706 -394Q711 -399 729 -397L817 -390Q829 -422 840 -452Q852 -483 863 -511Q886 -569 916 -622Q946 -675 990 -708Q1035 -742 1099 -742Q1136 -743 1162 -731Q1188 -719 1200 -686Q1203 -677 1203 -665Q1203 -645 1193 -624Q1183 -603 1166 -595Q1161 -592 1155 -591Q1149 -590 1144 -590Q1131 -590 1121 -597Q1111 -604 1111 -617Q1111 -623 1114 -630Q1132 -643 1139 -667Q1140 -671 1140 -674Q1141 -677 1141 -680Q1141 -700 1126 -709Q1120 -714 1113 -716Q1106 -717 1099 -717Q1066 -717 1040 -686Q1008 -649 982 -595Q955 -541 934 -485Q914 -429 898 -386Q939 -386 978 -388Q1016 -389 1044 -392Q1072 -396 1078 -400Q1071 -381 1054 -370Q1038 -359 1005 -354Q982 -350 950 -348Q918 -347 884 -346L855 -262Q841 -222 822 -169Q802 -116 777 -58Q752 -1 722 53Q691 107 656 152Q620 196 580 222Q539 248 493 248ZM1201 -14Q1155 10 1104 10Q1061 10 1024 -11Q987 -32 974 -78Q968 -99 968 -122Q968 -160 982 -200Q995 -241 1017 -275Q1051 -328 1103 -363Q1155 -398 1218 -398Q1265 -398 1291 -374Q1317 -350 1317 -318Q1317 -280 1292 -252Q1266 -223 1225 -208Q1205 -201 1182 -198Q1160 -194 1140 -194Q1099 -194 1077 -205Q1058 -156 1058 -115Q1058 -78 1075 -54Q1092 -31 1129 -31Q1160 -31 1190 -48Q1221 -65 1248 -90Q1274 -115 1292 -138Q1306 -155 1316 -170Q1326 -185 1337 -204Q1348 -224 1363 -253Q1367 -260 1370 -260Q1376 -260 1376 -244Q1376 -235 1374 -224Q1371 -214 1365 -203Q1351 -178 1332 -148Q1312 -119 1292 -92Q1274 -68 1251 -48Q1228 -28 1201 -14ZM1110 -227Q1115 -224 1121 -223Q1127 -222 1133 -222Q1153 -222 1173 -232Q1193 -241 1207 -251Q1230 -267 1246 -289Q1262 -311 1264 -339Q1265 -351 1258 -360Q1252 -368 1236 -368Q1228 -368 1216 -365Q1200 -361 1184 -350Q1168 -339 1153 -324Q1148 -319 1136 -304Q1123 -290 1112 -272Q1101 -255 1101 -242Q1101 -231 1110 -227ZM1432 20Q1398 20 1368 11Q1338 2 1319 -17Q1300 -36 1300 -65Q1300 -87 1314 -108Q1327 -129 1352 -129Q1363 -129 1372 -124Q1381 -119 1384 -111Q1383 -110 1379 -104Q1375 -99 1374 -97Q1365 -79 1365 -64Q1365 -43 1380 -30Q1396 -17 1421 -17Q1454 -18 1478 -40Q1503 -63 1503 -94Q1503 -112 1495 -128Q1482 -155 1460 -174Q1439 -194 1420 -214Q1400 -234 1391 -262Q1387 -275 1387 -294Q1387 -313 1392 -332Q1397 -350 1407 -363Q1421 -382 1449 -398Q1484 -417 1531 -417Q1562 -417 1586 -409Q1604 -403 1618 -390Q1631 -376 1631 -354Q1631 -329 1616 -306Q1600 -284 1571 -279Q1553 -277 1539 -286Q1525 -294 1529 -318Q1556 -324 1568 -340Q1574 -349 1574 -358Q1574 -375 1560 -382Q1547 -388 1535 -388Q1520 -388 1506 -384Q1493 -381 1482 -373Q1460 -354 1460 -329Q1460 -325 1462 -320Q1463 -315 1464 -310Q1469 -297 1479 -286Q1489 -275 1499 -267Q1524 -249 1550 -228Q1577 -207 1590 -177Q1600 -156 1600 -134Q1600 -104 1585 -80Q1570 -55 1551 -41Q1584 -55 1616 -90Q1647 -126 1670 -161Q1685 -184 1698 -204Q1710 -225 1723 -250Q1727 -257 1730 -257Q1736 -257 1736 -240Q1736 -233 1734 -223Q1731 -213 1726 -203Q1708 -173 1692 -148Q1676 -122 1653 -92Q1607 -31 1555 -6Q1503 20 1432 20Z"/>
+        </svg>
+      </h1>
+      <p class="couverture-metier">Spécialités turques, restauration rapide</p>
+      <p class="couverture-infos">Des assiettes complètes, du döner coupé à la broche et la pizza turque, tous les jours de 11h à minuit.</p>
+      <div class="couverture-boutons">
+        <a class="btn" href="#carte">Commander</a>
+        <a class="btn btn-contour" href="tel:+33164700366">01 64 70 03 66</a>
+      </div>
+      <p class="couverture-note"><a href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener" data-suivi="avis-google">4,2 sur 5 sur Google, 849 avis</a></p>
+    </div>
+  </section>
+
+  <!-- BARRE DES RAYONS : reste en haut pendant qu'on parcourt la carte -->
+  <nav class="rail" aria-label="Rayons de la carte">
+    <div class="wrap rail-wrap">
+      <a class="rail-logo" href="#haut" aria-label="Restaurant Efes, retour en haut"><svg aria-hidden="true"><use href="#efes"/></svg></a>
+      <div class="rail-liste" data-rayons></div>
+      <button class="rail-panier" type="button" data-ouvrir-panier>Ma commande<span class="compteur" data-compteur>0</span></button>
+    </div>
+  </nav>
+
+  <!-- LA CARTE (remplie par js/donnees.js) -->
+  <div class="carte" id="carte">
+    <div class="wrap carte-grille">
+      <div class="carte-plats">
+        <p class="mode-emploi">Touchez un plat, choisissez votre sauce, puis envoyez la commande sur WhatsApp. Vous la récupérez au comptoir et vous payez sur place.</p>
+        <div class="reprise-zone" data-reprise hidden></div>
+        <div data-carte></div>
+        <noscript><p class="mode-emploi">La carte a besoin de JavaScript pour s’afficher. Vous pouvez aussi commander par téléphone au 01 64 70 03 66.</p></noscript>
+
+        <!-- BIÈRES : information, servies au restaurant uniquement -->
+        <section class="rayon rayon-bieres" aria-labelledby="titre-bieres" data-bieres-bloc>
+          <div class="rayon-tete"><h2 id="titre-bieres">Nos bières</h2><p>Servies au restaurant uniquement, ni en ligne ni à emporter.</p></div>
+          <ul class="bieres-liste" data-bieres></ul>
+          <p class="rayon-note">L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente interdite aux mineurs de moins de 18 ans.</p>
+        </section>
+        <p class="carte-pied">Prix TTC. Liste des allergènes disponible au comptoir. Photos d’illustration.</p>
+      </div>
+
+      <!-- Ordinateur : la commande à côté de la carte -->
+      <aside class="cote" aria-label="Votre commande">
+        <div class="cote-boite">
+          <h2>Votre commande</h2>
+          <div data-cote></div>
+          <p class="cote-infos"><span data-delai>Prête en 15 minutes environ</span><br>À emporter, payée au comptoir</p>
+        </div>
+      </aside>
     </div>
   </div>
-</header>
 
-<main id="haut">
-
-  <!-- HERO BORDEAUX -->
-  <section class="hero" aria-roledescription="carrousel" aria-label="Nos spécialités">
-    <h1 class="invisible">Restaurant Efes, spécialités turques à Montereau-Fault-Yonne : assiettes, döner kebab et pizza turque</h1>
-    <div class="hero-deco" aria-hidden="true"><span class="hero-grain"></span></div>
+  <!-- ADRESSE ET HORAIRES : le bas de la carte papier -->
+  <section class="infos" id="infos" aria-labelledby="titre-infos">
     <div class="wrap">
-      <div class="diapos" data-diapos></div>
-      <div class="hero-commandes">
-        <div class="points" role="tablist" aria-label="Choisir une spécialité" data-points></div>
-        <button class="hero-pause" type="button" data-pause aria-label="Mettre en pause le défilement"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <h2 class="sr" id="titre-infos">Horaires, adresse et téléphone</h2>
+      <p class="infos-heures" data-ouverture>Ouvert 7j/7 de 11h jusqu’à minuit</p>
+      <table class="infos-table" data-horaires hidden><caption class="sr">Horaires d’ouverture</caption><tbody></tbody></table>
+      <div class="infos-grille">
+        <address>88, rue Jean Jaurès<br>77130 Montereau-Fault-Yonne</address>
+        <p class="infos-tel">Tél. <a href="tel:+33164700366">01 64 70 03 66</a></p>
       </div>
-      <ul class="rassure">
-        <li><svg aria-hidden="true"><use href="#i-etoile"/></svg>4,2/5 · 849 avis Google</li>
-        <li><svg aria-hidden="true"><use href="#i-horloge"/></svg><span data-delai>Prêt en ~15 min</span></li>
-        <li><svg aria-hidden="true"><use href="#i-sac"/></svg>Paiement au comptoir</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- BARRE DES RAYONS -->
-  <section class="rayons" aria-label="Rayons de la carte">
-    <div class="wrap rayons-wrap">
-      <button class="fleche" type="button" data-defiler="-1" aria-label="Rayons précédents"><svg aria-hidden="true"><use href="#i-gauche"/></svg></button>
-      <div class="rayons-liste" data-rayons role="tablist" aria-label="Rayons"></div>
-      <button class="fleche" type="button" data-defiler="1" aria-label="Rayons suivants"><svg aria-hidden="true"><use href="#i-droite"/></svg></button>
-    </div>
-  </section>
-
-  <!-- COMMENT ÇA MARCHE -->
-  <section class="etapes" aria-labelledby="titre-etapes">
-    <div class="wrap">
-      <h2 class="etapes-titre" id="titre-etapes">Comment commander&nbsp;?</h2>
-      <p class="etapes-texte">Choisissez vos plats sur la carte et envoyez la commande sur WhatsApp. Il ne reste plus qu’à passer la chercher et payer au comptoir.</p>
-    </div>
-  </section>
-
-  <!-- OFFRES (cartes) -->
-  <section class="offres fond-creme" id="offres" aria-labelledby="titre-offres">
-    <div class="wrap">
-      <h2 class="sr" id="titre-offres">Nos offres</h2>
-      <div class="cartes-offres">
-        <article class="offre" data-ouvrir-plat="assiette-efes">
-          <div class="offre-texte">
-            <h3>Assiette<br>Efes</h3>
-            <p>3 brochettes et döner,<br>frites et blé cassé</p>
-            <strong class="offre-prix" data-prix-de="assiette-efes">12,00 €</strong>
-          </div>
-          <img src="assets/img/plats/assiette-mixte-420.webp" srcset="assets/img/plats/assiette-mixte-160.webp 160w, assets/img/plats/assiette-mixte-420.webp 420w, assets/img/plats/assiette-mixte-600.webp 600w, assets/img/plats/assiette-mixte-840.webp 840w" sizes="(min-width: 1024px) 180px, 40vw" alt="Assiette de grillades avec frites et salade" width="420" height="270" loading="lazy" decoding="async">
-          <span class="sticker">Maison</span>
-          <button class="sr" type="button" data-plat="assiette-efes">Commander l’assiette Efes</button>
-        </article>
-        <article class="offre offre-rouge" data-ouvrir-plat="doner" data-formule="menu">
-          <div class="offre-texte">
-            <h3>Döner kebab<br>avec frites</h3>
-            <p>Sauce au choix,<br>le classique turc</p>
-            <strong class="offre-prix" data-prix-de="doner" data-formule-prix="menu">5,50 €</strong>
-          </div>
-          <img src="assets/img/plats/kebab-420.webp" srcset="assets/img/plats/kebab-160.webp 160w, assets/img/plats/kebab-420.webp 420w, assets/img/plats/kebab-600.webp 600w, assets/img/plats/kebab-840.webp 840w" sizes="(min-width: 1024px) 180px, 40vw" alt="Sandwich döner kebab" width="420" height="223" loading="lazy" decoding="async">
-          <button class="sr" type="button" data-plat="doner" data-formule="menu">Commander le döner kebab avec frites</button>
-        </article>
-        <a class="offre" href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener">
-          <div class="offre-texte">
-            <h3>Nous<br>trouver</h3>
-            <p>88 rue Jean Jaurès<br>Montereau-Fault-Yonne</p>
-            <span class="offre-lien">Itinéraire</span>
-          </div>
-          <svg class="carte-illu" viewBox="0 0 140 120" role="img" aria-label="Plan avec repère">
-            <path d="M10 30 50 16l40 14 40-14v76l-40 14-40-14-40 14Z" fill="#f6dfb4"/>
-            <path d="M50 16v76l40 14V30Z" fill="#efcb8a"/>
-            <path d="M18 66c18-6 30 12 50 4s30-22 54-10" fill="none" stroke="#2aa6a0" stroke-width="7" stroke-linecap="round"/>
-            <path d="M30 40l16 8M88 52l20-8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-            <path d="M80 8a18 18 0 0 0-18 18c0 15 18 32 18 32s18-17 18-32A18 18 0 0 0 80 8Z" fill="#a3173f"/>
-            <circle cx="80" cy="26" r="6.5" fill="#fff"/>
-          </svg>
-        </a>
-        <article class="offre offre-large" data-aller-rayon="salades-pizzas">
-          <div class="offre-texte">
-            <h3>Pizza turque<br>dès 2,50 €</h3>
-            <p>Nature, au döner ou avec frites</p>
-            <span class="offre-lien">Voir les pizzas</span>
-          </div>
-          <div class="offre-rond"><img src="assets/img/plats/pizza-turque-420.webp" srcset="assets/img/plats/pizza-turque-160.webp 160w, assets/img/plats/pizza-turque-420.webp 420w, assets/img/plats/pizza-turque-600.webp 600w, assets/img/plats/pizza-turque-840.webp 840w" sizes="(min-width: 1024px) 230px, 40vw" alt="Pizza turque" width="420" height="270" loading="lazy" decoding="async"></div>
-          <button class="sr" type="button" data-aller-rayon="salades-pizzas">Voir les pizzas turques</button>
-        </article>
-        <a class="offre offre-large" href="#infos">
-          <div class="offre-texte">
-            <h3>Ouvert 7j/7<br>jusqu’à minuit</h3>
-            <p>De 11h à minuit, sans interruption</p>
-            <span class="offre-lien">Horaires et adresse</span>
-          </div>
-          <div class="offre-rond offre-rond-jaune"><img src="assets/img/cut/assiette-420.webp" srcset="assets/img/cut/assiette-160.webp 160w, assets/img/cut/assiette-420.webp 420w, assets/img/cut/assiette-600.webp 600w, assets/img/cut/assiette-840.webp 840w" sizes="(min-width: 1024px) 230px, 40vw" alt="Assiette adana kebab" width="420" height="171" loading="lazy" decoding="async"></div>
-        </a>
+      <p data-titres hidden></p>
+      <div class="infos-boutons">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn-contour" href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener" data-suivi="avis-google">Donner votre avis sur Google</a>
       </div>
     </div>
   </section>
 
-  <!-- LA CARTE -->
-  <section class="carte" id="carte" aria-labelledby="titre-carte">
-    <div class="wrap">
-      <div class="carte-tete">
-        <h2 class="titre-carte" id="titre-carte">Notre <em>Carte</em></h2>
-        <p>Grillades, döner et pizza turque préparés à la commande, rue Jean Jaurès. Choisissez un rayon, touchez un plat pour choisir votre sauce, puis ajoutez-le au panier.</p>
-      </div>
-      <div class="reprise-zone" data-reprise hidden></div>
-      <div class="filtres" role="tablist" aria-label="Filtrer la carte" data-filtres></div>
-      <label class="recherche">
-        <span class="sr">Rechercher un plat</span>
-        <svg aria-hidden="true"><use href="#i-loupe"/></svg>
-        <input type="search" id="recherche" placeholder="Rechercher un plat…" autocomplete="off" data-recherche>
-      </label>
-      <div class="grille-plats" data-carte aria-live="polite"></div>
-      <div class="vide" data-vide hidden><strong>Aucun plat trouvé</strong>Essayez un autre mot, par exemple « poulet » ou « döner ».</div>
-      <div class="voir-plus"><button class="btn" type="button" data-voir-plus hidden>Voir plus</button></div>
-      <p class="carte-pied">Prix TTC · Assiettes servies avec salade, tomates, oignons, frites et blé cassé · Glaces au choix de 2,00 à 2,50 €, à demander au comptoir · Allergènes : liste disponible au comptoir · Photos d’illustration</p>
-    </div>
-  </section>
-
-
-  <!-- NOS ASSIETTES : la carte papier du restaurant -->
-  <section class="carte-efes" id="assiettes" aria-labelledby="titre-assiettes">
-    <div class="wrap ce-grille">
-      <div class="ce-texte">
-        <p class="ce-sur">Spécialités turques</p>
-        <h2 id="titre-assiettes">Nos assiettes</h2>
-        <p class="ce-intro">Toutes nos assiettes sont composées de salade, tomates, oignons, frites et blé cassé. Choisissez votre sauce :</p>
-        <ul class="ce-sauces" aria-label="Sauces au choix"><li>Sauce blanche</li><li>Harissa</li><li>Ketchup</li><li>Mayonnaise</li><li>Moutarde</li><li>Samouraï</li><li>Algérienne</li><li>Barbecue</li></ul>
-        <ol class="ce-liste" aria-label="Les assiettes et leurs prix">
-          <li><button type="button" data-plat="assiette-efes"><span class="ce-nom">Efes <small>(brochette poulet + agneau + adana + döner)</small></span><i aria-hidden="true"></i><b data-prix-de="assiette-efes"></b></button></li>
-          <li><button type="button" data-plat="assiette-mixte"><span class="ce-nom">Mixte <small>(brochette poulet + merguez + côtelette d’agneau + döner)</small></span><i aria-hidden="true"></i><b data-prix-de="assiette-mixte"></b></button></li>
-          <li><button type="button" data-plat="assiette-cotelette"><span class="ce-nom">Côtelettes d’agneau <small>(2 pièces)</small></span><i aria-hidden="true"></i><b data-prix-de="assiette-cotelette"></b></button></li>
-          <li><button type="button" data-plat="assiette-doner"><span class="ce-nom">Döner kebab <small>(veau + dinde)</small></span><i aria-hidden="true"></i><b data-prix-de="assiette-doner"></b></button></li>
-          <li><button type="button" data-plat="assiette-kofte"><span class="ce-nom">Köfte kebab <small>(bœuf, 4 pièces)</small></span><i aria-hidden="true"></i><b data-prix-de="assiette-kofte"></b></button></li>
-          <li><button type="button" data-plat="assiette-adana"><span class="ce-nom">Adana kebab <small>(brochette de viande hachée de bœuf)</small></span><i aria-hidden="true"></i><b data-prix-de="assiette-adana"></b></button></li>
-          <li><button type="button" data-plat="assiette-poulet"><span class="ce-nom">Brochette de poulet</span><i aria-hidden="true"></i><b data-prix-de="assiette-poulet"></b></button></li>
-          <li><button type="button" data-plat="assiette-agneau"><span class="ce-nom">Brochette d’agneau</span><i aria-hidden="true"></i><b data-prix-de="assiette-agneau"></b></button></li>
-          <li><button type="button" data-plat="assiette-merguez"><span class="ce-nom">Merguez <small>(3 pièces)</small></span><i aria-hidden="true"></i><b data-prix-de="assiette-merguez"></b></button></li>
-          <li><button type="button" data-plat="assiette-chika"><span class="ce-nom">Chicken Chika fromage</span><i aria-hidden="true"></i><b data-prix-de="assiette-chika"></b></button></li>
-          <li><button type="button" data-plat="assiette-escalope"><span class="ce-nom">Escalope de poulet</span><i aria-hidden="true"></i><b data-prix-de="assiette-escalope"></b></button></li>
-          <li><button type="button" data-plat="assiette-steak"><span class="ce-nom">Steak haché <small>(3 pièces)</small></span><i aria-hidden="true"></i><b data-prix-de="assiette-steak"></b></button></li>
-          <li><button type="button" data-plat="assiette-ailes"><span class="ce-nom">Ailes de poulet</span><i aria-hidden="true"></i><b data-prix-de="assiette-ailes"></b></button></li>
-          <li><button type="button" data-plat="plat-du-jour"><span class="ce-nom">Plat du jour <small>(demandez-le au comptoir)</small></span><i aria-hidden="true"></i><b data-prix-de="plat-du-jour"></b></button></li>
-        </ol>
-      </div>
-      <div class="ce-visuel">
-        <img src="assets/img/plats/assiette-mixte-600.webp" srcset="assets/img/plats/assiette-mixte-420.webp 420w, assets/img/plats/assiette-mixte-600.webp 600w, assets/img/plats/assiette-mixte-840.webp 840w" sizes="(min-width: 900px) 440px, 1px" alt="Assiette de grillades avec frites et salade" width="600" height="386" loading="lazy" decoding="async">
-        <p class="ce-horaires">Ouvert 7j/7<br>de 11h à minuit</p>
-        <a class="btn btn-faim" href="tel:+33164700366">Tél. 01 64 70 03 66</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- BIÈRES : information, servies au restaurant uniquement -->
-  <section class="bieres" aria-labelledby="titre-bieres" data-bieres-bloc>
-    <div class="wrap">
-      <div class="bieres-boite">
-        <div class="bieres-tete">
-          <h2 id="titre-bieres">Nos bières</h2>
-          <p>Servies au restaurant uniquement : pas de commande en ligne ni à emporter.</p>
-        </div>
-        <ul class="bieres-liste" data-bieres></ul>
-        <p class="bieres-loi">L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente interdite aux mineurs de moins de 18 ans.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- BANDEAU JAUNE -->
-  <section class="bandeau-jaune" aria-labelledby="titre-whatsapp">
-    <div class="bj-deco" aria-hidden="true"><i></i><i></i></div>
-    <div class="wrap bj-wrap">
-      <div class="bj-texte">
-        <h2 id="titre-whatsapp">Commandez en 2 minutes,<br>sans appli ni compte</h2>
-        <p>Composez votre commande sur le site, elle part toute prête sur WhatsApp. Vous choisissez l’heure et vous payez au comptoir.</p>
-        <div class="bj-boutons">
-          <a class="btn btn-noir" href="#carte"><svg aria-hidden="true"><use href="#i-sac"/></svg><span><small>À emporter, payé au comptoir</small>Commander</span></a>
-          <a class="lien-sobre" href="tel:+33164700366">Une question ? 01 64 70 03 66</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AVIS + INFOS -->
-  <section class="duo fond-creme" aria-label="Avis et horaires">
-    <div class="wrap duo-grille">
-      <div class="duo-col" id="avis">
-        <h2 class="duo-titre">Les incontournables</h2>
-        <div class="note-globale">
-          <strong>4,2</strong>
-          <div><span class="etoiles" aria-hidden="true"><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg class="pale"><use href="#i-etoile"/></svg></span>
-          <small>Note moyenne sur Google, 849 avis</small></div>
-        </div>
-        <ul class="favoris-clients" data-palmares></ul>
-        <a class="lien-avis" href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener" data-suivi="avis-google"><svg aria-hidden="true"><use href="#i-etoile"/></svg>Vous êtes déjà venu ? Donnez votre avis sur Google</a>
-      </div>
-      <div class="duo-col" id="infos">
-        <h2 class="duo-titre">Adresse et horaires</h2>
-        <div class="infos-carte">
-          <img src="assets/img/broche-900.webp" srcset="assets/img/broche-900.webp 900w, assets/img/broche-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="Broche de döner kebab en cuisson" width="900" height="1350" loading="lazy" decoding="async">
-          <div class="infos-contenu">
-            <address>88 rue Jean Jaurès<small>77130 Montereau-Fault-Yonne</small></address>
-            <table class="horaires" data-horaires><caption class="sr">Horaires d’ouverture</caption><tbody></tbody></table>
-            <div class="infos-boutons">
-              <a class="btn btn-contour" href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg>Itinéraire</a>
-              <a class="btn btn-contour" href="tel:+33164700366"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler</a>
-            </div>
-          </div>
-        </div>
-        <div class="titres" hidden><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Titres-restaurant acceptés : <b data-titres></b></span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUESTIONS FRÉQUENTES -->
+  <!-- QUESTIONS FRÉQUENTES (mêmes textes que les données Google en haut du fichier) -->
   <section class="faq" id="faq" aria-labelledby="titre-faq">
-    <div class="wrap faq-wrap">
-      <div class="faq-tete">
-        <h2 id="titre-faq">Questions fréquentes</h2>
-        <p>Une autre question ? Appelez-nous au <a href="tel:+33164700366">01 64 70 03 66</a>.</p>
-      </div>
+    <div class="wrap faq-grille">
+      <h2 id="titre-faq">Vos questions</h2>
       <div class="faq-liste">
         <details><summary>Comment commander sur le site ?</summary><p>Choisissez vos plats sur la carte, ouvrez le panier, indiquez votre prénom et l’heure de retrait. WhatsApp s’ouvre avec votre commande déjà écrite : appuyez sur Envoyer. Vous n’avez pas WhatsApp ? Appelez le 01 64 70 03 66. Vous n’avez besoin ni de compte ni d’application.</p></details>
         <details><summary>On peut manger sur place ?</summary><p>Oui, au 88 rue Jean Jaurès à Montereau-Fault-Yonne. Toute la carte est aussi disponible à emporter : commandez sur le site et passez la récupérer.</p></details>
@@ -371,54 +200,27 @@
 
 </main>
 
-<!-- PIED DE PAGE -->
 <footer class="pied">
-  <div class="pied-rouge">
-    <div class="wrap pied-rouge-wrap">
-      <div class="pied-accroche">
-        <span class="logo"><span class="logo-nom"><span class="logo-le">Restaurant</span> <span class="logo-mot">Efes</span></span></span>
-        <p>Une petite faim ? Commandez maintenant, c’est prêt à emporter rue Jean Jaurès.</p>
-      </div>
-      <a class="btn btn-blanc" href="#carte"><svg aria-hidden="true"><use href="#i-sac"/></svg>Commander</a>
-    </div>
-  </div>
-  <div class="pied-noir">
-    <div class="wrap">
-      <div class="pied-cols">
-        <div>
-          <h2 class="pied-titre">Nous trouver</h2>
-          <ul class="pied-contact">
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg><span>88 rue Jean Jaurès<br>77130 Montereau-Fault-Yonne</span></a></li>
-            <li><a href="tel:+33164700366"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>01 64 70 03 66</span></a></li>
-            <li><span><svg aria-hidden="true"><use href="#i-horloge"/></svg><span>Tous les jours, 11h – minuit</span></span></li>
-                      </ul>
-        </div>
-        <div class="pied-col-carte"><h2 class="pied-titre">La carte</h2><ul data-pied-carte></ul></div>
-        <div>
-          <h2 class="pied-titre">Infos</h2>
-          <ul>
-                        <li><a href="mentions-legales.html">Mentions légales</a></li>
-            <li><a href="politique-de-confidentialite.html">Confidentialité (RGPD)</a></li>
-            <li><a href="cgu.html">Conditions d’utilisation</a></li>
-            <li><a href="#" data-gerer-cookies>Gérer les cookies</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="pied-copy">© <span data-annee>2026</span> Restaurant Efes · Prix TTC · Site réalisé par <a href="https://www.convertweb.fr/">ConvertWEB</a></p>
-    </div>
+  <div class="wrap pied-grille">
+    <a class="pied-logo" href="#haut" aria-label="Restaurant Efes, retour en haut"><svg aria-hidden="true"><use href="#efes"/></svg></a>
+    <ul>
+      <li><a href="mentions-legales.html">Mentions légales</a></li>
+      <li><a href="politique-de-confidentialite.html">Confidentialité</a></li>
+      <li><a href="cgu.html">Conditions d’utilisation</a></li>
+      <li><a href="#" data-gerer-cookies>Gérer les cookies</a></li>
+    </ul>
+    <p>© <span data-annee>2026</span> Restaurant Efes. Site réalisé par <a href="https://www.convertweb.fr/">ConvertWEB</a></p>
   </div>
 </footer>
 
-<!-- Barre de navigation basse (mobile et tablette) -->
-<nav class="nav-basse" aria-label="Navigation rapide">
-  <a href="#haut" data-nav-basse="haut"><svg aria-hidden="true"><use href="#i-maison"/></svg><span>Accueil</span></a>
-  <a href="#carte" data-nav-basse="carte"><svg aria-hidden="true"><use href="#i-liste"/></svg><span>Carte</span></a>
-  <button class="nav-panier" type="button" data-ouvrir-panier aria-label="Ouvrir le panier">
-    <span class="nav-panier-rond"><svg aria-hidden="true"><use href="#i-sac"/></svg><span class="compteur" data-compteur>0</span></span>
-    <span class="prix" data-total-nav>Panier</span>
-  </button>
-  <a href="tel:+33164700366"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>Appeler</span></a>
-  <a href="#infos" data-nav-basse="infos"><svg aria-hidden="true"><use href="#i-lieu"/></svg><span>Infos</span></a>
+<!-- Téléphone : barre du bas -->
+<nav class="barre-basse" aria-label="Appeler, carte et commande">
+  <div class="barre-vide" data-si-vide>
+    <a href="tel:+33164700366">Appeler</a>
+    <a href="#carte">La carte</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener">Y aller</a>
+  </div>
+  <button class="btn barre-panier" type="button" data-ouvrir-panier data-si-plein hidden><span>Ma commande (<span data-compteur>0</span>)</span><b class="prix" data-total-nav></b></button>
 </nav>
 
 <!-- Fiche produit -->
@@ -430,8 +232,8 @@
 <dialog class="panier" id="panier" aria-labelledby="panier-titre">
   <div class="panier-boite">
     <div class="panier-tete">
-      <h2 id="panier-titre">Mon panier</h2>
-      <button class="rond rond-gris" type="button" data-fermer-panier aria-label="Fermer le panier"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
+      <h2 id="panier-titre">Votre commande</h2>
+      <button class="rond" type="button" data-fermer-panier aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
     </div>
     <div class="panier-corps" data-panier-corps></div>
     <div class="panier-pied" data-panier-pied></div>
@@ -440,9 +242,8 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/donnees.js?v=20261221a"></script>
-<script src="js/site.js?v=20261221a"></script>
-<script src="js/consentement.js?v=20261221a" defer></script>
-<script src="js/polices.js?v=20261221a" defer></script>
+<script src="js/donnees.js?v=20261222a"></script>
+<script src="js/site.js?v=20261222a"></script>
+<script src="js/consentement.js?v=20261222a" defer></script>
 </body>
 </html>
