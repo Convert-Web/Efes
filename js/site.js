@@ -48,12 +48,26 @@
   const PLATS = {"agneau":[420,205],"americain":[420,265],"assiette-classique":[420,301],"assiette-mixte":[420,270],"cheese":[420,306],"chicken-curry":[420,218],"coca":[229,420],"kebab":[420,223],"kefta":[420,219],"panini-viande":[420,223],"paprika":[420,202],"pizza-turque":[420,270],"salade-mixte":[420,308],"assiette-cotelettes":[420,299],"assiette-kofte":[420,302],"assiette-adana":[420,286],"assiette-poulet":[420,289],"assiette-agneau":[420,286],"assiette-merguez":[420,310],"assiette-chika":[420,289],"assiette-escalope":[420,305],"assiette-steak":[420,286],"assiette-ailes":[420,286],"ble":[420,229],"baklava":[420,238],"merguez":[420,212],"mixte":[420,295]};
   /* Plats du grand bandeau : une version 1200 px en plus, pour les grands écrans très fins (MacBook, iMac) */
   const GRANDES = new Set(['assiette-mixte', 'kebab', 'pizza-turque']);
-  function detour(cle, { alt = '', lazy = true, cls = '', sizes = '(min-width: 768px) 240px, 45vw' } = {}) {
+  /* Photos de la carte : chacune se charge un écran avant d'arriver sous les yeux, au lieu de toutes à l'ouverture du site */
+  const guetteur = 'IntersectionObserver' in window ? new IntersectionObserver(vus => vus.forEach(({ isIntersecting, target: img }) => {
+    if (!isIntersecting) return;
+    guetteur.unobserve(img);
+    img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+    img.removeAttribute('data-srcset'); img.removeAttribute('data-src');
+  }), { rootMargin: '900px 0px' }) : null;
+  const guetterPhotos = racine => {
+    if (!guetteur) return;
+    guetteur.disconnect();
+    $$('img[data-src]', racine).forEach(img => guetteur.observe(img));
+  };
+  function detour(cle, { alt = '', lazy = true, plusTard = false, cls = '', sizes = '(min-width: 768px) 240px, 45vw' } = {}) {
     const c = detourDe(cle);
     const plat = c.startsWith('p:') ? c.slice(2) : null;
     const base = plat ? `assets/img/plats/${plat}` : `assets/img/cut/${c}`;
     const [w, h] = (plat ? PLATS[plat] : DIMS[c]) || [420, 420];
-    return `<img class="${cls}" src="${base}-420.webp" srcset="${base}-160.webp 160w, ${base}-420.webp 420w, ${base}-600.webp 600w, ${base}-840.webp 840w${GRANDES.has(plat) ? `, ${base}-1200.webp 1200w` : ''}" sizes="${sizes}" width="${w}" height="${h}" alt="${echap(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+    const attend = plusTard && guetteur;
+    const d = attend ? `src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'/%3E" data-` : '';
+    return `<img class="${cls}" ${d}src="${base}-420.webp" ${attend ? 'data-' : ''}srcset="${base}-160.webp 160w, ${base}-420.webp 420w, ${base}-600.webp 600w, ${base}-840.webp 840w${GRANDES.has(plat) ? `, ${base}-1200.webp 1200w` : ''}" sizes="${sizes}" width="${w}" height="${h}" alt="${echap(alt)}"${attend ? ' decoding="async"' : lazy ? ' loading="lazy" decoding="async"' : ''}>`;
   }
 
   const BADGES = { n1: ['badge-n1', 'N°1 des ventes'], populaire: ['badge-populaire', 'Populaire'], maison: ['badge-maison', 'Signature'], vege: ['badge-vege', 'Végétarien'] };
@@ -253,7 +267,7 @@
       : badges({ tags: (p.tags || []).slice(0, 1) });
     return `<article class="plat" data-plat-ligne="${p.id}">
       <button class="coeur" type="button" data-favori="${p.id}" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${echap(p.nom)}">${icone('coeur')}</button>
-      <button class="plat-image" type="button" data-plat="${p.id}" tabindex="-1" aria-hidden="true">${detour(detourPlat(p), { alt: p.nom, sizes: '(min-width: 1100px) 230px, (min-width: 768px) 210px, 150px' })}</button>
+      <button class="plat-image" type="button" data-plat="${p.id}" tabindex="-1" aria-hidden="true">${detour(detourPlat(p), { alt: p.nom, plusTard: true, sizes: '(min-width: 1100px) 230px, (min-width: 768px) 210px, 150px' })}</button>
       <div class="plat-note">${note}</div>
       <h3>${echap(p.nom)}</h3>
       <p>${echap(p.desc || catParId[p.cat].accroche)}</p>
@@ -298,6 +312,7 @@
       plus.hidden = liste.length <= limite;
       plus.textContent = `Voir plus (${liste.length - Math.min(limite, liste.length)})`;
     }
+    guetterPhotos($('[data-carte]'));
     rendreFiltres();
     majRayonActif(true);
   }
