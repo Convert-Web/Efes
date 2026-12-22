@@ -37,7 +37,7 @@
 <link rel="preload" href="assets/fonts/alegreya-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" media="(min-width: 900px)" type="image/webp" href="assets/img/broche-1080.webp" imagesrcset="assets/img/broche-720.webp 720w, assets/img/broche-1080.webp 1080w, assets/img/broche-1440.webp 1440w" imagesizes="52vw" fetchpriority="high">
 <link rel="preload" as="image" media="(max-width: 899px)" type="image/webp" href="assets/img/broche-large-800.webp" imagesrcset="assets/img/broche-large-480.webp 480w, assets/img/broche-large-800.webp 800w, assets/img/broche-large-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222a">
 
 <script type="application/ld+json">
 {
@@ -73,11 +73,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Comment commander sur le site ?", "acceptedAnswer": {"@type": "Answer", "text": "Touchez le plat que vous voulez et répondez aux questions, par exemple la sauce. Touchez ensuite « Voir ma commande », choisissez votre heure et écrivez votre prénom. WhatsApp s’ouvre avec votre commande déjà écrite : appuyez sur Envoyer. Vous n’avez pas WhatsApp ? Appelez le 01 64 70 03 66. Vous n’avez besoin ni de compte ni d’application."}},
+    {"@type": "Question", "name": "Comment commander sur le site ?", "acceptedAnswer": {"@type": "Answer", "text": "Choisissez vos plats sur la carte, ouvrez le panier, indiquez votre prénom et l’heure de retrait. WhatsApp s’ouvre avec votre commande déjà écrite : appuyez sur Envoyer. Vous n’avez pas WhatsApp ? Appelez le 01 64 70 03 66. Vous n’avez besoin ni de compte ni d’application."}},
     {"@type": "Question", "name": "On peut manger sur place ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, au 88 rue Jean Jaurès à Montereau-Fault-Yonne. Toute la carte est aussi disponible à emporter : commandez sur le site et passez la récupérer."}},
     {"@type": "Question", "name": "Quels sont vos horaires ?", "acceptedAnswer": {"@type": "Answer", "text": "Tous les jours, de 11h à minuit, sans interruption."}},
     {"@type": "Question", "name": "Qu’y a-t-il dans une assiette ?", "acceptedAnswer": {"@type": "Answer", "text": "Toutes nos assiettes sont servies avec salade, tomates, oignons, frites et blé cassé, et la sauce de votre choix : sauce blanche, harissa, ketchup, mayonnaise, moutarde, samouraï, algérienne ou barbecue."}},
-    {"@type": "Question", "name": "Je peux commander à l’avance ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Au moment de commander, choisissez l’heure qui vous arrange, même pour plus tard dans la journée ou le lendemain si nous sommes fermés."}},
+    {"@type": "Question", "name": "Je peux commander à l’avance ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Dans le panier, choisissez l’heure de retrait qui vous arrange, même pour plus tard dans la journée ou le lendemain si nous sommes fermés."}},
     {"@type": "Question", "name": "Comment payer ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous payez au comptoir en récupérant votre commande."}}
   ]
 }
@@ -89,14 +89,12 @@
 
 <!-- Icônes, et « Efes » dans l'écriture de la carte papier -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-sac" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.08-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.02.89.9-2.94-.2-.31a8.2 8.2 0 1 1 6.82 3.69Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.76 2.76 0 0 0-.86 2.05 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.71c.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></symbol>
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
   <symbol id="i-lieu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-retour" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-envoi" viewBox="0 0 24 24"><path fill="currentColor" d="M3.4 20.4 21.6 12 3.4 3.6v6.5l11.4 1.9-11.4 1.9z"/></symbol>
-  <symbol id="i-poubelle" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-assiette" viewBox="0 0 84 60"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="42" cy="30" r="21"/><circle cx="42" cy="30" r="13"/><path d="M10 11v11m5-11v11m5-11v11M10 22c0 4 2 6 5 6s5-2 5-6M15 28v21M70 49V11c-5 4-6 10-6 19h6"/></g></symbol>
   <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="efes" viewBox="-30 -750 1780 1010"><path fill="currentColor" d="M50 0Q34 0 26 -13Q19 -26 19 -47Q19 -76 28 -115Q38 -154 52 -196Q67 -238 82 -276Q97 -315 108 -342H53Q45 -342 45 -348Q45 -354 54 -364Q63 -375 75 -383Q87 -391 95 -391H129Q154 -450 176 -502Q198 -553 231 -611Q239 -625 246 -638Q253 -650 262 -660Q208 -653 152 -639Q95 -625 51 -603Q7 -581 -11 -551Q-12 -548 -15 -548Q-17 -548 -18 -552Q-20 -556 -19 -561Q-9 -587 6 -611Q21 -635 35 -649Q57 -672 95 -682Q133 -692 174 -695Q214 -698 243 -698H441Q476 -698 504 -700Q531 -703 550 -703Q581 -703 586 -688Q587 -684 588 -680Q588 -677 588 -672Q588 -652 579 -626Q570 -601 560 -578Q549 -554 543 -539Q542 -534 538 -532Q533 -530 529 -530Q524 -530 520 -532Q517 -534 518 -546Q520 -557 523 -572Q526 -587 526 -598Q526 -630 500 -648Q475 -665 437 -665Q409 -665 391 -660Q373 -656 362 -639Q322 -580 290 -518Q257 -456 229 -391H490Q493 -391 486 -379Q480 -367 470 -354Q461 -342 454 -342H207Q196 -314 181 -274Q166 -234 154 -195Q141 -156 134 -128Q128 -104 128 -85Q128 -60 144 -47Q159 -34 198 -34Q252 -34 306 -38Q360 -43 412 -58Q457 -71 492 -93Q528 -115 544 -148Q546 -152 550 -152Q557 -152 557 -141Q557 -139 556 -136Q556 -133 555 -129Q547 -103 536 -83Q525 -63 513 -49Q485 -15 441 -8Q397 0 353 0ZM493 248Q441 248 419 223Q397 198 397 169Q397 151 404 135Q412 119 425 112Q435 107 443 107Q454 107 463 114Q472 121 472 133Q472 136 472 138Q471 141 470 144Q464 149 458 159Q453 169 451 179Q450 181 450 184Q450 187 450 189Q450 202 458 211Q466 220 476 220Q502 220 526 201Q550 182 570 154Q591 125 607 96Q623 67 633 46Q679 -47 720 -148Q762 -249 799 -345H771Q753 -345 734 -339Q714 -333 703 -313Q687 -282 668 -247Q650 -212 627 -177Q623 -170 620 -170Q615 -170 615 -185Q615 -203 621 -215Q636 -240 650 -270Q665 -301 677 -329Q689 -357 695 -375Q700 -389 706 -394Q711 -399 729 -397L817 -390Q829 -422 840 -452Q852 -483 863 -511Q886 -569 916 -622Q946 -675 990 -708Q1035 -742 1099 -742Q1136 -743 1162 -731Q1188 -719 1200 -686Q1203 -677 1203 -665Q1203 -645 1193 -624Q1183 -603 1166 -595Q1161 -592 1155 -591Q1149 -590 1144 -590Q1131 -590 1121 -597Q1111 -604 1111 -617Q1111 -623 1114 -630Q1132 -643 1139 -667Q1140 -671 1140 -674Q1141 -677 1141 -680Q1141 -700 1126 -709Q1120 -714 1113 -716Q1106 -717 1099 -717Q1066 -717 1040 -686Q1008 -649 982 -595Q955 -541 934 -485Q914 -429 898 -386Q939 -386 978 -388Q1016 -389 1044 -392Q1072 -396 1078 -400Q1071 -381 1054 -370Q1038 -359 1005 -354Q982 -350 950 -348Q918 -347 884 -346L855 -262Q841 -222 822 -169Q802 -116 777 -58Q752 -1 722 53Q691 107 656 152Q620 196 580 222Q539 248 493 248ZM1201 -14Q1155 10 1104 10Q1061 10 1024 -11Q987 -32 974 -78Q968 -99 968 -122Q968 -160 982 -200Q995 -241 1017 -275Q1051 -328 1103 -363Q1155 -398 1218 -398Q1265 -398 1291 -374Q1317 -350 1317 -318Q1317 -280 1292 -252Q1266 -223 1225 -208Q1205 -201 1182 -198Q1160 -194 1140 -194Q1099 -194 1077 -205Q1058 -156 1058 -115Q1058 -78 1075 -54Q1092 -31 1129 -31Q1160 -31 1190 -48Q1221 -65 1248 -90Q1274 -115 1292 -138Q1306 -155 1316 -170Q1326 -185 1337 -204Q1348 -224 1363 -253Q1367 -260 1370 -260Q1376 -260 1376 -244Q1376 -235 1374 -224Q1371 -214 1365 -203Q1351 -178 1332 -148Q1312 -119 1292 -92Q1274 -68 1251 -48Q1228 -28 1201 -14ZM1110 -227Q1115 -224 1121 -223Q1127 -222 1133 -222Q1153 -222 1173 -232Q1193 -241 1207 -251Q1230 -267 1246 -289Q1262 -311 1264 -339Q1265 -351 1258 -360Q1252 -368 1236 -368Q1228 -368 1216 -365Q1200 -361 1184 -350Q1168 -339 1153 -324Q1148 -319 1136 -304Q1123 -290 1112 -272Q1101 -255 1101 -242Q1101 -231 1110 -227ZM1432 20Q1398 20 1368 11Q1338 2 1319 -17Q1300 -36 1300 -65Q1300 -87 1314 -108Q1327 -129 1352 -129Q1363 -129 1372 -124Q1381 -119 1384 -111Q1383 -110 1379 -104Q1375 -99 1374 -97Q1365 -79 1365 -64Q1365 -43 1380 -30Q1396 -17 1421 -17Q1454 -18 1478 -40Q1503 -63 1503 -94Q1503 -112 1495 -128Q1482 -155 1460 -174Q1439 -194 1420 -214Q1400 -234 1391 -262Q1387 -275 1387 -294Q1387 -313 1392 -332Q1397 -350 1407 -363Q1421 -382 1449 -398Q1484 -417 1531 -417Q1562 -417 1586 -409Q1604 -403 1618 -390Q1631 -376 1631 -354Q1631 -329 1616 -306Q1600 -284 1571 -279Q1553 -277 1539 -286Q1525 -294 1529 -318Q1556 -324 1568 -340Q1574 -349 1574 -358Q1574 -375 1560 -382Q1547 -388 1535 -388Q1520 -388 1506 -384Q1493 -381 1482 -373Q1460 -354 1460 -329Q1460 -325 1462 -320Q1463 -315 1464 -310Q1469 -297 1479 -286Q1489 -275 1499 -267Q1524 -249 1550 -228Q1577 -207 1590 -177Q1600 -156 1600 -134Q1600 -104 1585 -80Q1570 -55 1551 -41Q1584 -55 1616 -90Q1647 -126 1670 -161Q1685 -184 1698 -204Q1710 -225 1723 -250Q1727 -257 1730 -257Q1736 -257 1736 -240Q1736 -233 1734 -223Q1731 -213 1726 -203Q1708 -173 1692 -148Q1676 -122 1653 -92Q1607 -31 1555 -6Q1503 20 1432 20Z"/></symbol>
 </svg>
@@ -121,11 +119,10 @@
       </h1>
       <p class="couverture-metier">Spécialités turques, restauration rapide</p>
       <p class="couverture-infos">Des assiettes complètes, du döner coupé à la broche et la pizza turque, tous les jours de 11h à minuit.</p>
-      <a class="btn btn-geant" href="#carte">Commander</a>
-      <p class="couverture-liens">
-        <a href="tel:+33164700366"><svg aria-hidden="true"><use href="#i-tel"/></svg>01 64 70 03 66</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg>Y aller</a>
-      </p>
+      <div class="couverture-boutons">
+        <a class="btn" href="#carte">Commander</a>
+        <a class="btn btn-contour" href="tel:+33164700366">01 64 70 03 66</a>
+      </div>
       <p class="couverture-note"><a href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener" data-suivi="avis-google">4,2 sur 5 sur Google, 849 avis</a></p>
     </div>
   </section>
@@ -143,6 +140,7 @@
   <div class="carte" id="carte">
     <div class="wrap carte-grille">
       <div class="carte-plats">
+        <p class="mode-emploi">Touchez un plat, choisissez votre sauce, puis envoyez la commande sur WhatsApp. Vous la récupérez au comptoir et vous payez sur place.</p>
         <div class="reprise-zone" data-reprise hidden></div>
         <div data-carte></div>
         <noscript><p class="mode-emploi">La carte a besoin de JavaScript pour s’afficher. Vous pouvez aussi commander par téléphone au 01 64 70 03 66.</p></noscript>
@@ -161,7 +159,7 @@
         <div class="cote-boite">
           <h2>Votre commande</h2>
           <div data-cote></div>
-          <p class="cote-infos"><span data-delai>Prête en 15 minutes environ.</span> Vous payez au comptoir.</p>
+          <p class="cote-infos"><span data-delai>Prête en 15 minutes environ</span><br>À emporter, payée au comptoir</p>
         </div>
       </aside>
     </div>
@@ -190,11 +188,11 @@
     <div class="wrap faq-grille">
       <h2 id="titre-faq">Vos questions</h2>
       <div class="faq-liste">
-        <details><summary>Comment commander sur le site ?</summary><p>Touchez le plat que vous voulez et répondez aux questions, par exemple la sauce. Touchez ensuite « Voir ma commande », choisissez votre heure et écrivez votre prénom. WhatsApp s’ouvre avec votre commande déjà écrite : appuyez sur Envoyer. Vous n’avez pas WhatsApp ? Appelez le 01 64 70 03 66. Vous n’avez besoin ni de compte ni d’application.</p></details>
+        <details><summary>Comment commander sur le site ?</summary><p>Choisissez vos plats sur la carte, ouvrez le panier, indiquez votre prénom et l’heure de retrait. WhatsApp s’ouvre avec votre commande déjà écrite : appuyez sur Envoyer. Vous n’avez pas WhatsApp ? Appelez le 01 64 70 03 66. Vous n’avez besoin ni de compte ni d’application.</p></details>
         <details><summary>On peut manger sur place ?</summary><p>Oui, au 88 rue Jean Jaurès à Montereau-Fault-Yonne. Toute la carte est aussi disponible à emporter : commandez sur le site et passez la récupérer.</p></details>
         <details><summary>Quels sont vos horaires ?</summary><p>Tous les jours, de 11h à minuit, sans interruption.</p></details>
         <details><summary>Qu’y a-t-il dans une assiette ?</summary><p>Toutes nos assiettes sont servies avec salade, tomates, oignons, frites et blé cassé, et la sauce de votre choix : sauce blanche, harissa, ketchup, mayonnaise, moutarde, samouraï, algérienne ou barbecue.</p></details>
-        <details><summary>Je peux commander à l’avance ?</summary><p>Oui. Au moment de commander, choisissez l’heure qui vous arrange, même pour plus tard dans la journée ou le lendemain si nous sommes fermés.</p></details>
+        <details><summary>Je peux commander à l’avance ?</summary><p>Oui. Dans le panier, choisissez l’heure de retrait qui vous arrange, même pour plus tard dans la journée ou le lendemain si nous sommes fermés.</p></details>
         <details><summary>Comment payer ?</summary><p>Vous payez au comptoir en récupérant votre commande.</p></details>
       </div>
     </div>
@@ -216,10 +214,14 @@
 </footer>
 
 <!-- Téléphone : barre du bas -->
-<div class="barre-basse" role="region" aria-label="Votre commande">
-  <p class="barre-vide" data-si-vide>Touchez le plat que vous voulez</p>
-  <button class="btn barre-panier" type="button" data-ouvrir-panier data-si-plein hidden><span class="compteur" data-compteur>0</span><span>Voir ma commande</span><b class="prix" data-total-nav></b></button>
-</div>
+<nav class="barre-basse" aria-label="Appeler, carte et commande">
+  <div class="barre-vide" data-si-vide>
+    <a href="tel:+33164700366">Appeler</a>
+    <a href="#carte">La carte</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Efes+88+rue+Jean+Jaur%C3%A8s+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener">Y aller</a>
+  </div>
+  <button class="btn barre-panier" type="button" data-ouvrir-panier data-si-plein hidden><span>Ma commande (<span data-compteur>0</span>)</span><b class="prix" data-total-nav></b></button>
+</nav>
 
 <!-- Fiche produit -->
 <dialog class="fiche" id="fiche" aria-labelledby="fiche-titre">
@@ -230,9 +232,7 @@
 <dialog class="panier" id="panier" aria-labelledby="panier-titre">
   <div class="panier-boite">
     <div class="panier-tete">
-      <button class="rond" type="button" data-panier-retour aria-label="Revenir à l’étape d’avant" hidden><svg aria-hidden="true"><use href="#i-retour"/></svg></button>
-      <p class="panier-titre" id="panier-titre">Votre commande</p>
-      <span class="panier-etape" data-panier-etape></span>
+      <h2 id="panier-titre">Votre commande</h2>
       <button class="rond" type="button" data-fermer-panier aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
     </div>
     <div class="panier-corps" data-panier-corps></div>
@@ -242,8 +242,8 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/donnees.js?v=20261222b"></script>
-<script src="js/site.js?v=20261222b"></script>
-<script src="js/consentement.js?v=20261222b" defer></script>
+<script src="js/donnees.js?v=20261222a"></script>
+<script src="js/site.js?v=20261222a"></script>
+<script src="js/consentement.js?v=20261222a" defer></script>
 </body>
 </html>
