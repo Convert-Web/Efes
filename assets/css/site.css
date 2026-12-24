@@ -1328,8 +1328,8 @@ select.saisie {
 
 /* =====================================================================
    UN PEU PLUS DISTINGUÉ, AVEC SON ÂME (25/12/2026)
-   Même modèle fast-food. Touches légères : velours plus profond et
-   carreaux plus discrets, prix du haut sur un cachet rond doré au lieu
+   Même modèle fast-food, habillage neutre : plus de motif oriental
+   (carreaux dorés) ni de décor « turc ». Velours plus profond, prix du haut sur un cachet rond doré au lieu
    de la pastille dentelée, boutons « Ajouter » bordeaux très foncé.
    L'âme : lettres usées comme une carte imprimée sur les grands titres,
    petites notes écrites à la main (« ↳ ») sous les rayons, « Maison »
@@ -1337,7 +1337,7 @@ select.saisie {
    ===================================================================== */
 :root {
   --velours: radial-gradient(130% 100% at 70% 20%, #93223f 0%, #6f1430 45%, #430a19 100%);
-  --carreaux: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e6bc63' stroke-opacity='.08' stroke-width='1.4'%3E%3Cpath d='M0 48C18 40 30 30 48 0C66 30 78 40 96 48C78 56 66 66 48 96C30 66 18 56 0 48Z'/%3E%3Cpath d='M48 22c6 8 12 14 22 26c-10 12-16 18-22 26c-6-8-12-14-22-26c10-12 16-18 22-26Z'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='3' fill='%23e6bc63' fill-opacity='.1'/%3E%3C/svg%3E");
+  --carreaux: none; /* plus de motif oriental : fond neutre */
   --encre: #2a0c15;
 }
 .entete.plein { background: rgba(72, 11, 28, .97); }

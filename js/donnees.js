@@ -120,8 +120,8 @@ window.EFES = {
   /* Grand bandeau du haut */
   diaporama: [
     { id: 'assiette-efes', formule: 'seul', surtitre: 'La spécialité de la maison', titre: 'Assiette Efes',          accent: 'Efes',   texte: 'Brochettes poulet, agneau et adana, avec döner. Salade, frites et blé cassé.' },
-    { id: 'doner',         formule: 'menu', surtitre: 'Le classique turc',          titre: 'Sandwich Döner kebab',   accent: 'Döner kebab', texte: 'Döner veau et dinde, salade, tomates, oignons. Avec frites et la sauce de votre choix.' },
-    { id: 'pizza-turque',  formule: 'seul', surtitre: 'Pâte fine et épices',        titre: 'Pizza turque',           accent: 'turque', texte: 'La vraie pizza turque, à garnir de döner et de frites si vous avez faim.' },
+    { id: 'doner',         formule: 'menu', surtitre: 'Le grand classique',         titre: 'Sandwich Döner kebab',   accent: 'Döner kebab', texte: 'Döner veau et dinde, salade, tomates, oignons. Avec frites et la sauce de votre choix.' },
+    { id: 'pizza-turque',  formule: 'seul', surtitre: 'Pâte fine et épices',        titre: 'Pizza turque',           accent: 'Pizza turque', texte: 'Nature, ou garnie de döner et de frites.' },
     { id: 'assiette-mixte',formule: 'seul', photo: 'p:assiette-mixte', surtitre: 'Pour les grosses faims',     titre: 'Assiette Mixte',         accent: 'Mixte',  texte: 'Brochette de poulet, merguez, côtelette d’agneau et döner.' },
   ],
 
