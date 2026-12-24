@@ -33,9 +33,10 @@
 <meta name="twitter:image" content="https://efes.convertweb.fr/assets/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Assiette de grillades d’Efes sur fond bordeaux">
 
-<link rel="preload" href="assets/fonts/jost-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/plats/assiette-mixte-420.webp" imagesrcset="assets/img/plats/assiette-mixte-160.webp 160w, assets/img/plats/assiette-mixte-420.webp 420w, assets/img/plats/assiette-mixte-600.webp 600w, assets/img/plats/assiette-mixte-840.webp 840w, assets/img/plats/assiette-mixte-1200.webp 1200w" imagesizes="(min-width: 768px) 560px, 278px" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261223d">
 
 <script type="application/ld+json">
 {
@@ -82,7 +83,6 @@
 </script>
 </head>
 <body>
-<a class="sr" href="#carte">Aller à la carte</a>
 <!-- APERÇU : à retirer à la signature du gérant -->
 <div class="apercu-bandeau" role="region" aria-label="À savoir"><span>Aperçu proposé par <a href="https://www.convertweb.fr/">ConvertWEB</a> : ce n’est pas encore le site officiel du restaurant.</span></div>
 
@@ -114,6 +114,8 @@
   <symbol id="i-fleche-courbe" viewBox="0 0 80 60"><path d="M6 50C14 22 36 10 64 12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M52 2l16 10-14 13" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
+<a class="sr" href="#carte">Aller à la carte</a>
+
 <!-- EN-TÊTE -->
 <header class="entete" id="entete">
   <div class="wrap entete-wrap">
@@ -128,7 +130,7 @@
     </nav>
     <div class="entete-actions">
       <span class="statut" data-statut>Horaires</span>
-      <a class="btn btn-faim grand-ecran" href="#carte">Commander</a>
+      <a class="btn btn-faim grand-ecran" href="#carte">J’ai faim !</a>
       <button class="rond rond-panier grand-ecran" type="button" data-ouvrir-panier aria-label="Ouvrir le panier">
         <svg aria-hidden="true"><use href="#i-sac"/></svg>
         <span class="compteur" data-compteur>0</span>
@@ -139,7 +141,7 @@
 
 <main id="haut">
 
-  <!-- HAUT DE PAGE -->
+  <!-- HERO BORDEAUX -->
   <section class="hero" aria-roledescription="carrousel" aria-label="Nos spécialités">
     <h1 class="invisible">Restaurant Efes, spécialités turques à Montereau-Fault-Yonne : assiettes, döner kebab et pizza turque</h1>
     <div class="hero-deco" aria-hidden="true"><span class="hero-grain"></span></div>
@@ -186,6 +188,7 @@
             <strong class="offre-prix" data-prix-de="assiette-efes">12,00 €</strong>
           </div>
           <img src="assets/img/plats/assiette-mixte-420.webp" srcset="assets/img/plats/assiette-mixte-160.webp 160w, assets/img/plats/assiette-mixte-420.webp 420w, assets/img/plats/assiette-mixte-600.webp 600w, assets/img/plats/assiette-mixte-840.webp 840w" sizes="(min-width: 1024px) 180px, 40vw" alt="Assiette de grillades avec frites et salade" width="420" height="270" loading="lazy" decoding="async">
+          <span class="sticker">Maison</span>
           <button class="sr" type="button" data-plat="assiette-efes">Commander l’assiette Efes</button>
         </article>
         <article class="offre offre-rouge" data-ouvrir-plat="doner" data-formule="menu">
@@ -204,13 +207,12 @@
             <span class="offre-lien">Itinéraire</span>
           </div>
           <svg class="carte-illu" viewBox="0 0 140 120" role="img" aria-label="Plan avec repère">
-            <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M10 30 50 16l40 14 40-14v76l-40 14-40-14-40 14Z"/>
-              <path d="M50 16v76M90 30v76"/>
-              <path d="M18 72c18-6 30 10 50 3s30-20 54-9" stroke-dasharray="2 5"/>
-            </g>
-            <path class="repere" d="M80 10a16 16 0 0 0-16 16c0 13 16 28 16 28s16-15 16-28A16 16 0 0 0 80 10Z"/>
-            <circle cx="80" cy="26" r="5.5" fill="#fff"/>
+            <path d="M10 30 50 16l40 14 40-14v76l-40 14-40-14-40 14Z" fill="#f6dfb4"/>
+            <path d="M50 16v76l40 14V30Z" fill="#efcb8a"/>
+            <path d="M18 66c18-6 30 12 50 4s30-22 54-10" fill="none" stroke="#2aa6a0" stroke-width="7" stroke-linecap="round"/>
+            <path d="M30 40l16 8M88 52l20-8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M80 8a18 18 0 0 0-18 18c0 15 18 32 18 32s18-17 18-32A18 18 0 0 0 80 8Z" fill="#a3173f"/>
+            <circle cx="80" cy="26" r="6.5" fill="#fff"/>
           </svg>
         </a>
         <article class="offre offre-large" data-aller-rayon="salades-pizzas">
@@ -238,7 +240,7 @@
   <section class="carte" id="carte" aria-labelledby="titre-carte">
     <div class="wrap">
       <div class="carte-tete">
-        <h2 class="titre-carte" id="titre-carte">Notre <em>carte</em></h2>
+        <h2 class="titre-carte" id="titre-carte">Notre <em>Carte</em></h2>
         <p>Grillades, döner et pizza turque préparés à la commande, rue Jean Jaurès. Choisissez un rayon, touchez un plat pour choisir votre sauce, puis ajoutez-le au panier.</p>
       </div>
       <div class="reprise-zone" data-reprise hidden></div>
@@ -303,7 +305,7 @@
     </div>
   </section>
 
-  <!-- COMMANDER EN LIGNE -->
+  <!-- BANDEAU JAUNE -->
   <section class="bandeau-jaune" aria-labelledby="titre-whatsapp">
     <div class="bj-deco" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap bj-wrap">
@@ -375,7 +377,7 @@
     <div class="wrap pied-rouge-wrap">
       <div class="pied-accroche">
         <span class="logo"><span class="logo-nom"><span class="logo-le">Restaurant</span> <span class="logo-mot">Efes</span></span></span>
-        <p>Sur place ou à emporter, au 88 rue Jean Jaurès.</p>
+        <p>Une petite faim ? Commandez maintenant, c’est prêt à emporter rue Jean Jaurès.</p>
       </div>
       <a class="btn btn-blanc" href="#carte"><svg aria-hidden="true"><use href="#i-sac"/></svg>Commander</a>
     </div>
@@ -438,9 +440,9 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/donnees.js?v=20261224a"></script>
-<script src="js/site.js?v=20261224a"></script>
-<script src="js/consentement.js?v=20261224a" defer></script>
-<script src="js/polices.js?v=20261224a" defer></script>
+<script src="js/donnees.js?v=20261223d"></script>
+<script src="js/site.js?v=20261223d"></script>
+<script src="js/consentement.js?v=20261223d" defer></script>
+<script src="js/polices.js?v=20261223d" defer></script>
 </body>
 </html>
