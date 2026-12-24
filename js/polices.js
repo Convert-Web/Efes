@@ -8,7 +8,8 @@
   if (!('fonts' in document) || typeof FontFace !== 'function') return;
   const base = document.querySelector('base') ? '/' : '';
   const polices = [
-    ['Playfair Display', 'assets/fonts/playfair-display-700-900.woff2', { weight: '700 900' }],
+    ['Playfair Display', 'assets/fonts/playfair-display-400-900.woff2', { weight: '400 900' }],
+    ['Playfair Display', 'assets/fonts/playfair-display-italique-400-900.woff2', { weight: '400 900', style: 'italic' }],
     ['Playball', 'assets/fonts/playball-400.woff2', {}],
   ];
   function charger() {

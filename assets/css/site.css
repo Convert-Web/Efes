@@ -1325,3 +1325,330 @@ select.saisie {
 .page-404 h1 { font-size: clamp(1.7rem, 6vw, 2.5rem); text-wrap: balance; }
 /* Bières : cadre blanc comme les autres cartes (il restait en crème) */
 .bieres-boite { background: var(--blanc); border-color: var(--trait); }
+
+/* =====================================================================
+   PLUS CHIC, MOINS « FAST-FOOD » (24/12/2026)
+   Un vrai restaurant plutôt qu'un kebab tape-à-l'œil : bordeaux profond
+   et uni (sans carreaux ni velours), or discret en filets fins, titres
+   à empattements plus légers, texte en Jost, boutons droits, cadres fins
+   au lieu des ombres. Plus de pastille dentelée, d'autocollant, de disque
+   jaune derrière le plat ni de plat qui flotte. « Efes » reste écrit à la
+   main, en or.
+   ===================================================================== */
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-300-700.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+:root {
+  --vin: #4a0f1f;
+  --vin-fonce: #360a16;
+  --rouge: #7a1a32;
+  --rouge-vif: #8f2340;
+  --rouge-fonce: #3d0d1a;
+  --or: #c9a96a;
+  --or-clair: #e3cfa3;
+  --jaune: #c9a96a;
+  --jaune-fonce: #b08f4f;
+  --creme: #f6f5f3;
+  --creme-2: #efedea;
+  --noir: #1f1a1b;
+  --gris: #675e60;
+  --trait: #e6e2de;
+  --gris-clair: #ece9e6;
+  --f: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --r: 6px;
+  --ombre: none;
+  --ombre-forte: 0 18px 40px -24px rgba(30, 10, 15, .35);
+  --fond-vin: linear-gradient(180deg, #4d1021 0%, #3a0b18 100%);
+}
+body { background: #fff; color: var(--noir); font-size: 1.02rem; line-height: 1.6; }
+.fond-creme { background: var(--creme); }
+:focus-visible { outline: 2px solid var(--rouge); outline-offset: 3px; border-radius: 4px; }
+.hero :focus-visible, .entete :focus-visible, .carte-efes :focus-visible, .pied :focus-visible, .panier-tete :focus-visible, .page-404 :focus-visible { outline-color: var(--or-clair); }
+::selection { background: var(--or-clair); color: var(--rouge-fonce); }
+
+/* ---------- Boutons : droits, sans ombre, texte posé ---------- */
+.btn {
+  border-radius: 4px; border-width: 1px; box-shadow: none; font-weight: 500; font-size: .98rem; letter-spacing: .01em;
+  min-height: 50px; padding: 0 1.6em;
+}
+.btn:active { transform: scale(.98); }
+.btn-faim { --bg: var(--or); --fg: var(--vin-fonce); --bd: var(--or); font-weight: 500; box-shadow: none; }
+.btn-blanc { --bg: #fff; --fg: var(--vin); --bd: #fff; box-shadow: none; }
+.btn-contour { border-width: 1px; }
+.btn-noir { --bg: var(--vin); --bd: var(--vin); --fg: #fff; box-shadow: none; border-radius: 4px; }
+.btn-whatsapp { box-shadow: none; }
+.btn-gris { border-radius: 4px; }
+@media (hover: hover) {
+  .btn:hover { transform: none; }
+  .btn-faim:hover { --bg: var(--or-clair); --bd: var(--or-clair); transform: none; }
+  .btn-blanc:hover { --bg: var(--or-clair); --bd: var(--or-clair); --fg: var(--vin-fonce); }
+  .btn-noir:hover { --bg: var(--vin-fonce); --bd: var(--vin-fonce); }
+}
+.rond { box-shadow: 0 2px 10px -4px rgba(0, 0, 0, .25); }
+.compteur { background: var(--or); color: var(--vin-fonce); border: 2px solid var(--vin); font-weight: 600; }
+
+/* ---------- En-tête ---------- */
+.entete.plein { background: rgba(54, 10, 22, .97); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 0 rgba(227, 207, 163, .14); }
+.logo-le { font-weight: 500; color: var(--or-clair); letter-spacing: .22em; }
+.logo-mot { color: var(--or); text-shadow: none; }
+.statut { font-weight: 400; color: rgba(255, 255, 255, .82); }
+.btn-faim.grand-ecran { min-height: 44px; padding: 0 20px; font-size: .92rem; font-weight: 500; letter-spacing: .01em; }
+.entete .btn-faim { --bg: transparent; --fg: var(--or-clair); --bd: rgba(227, 207, 163, .6); }
+@media (hover: hover) { .entete .btn-faim:hover { --bg: var(--or); --bd: var(--or); --fg: var(--vin-fonce); } }
+.entete .rond-panier { background: transparent; color: var(--or-clair); box-shadow: inset 0 0 0 1px rgba(227, 207, 163, .6); }
+@media (min-width: 1024px) {
+  .nav a { font-weight: 400; font-size: .95rem; letter-spacing: .01em; }
+  .nav a::after { height: 1px; left: 12px; right: 12px; bottom: 9px; background: var(--or); }
+}
+
+/* ---------- Haut de page : bordeaux uni, le plat posé, sans disque ni pastille ---------- */
+.hero { background: var(--fond-vin); }
+.hero-grain { opacity: .05; }
+.hero .soleil { display: none; }
+.diapo-visuel img, .diapo.active .diapo-visuel img { animation: none; filter: drop-shadow(0 26px 22px rgba(15, 0, 5, .5)); }
+.diapo { transition: opacity .9s ease, visibility 0s .9s; }
+.diapo.active { transition: opacity .9s ease; }
+.diapo:not(.active) .diapo-visuel img { transform: scale(.98); }
+.diapo:not(.active) .diapo-texte > * { transform: translateY(8px); }
+.diapo-sur { font-family: var(--f-titre); font-style: italic; font-weight: 400; font-size: 1.12rem; color: var(--or-clair); }
+.diapo h2 { font-weight: 500; letter-spacing: -.01em; line-height: 1.04; text-shadow: none; font-size: clamp(2.3rem, 10.5vw, 2.9rem); }
+@media (min-width: 768px) { .diapo h1, .diapo h2 { font-size: clamp(3.1rem, 5.6vw, 4.5rem); } }
+.diapo h2 .accent { color: var(--or); }
+.diapo p { font-weight: 300; font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, .84); }
+.diapo-action { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin-top: 6px; }
+.btn-hero { margin-top: 0; min-height: 52px; padding: 0 30px; font-size: 1rem; box-shadow: none; }
+.diapo-prix { font-family: var(--f-titre); font-weight: 500; font-size: 1.45rem; line-height: 1; color: #fff; font-variant-numeric: lining-nums; white-space: nowrap; }
+.diapo-prix small { font-family: var(--f); font-size: .82rem; font-weight: 300; color: rgba(255, 255, 255, .78); }
+@media (min-width: 768px) { .btn-hero { min-height: 56px; padding: 0 34px; } .diapo-prix { font-size: 1.7rem; } }
+/* Points du diaporama : des traits fins */
+.points button { width: 34px; }
+.points button[aria-selected="true"] { width: 54px; }
+.points button::before, .points button::after { top: 21px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .28); }
+.points button::after { background: var(--or); }
+.points button[aria-selected="true"]::before { background: rgba(255, 255, 255, .5); }
+.hero .rassure { font-weight: 400; font-size: .84rem; color: rgba(255, 255, 255, .78); }
+.hero .rassure svg { color: var(--or); width: 14px; height: 14px; }
+
+/* ---------- Rayons et étapes ---------- */
+.rayons { background: #fff; box-shadow: none; border-bottom: 1px solid var(--trait); }
+.rayon span { font-weight: 400; color: var(--gris); letter-spacing: .01em; }
+.rayon[aria-selected="true"] span { color: var(--rouge); font-weight: 500; }
+.rayon::after { height: 1px; left: 26%; right: 26%; background: var(--rouge); }
+.rayon img { filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .12)); }
+@media (hover: hover) { .rayon:hover img { transform: translateY(-2px); } .fleche:hover { background: var(--creme); } }
+.etapes { background: #fff; border-top: 0; padding-block: 34px 30px; }
+.etapes-titre { font-weight: 500; font-size: 1.4rem; color: var(--rouge-fonce); }
+.etapes-texte { font-size: .98rem; }
+
+/* ---------- Encarts sous le haut de page : cadres fins, sans couleurs criardes ---------- */
+.offres { background: var(--creme); }
+.offres::before { content: none; }
+.offre { border: 1px solid var(--trait); box-shadow: none; border-radius: var(--r); }
+.offre h3 { font-weight: 500; color: var(--rouge-fonce); font-size: 1.38rem; line-height: 1.1; }
+@media (min-width: 768px) { .offre h3 { font-size: 1.55rem; } }
+.offre p { font-size: .88rem; font-weight: 400; color: var(--gris); letter-spacing: 0; }
+.offre-prix { font-weight: 500; font-size: 1.1rem; color: var(--rouge); }
+.offre-lien { font-weight: 500; font-size: .9rem; border-bottom-width: 1px; padding-bottom: 1px; }
+.offre > img { filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .16)); }
+.offre-rouge { background: var(--fond-vin); border-color: var(--vin); }
+.offre-rouge h3 { color: #fff; }
+.offre-rouge p { color: rgba(255, 255, 255, .8); }
+.offre-rouge .offre-prix { color: var(--or-clair); }
+.sticker { display: none; }
+.offre-rond, .offre-rond-jaune { background: none; }
+.offre-rond img { filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .16)); }
+.carte-illu { color: #b7aaa6; }
+.carte-illu .repere { fill: var(--rouge); }
+@media (hover: hover) {
+  .offre:hover { transform: none; box-shadow: none; border-color: #cfc7c2; }
+  .offre:hover > img, .offre:hover .offre-rond img { transform: scale(1.03); }
+}
+
+/* ---------- La carte ---------- */
+.carte { background: #fff; }
+.titre-carte { font-weight: 500; color: var(--rouge-fonce); }
+.titre-carte em { font-family: var(--f-titre); font-style: italic; font-weight: 400; font-size: 1em; color: var(--rouge); }
+.carte-tete p { font-size: .95rem; }
+.filtre { border-width: 1px; border-radius: 4px; font-weight: 400; font-size: .92rem; }
+.filtre[aria-selected="true"] { background: var(--vin); border-color: var(--vin); font-weight: 500; box-shadow: none; }
+@media (hover: hover) { .filtre:hover { border-color: var(--rouge); color: var(--rouge); } }
+.recherche input { border-width: 1px; border-radius: 4px; background: #fff; }
+@media (min-width: 1024px) { .filtres { background: #fff; } }
+.rayon-titre { font-weight: 500; color: var(--rouge-fonce); }
+.rayon-titre::after { height: 1px; }
+.rayon-accroche { font-size: .92rem; }
+.plat { border-color: var(--trait); border-radius: var(--r); }
+.plat h3 { font-weight: 600; color: var(--rouge-fonce); }
+.plat p { font-weight: 400; font-size: .82rem; }
+.plat-prix strong { font-weight: 500; font-size: 1.08rem; color: var(--rouge); }
+.plat-prix small { font-weight: 400; }
+.plat-image img { filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .14)); }
+/* Les étiquettes « Signature », « Populaire », « N°1 des ventes » ne s'affichent plus (jamais confirmées par le restaurant) */
+.plat-note .badge, .plat-badges .badge { display: none; }
+.plat-note { min-height: 4px; margin: 0; }
+.btn-ajouter {
+  border: 1px solid var(--rouge); background: #fff; color: var(--rouge); border-radius: 4px; font-weight: 500; font-size: .9rem;
+}
+.btn-ajouter:active { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.btn-oeil { border-radius: 4px; background: #fff; border: 1px solid var(--trait); color: var(--gris); }
+.btn-oeil:active { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+@media (min-width: 768px) { .btn-ajouter { background: #fff; color: var(--rouge); font-size: .9rem; } }
+.coeur { color: #d3cbc7; }
+.coeur[aria-pressed="true"] { color: var(--rouge); }
+@media (hover: hover) {
+  .plat:hover { transform: none; border-color: #d6cec9; box-shadow: 0 16px 34px -26px rgba(40, 10, 20, .4); }
+  .plat:hover .plat-image img { transform: scale(1.03); }
+  .plat:hover .btn-ajouter, .btn-ajouter:focus-visible { background: #fff; color: var(--rouge); }
+  .btn-ajouter:hover { background: var(--rouge) !important; border-color: var(--rouge); color: #fff !important; }
+  .plat:hover .btn-oeil { background: #fff; color: var(--rouge); border-color: var(--rouge); }
+}
+.vide strong { font-family: var(--f-titre); font-weight: 500; }
+.voir-plus .btn { font-weight: 500; }
+
+/* ---------- « Nos assiettes » : la carte du restaurant, sur bordeaux uni ---------- */
+.carte-efes { background: var(--fond-vin); margin-top: 0; }
+.carte-efes::before, .carte-efes::after { height: 1px; background: var(--or); opacity: .35; left: var(--gauche); right: var(--droite); }
+.ce-sur { font-family: var(--f-titre); font-style: italic; font-size: 1.15rem; color: var(--or-clair); }
+.carte-efes h2 { font-weight: 500; text-transform: none; letter-spacing: -.005em; color: #fff; font-size: 2.5rem; margin-bottom: 12px; }
+@media (min-width: 900px) { .carte-efes h2 { font-size: 3.3rem; } }
+.ce-intro { font-weight: 300; font-size: .98rem; color: rgba(255, 255, 255, .84); margin-bottom: 8px; }
+.ce-sauces { gap: 0; margin-bottom: 26px; }
+.ce-sauces li { border: 0; padding: 0; border-radius: 0; font-size: .92rem; font-weight: 400; color: var(--or-clair); }
+.ce-sauces li:not(:last-child)::after { content: "·"; margin: 0 .55em; color: rgba(227, 207, 163, .6); }
+.ce-liste button { border-bottom-color: rgba(255, 255, 255, .08); border-radius: 0; }
+.ce-nom { font-weight: 500; font-size: 1.1rem; }
+.ce-nom small { font-weight: 300; font-size: .8rem; color: rgba(255, 255, 255, .72); }
+.ce-liste i { border-bottom: 1px dotted rgba(227, 207, 163, .4); transform: translateY(-5px); }
+.ce-liste b { font-weight: 500; color: var(--or-clair); }
+.ce-visuel img { filter: drop-shadow(0 26px 24px rgba(15, 0, 5, .5)); }
+.ce-horaires { font-weight: 500; font-size: 1.5rem; }
+.ce-visuel .btn-faim { --bg: transparent; --fg: var(--or-clair); --bd: rgba(227, 207, 163, .6); }
+@media (hover: hover) { .ce-visuel .btn-faim:hover { --bg: var(--or); --bd: var(--or); --fg: var(--vin-fonce); } }
+
+/* ---------- Bières ---------- */
+.bieres { background: #fff; padding: 48px 0 8px; }
+.bieres-boite { border: 1px solid var(--trait); border-radius: var(--r); }
+.bieres-tete h2 { font-weight: 500; }
+.bieres-liste span { font-weight: 500; }
+.bieres-liste i { border-bottom: 1px dotted rgba(122, 26, 50, .3); }
+.bieres-liste b { font-weight: 500; }
+.bieres-loi { font-weight: 500; }
+
+/* ---------- Commander en ligne : texte posé sur fond blanc ---------- */
+.bandeau-jaune { background: #fff; color: var(--noir); margin-top: 0; border-top: 0; }
+.bj-deco { display: none; }
+.bandeau-jaune .bj-texte { padding-block: 40px 48px; }
+.bandeau-jaune .bj-texte h2 { font-weight: 500; color: var(--rouge-fonce); font-size: 1.9rem; line-height: 1.12; }
+@media (min-width: 860px) { .bandeau-jaune { margin-top: 0; } .bandeau-jaune .bj-texte { padding-block: 64px 72px; } .bandeau-jaune .bj-texte h2 { font-size: clamp(2rem, 3.2vw, 2.6rem); } }
+.bandeau-jaune .bj-texte p { color: var(--gris); font-size: 1rem; }
+.bandeau-jaune .btn-noir { --bg: var(--vin); --bd: var(--vin); --fg: #fff; }
+.btn-noir small { font-weight: 300; }
+.bandeau-jaune .lien-sobre { color: var(--noir); font-weight: 500; }
+
+/* ---------- Avis et adresse ---------- */
+.duo { background: var(--creme); }
+.duo-titre, .faq-tete h2 { font-weight: 500; }
+.note-globale { box-shadow: none; border: 1px solid var(--trait); }
+.note-globale strong { font-family: var(--f-titre); font-weight: 500; font-variant-numeric: lining-nums; letter-spacing: 0; }
+.note-globale small { font-weight: 400; }
+.etoiles { color: var(--or); }
+.fav { box-shadow: none; border: 1px solid var(--trait); border-radius: var(--r); }
+.fav-img { background: none; }
+.fav-texte b { font-weight: 500; }
+.fav-prix { font-weight: 500; color: var(--rouge); }
+@media (min-width: 768px) { .fav .btn-ajouter { background: #fff; color: var(--rouge); } }
+.lien-avis { font-weight: 500; }
+.lien-avis svg { color: var(--or); }
+.infos-carte { background: #fff; color: var(--noir); border: 1px solid var(--trait); box-shadow: none; }
+.infos-carte > img { display: none; }
+.infos-contenu { background: none; }
+.infos-contenu address { font-family: var(--f-titre); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 1.5rem; color: var(--rouge-fonce); font-variant-numeric: lining-nums; }
+.infos-contenu address small { font-family: var(--f); font-weight: 400; color: var(--gris); }
+.horaires td { border-bottom-color: var(--trait); }
+.horaires td:last-child { font-weight: 500; }
+.horaires tr.aujourdhui td { color: var(--rouge); font-weight: 600; }
+.infos-boutons .btn-contour { color: var(--rouge); }
+@media (hover: hover) { .infos-boutons .btn-contour:hover { --bg: var(--rouge); --bd: var(--rouge); --fg: #fff; } }
+.titres { box-shadow: none; border: 1px solid var(--trait); }
+
+/* ---------- Questions fréquentes : de simples lignes ---------- */
+.faq { background: #fff; }
+.faq-liste { gap: 0; }
+.faq details { background: none; border: 0; border-bottom: 1px solid var(--trait); border-radius: 0; }
+.faq details:first-child { border-top: 1px solid var(--trait); }
+.faq summary { font-weight: 500; font-size: 1rem; padding: 14px 2px; }
+.faq summary::after { background: none; color: var(--rouge); font-size: 1.6rem; font-weight: 300; width: 28px; height: 28px; }
+.faq details p { padding: 0 2px 18px; }
+.faq-tete a { font-weight: 500; }
+
+/* ---------- Pied de page ---------- */
+.pied-rouge { background: var(--fond-vin); }
+.pied-accroche p { font-weight: 300; font-size: 1rem; color: rgba(255, 255, 255, .86); }
+.pied-noir { background: #1b1416; }
+.pied-titre { font-weight: 500; letter-spacing: .02em; }
+.pied-contact svg { color: var(--or); }
+
+/* ---------- Barre du bas (téléphone) ---------- */
+.nav-basse { border-radius: 0; box-shadow: 0 -1px 0 var(--trait); }
+.nav-basse a, .nav-panier { font-weight: 400; }
+.nav-basse a.actif { color: var(--rouge); }
+.nav-basse a.actif span { font-weight: 500; }
+.nav-panier { font-weight: 500; }
+.nav-panier-rond { background: var(--vin); box-shadow: 0 6px 14px -8px rgba(54, 10, 22, .8); }
+.nav-panier.plein .prix { color: var(--rouge); }
+
+/* ---------- Fiche d'un plat ---------- */
+.fiche-visuel { background: var(--creme); }
+.fiche-visuel::before { content: none; }
+.fiche-visuel::after { background: rgba(0, 0, 0, .18); }
+.fiche-visuel img { filter: drop-shadow(0 16px 16px rgba(0, 0, 0, .18)); }
+.fiche-corps h2 { font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.12; }
+.champ legend, .champ > label { font-weight: 600; }
+.option > span { border-width: 1px; border-radius: var(--r); }
+.option > span b { font-weight: 600; }
+.option > span .prix { font-weight: 600; }
+.option input:checked + span { border-color: var(--rouge); background: #fbf5f6; box-shadow: inset 0 0 0 1px var(--rouge); }
+.option input:focus-visible + span { outline: 2px solid var(--rouge); }
+.pastilles-choix .option > span { border-radius: 4px; font-weight: 500; }
+.saisie, .zone { border-width: 1px; border-radius: var(--r); }
+.saisie:focus, .zone:focus { box-shadow: inset 0 0 0 1px var(--rouge); }
+.quantite { background: var(--creme); border-radius: 4px; }
+.quantite button { font-weight: 500; }
+.quantite output { font-weight: 600; }
+
+/* ---------- Panier ---------- */
+.panier-boite { background: var(--creme); }
+.panier-tete { background: var(--vin); }
+.panier-tete h2 { font-weight: 500; text-transform: none; letter-spacing: 0; }
+.ligne { box-shadow: none; border: 1px solid var(--trait); border-radius: var(--r); }
+.ligne-img { background: none; }
+.ligne-nom { font-weight: 500; font-size: .95rem; }
+.ligne-prix { font-weight: 600; }
+.commande, .suggestions { border: 1px solid var(--trait); border-radius: var(--r); }
+.commande h3, .suggestions h3 { font-weight: 600; }
+.etape-panier, .commande .etape-panier { font-weight: 600; }
+.etape-panier span { background: var(--vin); font-weight: 500; }
+.total { font-weight: 500; }
+.total strong { font-family: var(--f-titre); font-weight: 600; letter-spacing: 0; font-variant-numeric: lining-nums; }
+.suggestion { border: 1px solid var(--trait); background: #fff; border-radius: var(--r); }
+.suggestion b { font-weight: 500; }
+@media (hover: hover) { .suggestion:hover { border-color: var(--rouge); } }
+.ligne .passer-menu { background: #fff; border: 1px dashed var(--or); }
+.passer-menu-choix button { border-width: 1px; border-radius: 4px; font-weight: 500; }
+.reprise { border: 1px solid var(--or); box-shadow: none; border-radius: var(--r); }
+.reprise-img { background: none; }
+.reprise-texte b { font-weight: 500; }
+.toast { font-weight: 400; border-radius: 6px; }
+.toast-action { border-radius: 4px; font-weight: 500; background: var(--or); color: var(--vin-fonce); }
+.envoye strong, .panier-vide strong { font-weight: 500; }
+.envoye > strong, .panier-vide > strong { font-weight: 500; }
+
+/* ---------- Pages légales et page introuvable ---------- */
+.page-legale .entete { background: var(--vin); }
+.page-texte h1, .page-404 h1 { font-weight: 500; }
+.page-texte h2 { font-weight: 600; }
+.page-404 { background: var(--fond-vin); }
+.page-404 .code { font-weight: 500; }
+.apercu-mention { border-left: 0; border: 1px solid var(--trait); }
+.fav-note { font-weight: 400; }
+.envoye strong:first-of-type, .panier-vide strong { font-weight: 500; }
+/* En-tête : opaque, rien ne transparaît dessous pendant le défilement */
+.entete.plein { background: var(--vin-fonce); }

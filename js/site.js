@@ -136,17 +136,13 @@
   }
 
   /* ---------- Diaporama du haut ---------- */
-  function prixBadge(n) {
-    const [e, c] = euros(n).replace(/\s?€/, '').split(',');
-    return `${e}<sup>,${c} €</sup>`;
-  }
-  /* Titre avec la fin mise en valeur en jaune (champ « accent », sinon le dernier mot) */
+  /* Titre avec la fin mise en valeur (champ « accent », sinon le dernier mot) */
   function titreDiapo(d) {
     const accent = d.accent && d.titre.endsWith(d.accent) ? d.accent : d.titre.split(' ').pop();
     const debut = d.titre.slice(0, d.titre.length - accent.length).trim();
     return `${debut ? echap(debut) + ' ' : ''}<span class="accent">${echap(accent)}</span>`;
   }
-  /* Grand bandeau rouge : la barre jaune du point actif sert de minuteur (fin de l'animation = plat suivant) */
+  /* Grand bandeau du haut : le trait du point actif sert de minuteur (fin de l'animation = plat suivant) */
   function rendreDiapos() {
     const diapos = T.diaporama.filter(d => parId[d.id]);
     $('[data-diapos]').innerHTML = diapos.map((d, i) => {
@@ -156,12 +152,14 @@
           <span class="diapo-sur">${echap(d.surtitre)}</span>
           <h2>${titreDiapo(d)}</h2>
           <p>${echap(d.texte)}</p>
-          <button class="btn btn-faim btn-hero" type="button" data-plat="${p.id}" data-formule="${d.formule}"${i ? ' tabindex="-1"' : ''}>Commander</button>
+          <div class="diapo-action">
+            <button class="btn btn-faim btn-hero" type="button" data-plat="${p.id}" data-formule="${d.formule}"${i ? ' tabindex="-1"' : ''}>Commander</button>
+            <span class="diapo-prix">${euros(prixDe(p, d.formule))}${d.formule === 'menu' ? ` <small>${echap(F.court)}</small>` : ''}</span>
+          </div>
         </div>
         <div class="diapo-visuel">
           <span class="soleil" aria-hidden="true"></span>
           ${detour(d.photo || detourPlat(p), { alt: p.nom, lazy: i > 0, sizes: '(min-width: 768px) 560px, 278px' })}
-          <div class="badge-prix"><small>${d.formule === 'menu' ? 'Avec frites' : 'Seulement'}</small><strong>${prixBadge(prixDe(p, d.formule))}</strong></div>
         </div>
       </div>`;
     }).join('');
