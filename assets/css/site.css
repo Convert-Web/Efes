@@ -1325,3 +1325,55 @@ select.saisie {
 .page-404 h1 { font-size: clamp(1.7rem, 6vw, 2.5rem); text-wrap: balance; }
 /* Bières : cadre blanc comme les autres cartes (il restait en crème) */
 .bieres-boite { background: var(--blanc); border-color: var(--trait); }
+
+/* =====================================================================
+   UN PEU PLUS DISTINGUÉ, AVEC SON ÂME (25/12/2026)
+   Même modèle fast-food. Touches légères : velours plus profond et
+   carreaux plus discrets, prix du haut sur un cachet rond doré au lieu
+   de la pastille dentelée, boutons « Ajouter » bordeaux très foncé.
+   L'âme : lettres usées comme une carte imprimée sur les grands titres,
+   petites notes écrites à la main (« ↳ ») sous les rayons, « Maison »
+   écrit à la main sur l'encart de l'assiette Efes.
+   ===================================================================== */
+:root {
+  --velours: radial-gradient(130% 100% at 70% 20%, #93223f 0%, #6f1430 45%, #430a19 100%);
+  --carreaux: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e6bc63' stroke-opacity='.08' stroke-width='1.4'%3E%3Cpath d='M0 48C18 40 30 30 48 0C66 30 78 40 96 48C78 56 66 66 48 96C30 66 18 56 0 48Z'/%3E%3Cpath d='M48 22c6 8 12 14 22 26c-10 12-16 18-22 26c-6-8-12-14-22-26c10-12 16-18 22-26Z'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='3' fill='%23e6bc63' fill-opacity='.1'/%3E%3C/svg%3E");
+  --encre: #2a0c15;
+}
+.entete.plein { background: rgba(72, 11, 28, .97); }
+
+/* Lettres usées, comme sur une carte imprimée : usure adoucie (un second calque laisse
+   transparaître la lettre à moitié dans les manques), pour rester lisible et propre */
+.diapo h2, .titre-carte, .carte-efes h2, .rayon-titre, .duo-titre, .faq-tete h2, .bandeau-jaune .bj-texte h2 {
+  -webkit-mask-image: url('../img/usure.webp'), linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5));
+  mask-image: url('../img/usure.webp'), linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5));
+  -webkit-mask-size: 200px, auto; mask-size: 200px, auto;
+  -webkit-mask-composite: source-over; mask-composite: add;
+}
+
+/* Prix du haut : un cachet rond doré, avec un filet, au lieu de la pastille dentelée */
+.badge-prix::before {
+  clip-path: none; border-radius: 50%; background: var(--or);
+  box-shadow: inset 0 0 0 5px var(--or), inset 0 0 0 6.5px rgba(92, 15, 36, .45);
+}
+@media (min-width: 768px) { .badge-prix::before { box-shadow: inset 0 0 0 8px var(--or), inset 0 0 0 10px rgba(92, 15, 36, .45); } }
+.badge-prix { rotate: -8deg; }
+.badge-prix small { font-family: var(--f-script); font-weight: 400; font-size: .95rem; line-height: 1; margin-bottom: 2px; }
+@media (min-width: 768px) { .badge-prix small { font-size: 1.15rem; } }
+.badge-prix strong { font-family: var(--f-titre); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+
+/* Notes écrites à la main sous chaque rayon de la carte */
+.rayon-accroche { font-family: var(--f-script); color: var(--noir); font-size: 1.12rem; line-height: 1.4; margin: 0 0 8px; }
+.rayon-accroche::before { content: '↳ '; font-family: var(--f); color: var(--rouge); }
+@media (min-width: 768px) { .rayon-accroche { font-size: 1.22rem; } }
+
+/* « Maison » écrit à la main sur l'encart, au lieu de l'autocollant jaune */
+.sticker {
+  top: 12px; right: 14px; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  font-family: var(--f-script); font-weight: 400; font-size: 1.3rem; color: var(--rouge); transform: rotate(-8deg);
+}
+
+/* Boutons « Ajouter » : bordeaux très foncé plutôt que noir */
+.btn-ajouter { background: var(--encre); border-color: var(--encre); }
+@media (min-width: 768px) { .btn-ajouter { background: var(--blanc); color: var(--encre); border-color: var(--encre); } .fav .btn-ajouter { background: var(--encre); color: var(--blanc); } }
+@media (hover: hover) { .plat:hover .btn-ajouter, .btn-ajouter:focus-visible { background: var(--encre); color: var(--blanc); } }
