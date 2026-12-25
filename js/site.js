@@ -101,7 +101,7 @@
     const s = statut();
     $$('[data-statut]').forEach(el => { el.textContent = texteStatut(s); el.classList.toggle('ouvert', s.ouvert); el.classList.toggle('ferme', !s.ouvert); });
     const delai = R.delaiPreparation || 20;
-    $$('[data-delai]').forEach(el => { el.textContent = s.ouvert && statutPermetImmediat(s, delai) ? `Prêt en ~${delai} min` : 'Précommande'; });
+    $$('[data-delai]').forEach(el => { el.textContent = s.ouvert && statutPermetImmediat(s, delai) ? `Prêt en ~${delai} min` : 'Commandez à l’avance'; });
     return s;
   }
 
@@ -465,10 +465,7 @@
           <legend>Boisson du menu</legend>
           <div class="pastilles-choix">${T.boissonsMenu.map((b, i) => `<label class="option"><input type="radio" name="boisson" value="${echap(b)}"${i === 0 ? ' checked' : ''}><span>${echap(b)}</span></label>`).join('')}</div>
         </fieldset>` : ''}` : ''}
-        ${p.option && OPTIONS[p.option] ? `<fieldset class="champ">
-          <legend>${echap(OPTIONS[p.option].titre)}</legend>
-          <div class="pastilles-choix">${OPTIONS[p.option].liste.map((b, i) => `<label class="option"><input type="radio" name="option" value="${echap(b)}"${i === 0 ? ' checked' : ''}><span>${echap(b)}</span></label>`).join('')}</div>
-        </fieldset>` : ''}
+        ${p.option && OPTIONS[p.option] ? blocOption(OPTIONS[p.option]) : ''}
         ${suppsDe(p).length ? `<fieldset class="champ">
           <legend>Suppléments <small>(facultatif)</small></legend>
           <div class="pastilles-choix">${suppsDe(p).map(x => `<label class="option"><input type="checkbox" name="supp" value="${x.id}"><span>${echap(majuscule(x.nom.replace(/^Supplément /, '')))} <small class="prix">+ ${euros(x.prix)}</small></span></label>`).join('')}</div>
@@ -489,6 +486,55 @@
     ouvrirDialog(fiche);
   }
 
+  /* Liste de choix de la fiche. Sans « max » : boutons à choix unique (le premier est choisi).
+     Avec « max » (ex. sauces) : jusqu'à max choix, rien de choisi d'avance, un bouton « sans »,
+     et une phrase sous les boutons qui dit où on en est. */
+  const choixMultiple = o => (o && o.max > 1 ? o : null);
+  function blocOption(o) {
+    if (!choixMultiple(o)) return `<fieldset class="champ">
+          <legend>${echap(o.titre)}</legend>
+          <div class="pastilles-choix">${o.liste.map((b, i) => `<label class="option"><input type="radio" name="option" value="${echap(b)}"${i === 0 ? ' checked' : ''}><span>${echap(b)}</span></label>`).join('')}</div>
+        </fieldset>`;
+    return `<fieldset class="champ choix-multiple" data-choix-max="${o.max}" aria-describedby="aide-choix">
+          <legend>${echap(o.titre)} <small>(${o.max} maximum)</small></legend>
+          <div class="pastilles-choix">${o.liste.map(b => `<label class="option"><input type="checkbox" name="option" value="${echap(b)}"><span>${echap(b)}</span></label>`).join('')}${o.sans ? `<label class="option option-sans"><input type="checkbox" name="option-sans" value="1"><span>${echap(o.sans)}</span></label>` : ''}</div>
+          <p class="aide-choix" id="aide-choix" aria-live="polite">${echap((o.aides || {}).zero || '')}</p>
+        </fieldset>`;
+  }
+  function valeurOption(f) {
+    const o = OPTIONS[ficheProduit.option];
+    if (choixMultiple(o) && f.querySelector('input[name="option-sans"]:checked')) return o.sans;
+    return $$('input[name="option"]:checked', f).map(c => c.value).join(', ');
+  }
+  /* Règle du maximum : un choix de trop est refusé tout de suite, avec une phrase qui dit quoi faire */
+  function regleChoix(fs, touche) {
+    const o = OPTIONS[ficheProduit.option], aides = o.aides || {};
+    const max = Number(fs.dataset.choixMax), sans = $('input[name="option-sans"]', fs), boites = $$('input[name="option"]', fs);
+    let trop = false;
+    if (touche && touche === sans && sans.checked) boites.forEach(b => { b.checked = false; });
+    else if (touche && touche.name === 'option' && touche.checked) {
+      if (sans) sans.checked = false;
+      if (boites.filter(b => b.checked).length > max) { touche.checked = false; trop = true; }
+    }
+    const n = boites.filter(b => b.checked).length, sansCoche = !!(sans && sans.checked);
+    boites.forEach(b => b.closest('.option').classList.toggle('complet', n >= max && !b.checked));
+    if (n || sansCoche) fs.classList.remove('invalide');
+    const aide = $('.aide-choix', fs);
+    aide.textContent = trop ? aides.trop : sansCoche ? aides.sans : n >= max ? aides.max : n === 1 ? aides.une : aides.zero;
+    aide.classList.toggle('alerte', trop);
+    return trop;
+  }
+  /* Avant d'ajouter : un choix multiple demande au moins une réponse (une sauce, ou « sans ») */
+  function choixManquant() {
+    const fs = $('[data-choix-max]', ficheForm);
+    if (!fs || $$('input:checked', fs).length) return null;
+    fs.classList.add('invalide');
+    const aide = $('.aide-choix', fs);
+    aide.textContent = (OPTIONS[ficheProduit.option].aides || {}).oubli || '';
+    aide.classList.add('alerte');
+    return fs;
+  }
+
   function lireFiche() {
     const f = ficheForm;
     const formule = (f.querySelector('input[name="formule"]:checked') || {}).value || 'seul';
@@ -497,7 +543,7 @@
       formule,
       boisson: formule === 'menu' ? (f.querySelector('input[name="boisson"]:checked') || {}).value || '' : '',
       base: val('base'), viandes: val('viandes'), note: val('note'),
-      option: (f.querySelector('input[name="option"]:checked') || {}).value || '',
+      option: valeurOption(f),
       supp: $$('input[name="supp"]:checked', f).map(c => c.value),
       qte: Number(f.querySelector('output[name="qte"]').textContent) || 1,
     };
@@ -512,7 +558,11 @@
     $('[data-qte="1"]', ficheForm).disabled = o.qte >= QTE_MAX;
   }
 
-  ficheForm.addEventListener('change', majFiche);
+  ficheForm.addEventListener('change', e => {
+    const fs = e.target.closest('[data-choix-max]');
+    if (fs) regleChoix(fs, e.target);
+    majFiche();
+  });
   ficheForm.addEventListener('click', e => {
     const b = e.target.closest('[data-qte]');
     if (b) {
@@ -537,6 +587,12 @@
 
   ficheForm.addEventListener('submit', e => {
     e.preventDefault();
+    const manque = choixManquant();
+    if (manque) {
+      manque.scrollIntoView({ block: 'center', behavior: mouvementReduit ? 'auto' : 'smooth' });
+      $('input', manque).focus({ preventScroll: true });
+      return;
+    }
     const obligatoires = $$('[required]', ficheForm);
     const invalides = obligatoires.filter(c => !verifierChamp(c, c.value.trim().length > 0));
     if (invalides.length) { invalides[0].focus(); return; }
@@ -620,13 +676,29 @@
   })();
 
   /* ---------- Panier ---------- */
-  let panier = lire(CLE_PANIER, []).filter(l => parId[l.id]);
+  const cleLigne = (id, o) => [id, o.formule, o.boisson, o.base, o.viandes, o.option || '', (o.supp || []).join('+'), o.note].join('|');
+  const ligneVide = { formule: 'seul', boisson: '', base: '', viandes: '', option: '', supp: [], note: '', qte: 1 };
+  /* Panier gardé dans le navigateur : relu avec prudence (ancienne version du site, plat retiré
+     de la carte, donnée abîmée). Une ligne douteuse est réparée ou écartée, le site ne casse jamais. */
+  const texteSur = v => (typeof v === 'string' ? v.slice(0, 140) : '');
+  function ligneSure(l) {
+    if (!l || typeof l !== 'object' || !parId[l.id]) return null;
+    const o = {
+      id: l.id,
+      formule: l.formule === 'menu' && parId[l.id].menu ? 'menu' : 'seul',
+      boisson: texteSur(l.boisson), base: texteSur(l.base), viandes: texteSur(l.viandes), option: texteSur(l.option),
+      supp: Array.isArray(l.supp) ? l.supp.filter(x => typeof x === 'string') : [],
+      note: texteSur(l.note),
+      qte: Math.min(QTE_MAX, Math.max(1, Math.floor(Number(l.qte)) || 1)),
+    };
+    o.k = cleLigne(o.id, o);
+    return o;
+  }
+  const lignesSures = v => (Array.isArray(v) ? v.map(ligneSure).filter(Boolean) : []);
+  let panier = lignesSures(lire(CLE_PANIER, []));
   let commandeEnvoyee = false;
   let dernierRecap = { retrait: '', texte: '' };
   let panierOuvertA = Date.now();
-
-  const cleLigne = (id, o) => [id, o.formule, o.boisson, o.base, o.viandes, o.option || '', (o.supp || []).join('+'), o.note].join('|');
-  const ligneVide = { formule: 'seul', boisson: '', base: '', viandes: '', option: '', supp: [], note: '', qte: 1 };
   function ajouterAuPanier(id, o) {
     const k = cleLigne(id, o);
     const existante = panier.find(l => l.k === k);
@@ -682,7 +754,11 @@
     const p = parId[l.id];
     if (l.formule === 'menu') d.push(`${F.menu}${l.boisson ? ' · ' + l.boisson : ''}`);
     else if (p.menu && T.boissonsMenu.length === 0) d.push(F.seul);
-    if (l.option) d.push(`${(OPTIONS[p.option] || {}).etiquette || 'Choix'} : ${l.option}`);
+    if (l.option) {
+      const o = OPTIONS[p.option] || {};
+      if (o.sans && l.option === o.sans) d.push(o.sans);
+      else d.push(`${(o.etiquettes && l.option.includes(', ') ? o.etiquettes : o.etiquette) || 'Choix'} : ${l.option}`);
+    }
     (l.supp || []).forEach(id => { const x = SUPPS.find(y => y.id === id); if (x) d.push(x.nom); });
     if (l.base) d.push('Base : ' + l.base);
     if (l.viandes) d.push('Viande : ' + l.viandes);
@@ -691,7 +767,8 @@
   }
 
   /* Le prénom est retenu d'une fois sur l'autre ; l'heure et le mot pour la cuisine seulement pour la commande en cours (3 h) */
-  const brouillon = { nom: '', retrait: '', remarque: '', ...lire('efes.client.v1', {}) };
+  const brouillonLu = lire('efes.client.v1', {}) || {};
+  const brouillon = { nom: texteSur(brouillonLu.nom), retrait: texteSur(brouillonLu.retrait), remarque: texteSur(brouillonLu.remarque), date: Number(brouillonLu.date) || 0 };
   if (!(Date.now() - brouillon.date < 3 * 3600 * 1000)) brouillon.retrait = brouillon.remarque = '';
   const garderBrouillon = () => { brouillon.date = Date.now(); ecrire('efes.client.v1', brouillon); };
 
@@ -850,8 +927,8 @@
   const CLE_DERNIERE = 'efes.derniere-commande.v1';
   const derniereCommande = () => {
     const d = lire(CLE_DERNIERE, null);
-    if (!d || !Array.isArray(d.lignes)) return null;
-    const lignes = d.lignes.filter(l => parId[l.id] && l.qte > 0);
+    if (!d || typeof d !== 'object') return null;
+    const lignes = lignesSures(d.lignes);
     return lignes.length ? { date: d.date, lignes } : null;
   };
   function blocReprise(ou) {

@@ -81,7 +81,11 @@
     recomposerEmails();
     document.querySelectorAll('[data-annee]').forEach(el => { el.textContent = new Date().getFullYear(); });
     const c = lire();
-    // Pas de mesure configurée = aucun traceur = rien à demander au visiteur
+    // Pas de mesure configurée = aucun traceur = rien à demander au visiteur,
+    // donc pas de lien « Gérer les cookies » dans le bas de page (il ne servirait à rien)
+    if (!(R.analytics && R.analytics.goatcounter)) {
+      document.querySelectorAll('footer [data-gerer-cookies]').forEach(a => { (a.closest('li') || a).hidden = true; });
+    }
     if (!c && R.analytics && R.analytics.goatcounter) afficherBanniere();
     else if (c && c.choix === 'oui') chargerMesure();
   }
