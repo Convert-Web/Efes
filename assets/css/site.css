@@ -1500,3 +1500,6 @@ body { background: var(--blanc); }
 /* Facilité d'abord : « Ajouter » est toujours un bouton plein, sur téléphone comme sur ordinateur */
 @media (min-width: 768px) { .btn-ajouter { background: var(--encre); color: var(--blanc); border-color: var(--encre); } }
 @media (hover: hover) { .plat:hover .btn-ajouter, .btn-ajouter:focus-visible { background: var(--rouge-vif); border-color: var(--rouge-vif); color: var(--blanc); } }
+/* Facilité : un seul bouton par plat. L'œil faisait doublon (« Ajouter » et la photo ouvrent déjà le plat) */
+.btn-oeil { display: none; }
+.plat-actions .btn-ajouter { max-width: 180px; }
