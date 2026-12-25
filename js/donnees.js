@@ -45,9 +45,21 @@ window.EFES = {
   formule: { seul: 'Sans frites', seulDetail: 'Le sandwich seul', menu: 'Avec frites', menuDetail: 'frites', court: 'avec frites' },
   boissonsMenu: [],                   // pas de boisson incluse : le choix n'est pas proposé
 
-  /* Listes de choix (un seul choix, obligatoire) */
+  /* Listes de choix. Sans « max » : un seul choix, obligatoire.
+     Avec « max » : jusqu'à max choix (cases à cocher), plus un bouton « sans » ; « aides » = phrases affichées sous les boutons. */
   options: {
-    sauces: { titre: 'Votre sauce', etiquette: 'Sauce', liste: ['Sauce blanche', 'Harissa', 'Ketchup', 'Mayonnaise', 'Moutarde', 'Samouraï', 'Algérienne', 'Barbecue'] },
+    sauces: {
+      titre: 'Vos sauces', etiquette: 'Sauce', etiquettes: 'Sauces', max: 2, sans: 'Sans sauce',
+      liste: ['Sauce blanche', 'Harissa', 'Ketchup', 'Mayonnaise', 'Moutarde', 'Samouraï', 'Algérienne', 'Barbecue'],
+      aides: {
+        zero: 'Touchez 1 ou 2 sauces.',
+        une: '1 sauce choisie. Vous pouvez en ajouter une autre.',
+        max: '2 sauces choisies : c’est le maximum.',
+        trop: '2 sauces maximum. Touchez une sauce choisie pour l’enlever, puis choisissez l’autre.',
+        sans: 'Sans sauce, c’est noté.',
+        oubli: 'Choisissez 1 ou 2 sauces, ou « Sans sauce ».',
+      },
+    },
     boissons: { titre: 'Votre boisson', etiquette: 'Boisson', liste: ['Coca-Cola Light', 'Coca Zero', 'Coca Cherry', 'Orangina', 'Oasis Tropical', 'Oasis Orange', 'Ice-Tea Pêche', 'Fanta Orange', 'Fanta Citron', 'Minute Maid Orange', 'Minute Maid Pomme', 'Gini', 'Sprite', 'Perrier', 'Ayran', 'Cristaline (50 cl)'] },
   },
   /* Suppléments proposés sur les sandwichs */
@@ -58,8 +70,8 @@ window.EFES = {
 
   /* ---------- Catégories (ordre d'affichage) ---------- */
   categories: [
-    { id: 'assiettes',       nom: 'Assiettes',          photo: 'p:assiette-mixte', accroche: 'Salade, tomates, oignons, frites et blé cassé, avec la sauce de votre choix.' },
-    { id: 'sandwichs',       nom: 'Sandwichs',          photo: 'p:kebab',          accroche: 'Avec ou sans frites, sauce au choix.', supplements: true },
+    { id: 'assiettes',       nom: 'Assiettes',          photo: 'p:assiette-mixte', accroche: 'Salade, tomates, oignons, frites et blé cassé, et jusqu’à 2 sauces au choix.' },
+    { id: 'sandwichs',       nom: 'Sandwichs',          photo: 'p:kebab',          accroche: 'Avec ou sans frites, jusqu’à 2 sauces au choix.', supplements: true },
     { id: 'salades-pizzas',  nom: 'Salades et pizzas',  photo: 'p:pizza-turque',   accroche: 'La pizza turque et la salade composée.' },
     { id: 'accompagnements', nom: 'Accompagnements',    photo: 'frites',           accroche: 'À ajouter à votre commande.' },
     { id: 'desserts',        nom: 'Desserts',           photo: 'p:baklava',       accroche: 'Pour finir en douceur.' },
@@ -120,7 +132,7 @@ window.EFES = {
   /* Grand bandeau du haut */
   diaporama: [
     { id: 'assiette-efes', formule: 'seul', surtitre: 'La spécialité de la maison', titre: 'Assiette Efes',          accent: 'Efes',   texte: 'Brochettes poulet, agneau et adana, avec döner. Salade, frites et blé cassé.' },
-    { id: 'doner',         formule: 'menu', surtitre: 'Le grand classique',         titre: 'Sandwich Döner kebab',   accent: 'Döner kebab', texte: 'Döner veau et dinde, salade, tomates, oignons. Avec frites et la sauce de votre choix.' },
+    { id: 'doner',         formule: 'menu', surtitre: 'Le grand classique',         titre: 'Sandwich Döner kebab',   accent: 'Döner kebab', texte: 'Döner veau et dinde, salade, tomates, oignons. Avec frites et jusqu’à 2 sauces au choix.' },
     { id: 'pizza-turque',  formule: 'seul', surtitre: 'Pâte fine et épices',        titre: 'Pizza turque',           accent: 'Pizza turque', texte: 'Nature, ou garnie de döner et de frites.' },
     { id: 'assiette-mixte',formule: 'seul', photo: 'p:assiette-mixte', surtitre: 'Pour les grosses faims',     titre: 'Assiette Mixte',         accent: 'Mixte',  texte: 'Brochette de poulet, merguez, côtelette d’agneau et döner.' },
   ],

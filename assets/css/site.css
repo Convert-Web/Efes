@@ -1530,3 +1530,13 @@ body { background: var(--blanc); }
 .apercu-mention { border-left: 0; background: var(--creme); border: 1px solid var(--creme-2); }
 /* Phrase d'aide de la carte : pas un mot tout seul sur la dernière ligne */
 .carte-tete p, .etapes p { text-wrap: balance; }
+
+/* Sauces : jusqu'à 2 (25/12/2026). Une sauce choisie est pleine, en bleu nuit, pour se voir d'un coup d'œil ;
+   quand 2 sont choisies, les autres pâlissent ; la phrase dessous dit où on en est et ce qu'il faut faire. */
+.choix-multiple .option input:checked + span { background: var(--rouge); border-color: var(--rouge); color: var(--blanc); }
+.choix-multiple .option.complet > span { color: #5d6474; background: #f4f6f9; border-color: #e6e9ef; }
+.choix-multiple .option-sans > span { border-style: dashed; }
+.choix-multiple .option-sans input:checked + span { border-style: solid; }
+.aide-choix { margin: 10px 0 0; font-size: .88rem; font-weight: 600; color: var(--gris); }
+.aide-choix.alerte { color: #b3261e; }
+.aide-choix.alerte { background: #fdf0ef; border: 0; border-radius: 12px; padding: 10px 12px; color: #b3261e; }
