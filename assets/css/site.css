@@ -1377,3 +1377,126 @@ select.saisie {
 .btn-ajouter { background: var(--encre); border-color: var(--encre); }
 @media (min-width: 768px) { .btn-ajouter { background: var(--blanc); color: var(--encre); border-color: var(--encre); } .fav .btn-ajouter { background: var(--encre); color: var(--blanc); } }
 @media (hover: hover) { .plat:hover .btn-ajouter, .btn-ajouter:focus-visible { background: var(--encre); color: var(--blanc); } }
+
+/* =====================================================================
+   ÉTÉ : COOL, CHIC, DANS L'ESPRIT JUMEAUX FACTORY (25/12/2026)
+   Demande de Wissam : « un truc cool, chic mais summer », bleu foncé et
+   blanc, des touches de doré (doré soleil, pas « royauté »), un peu de
+   bordeaux, dans le thème de Grill House (Jumeaux Factory).
+   Titres en capitales condensées (Bebas Neue, comme Jumeaux) avec les
+   lettres usées, écriture à la main gardée, fonds blancs, disque jaune
+   soleil, prix sur pastilles bordeaux.
+   ===================================================================== */
+@font-face { font-family: 'Bebas Neue'; src: url('../fonts/bebas-neue-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root {
+  --f-titre: 'Bebas Neue', 'Arial Narrow', var(--f);
+  --or: #efc25b; --or-clair: #f7dc98; --jaune: #f4c34f; --jaune-fonce: #e0a92e;
+  --bordeaux: #8f1d3c;
+  --creme: #f3f5f8; --creme-2: #e9edf3;
+}
+body { background: var(--blanc); }
+.carte, .faq { background: var(--creme); }
+.etapes { background: var(--blanc); }
+.fond-creme { background: var(--creme); }
+
+/* Tous les titres : capitales condensées, sans gras inventé */
+.logo-nom, .logo-le, .diapo h2, .titre-carte, .duo-titre, .faq-tete h2, .etapes-titre, .offre h3, .plat h3,
+.fiche-corps h2, .panier-tete h2, .bandeau-jaune .bj-texte h2, .carte-efes h2, .ce-nom, .ce-horaires,
+.bieres-tete h2, .rayon-titre, .envoye strong:first-of-type, .panier-vide strong, .page-404 h1, .page-texte h1,
+.vide strong, .badge-prix strong, .page-404 .code {
+  font-family: var(--f-titre); font-weight: 400; letter-spacing: .015em; text-transform: none; font-synthesis: none;
+}
+
+/* Logo : « RESTAURANT » en capitales simples, « Efes » écrit à la main, doré soleil */
+.logo-le { color: var(--blanc); font-size: .74em; letter-spacing: .14em; }
+.logo-mot { color: var(--or); }
+
+/* Haut de page */
+.diapo h2 { font-size: clamp(3.3rem, 15.5vw, 4.1rem); line-height: .9; letter-spacing: .01em; text-shadow: none; }
+@media (min-width: 768px) { .diapo h1, .diapo h2 { font-size: clamp(4.2rem, 8vw, 6.6rem); } }
+.diapo h2 .accent {
+  font-family: inherit; color: var(--or); padding: 0 0 .1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14C50 6 120 3 197 9' fill='none' stroke='%23efc25b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% .16em no-repeat;
+}
+.diapo-sur { color: var(--or-clair); }
+.hero .soleil { background: var(--jaune); }
+/* Prix du haut : pastille ronde bordeaux, texte blanc */
+.badge-prix { color: var(--blanc); rotate: -8deg; }
+.badge-prix::before { background: var(--bordeaux); box-shadow: inset 0 0 0 4px var(--bordeaux), inset 0 0 0 5.5px rgba(255, 255, 255, .55); }
+@media (min-width: 768px) { .badge-prix::before { box-shadow: inset 0 0 0 7px var(--bordeaux), inset 0 0 0 9px rgba(255, 255, 255, .55); } }
+.badge-prix small, .badge-prix strong { color: var(--blanc); }
+.badge-prix strong { font-size: 1.75rem; line-height: .9; letter-spacing: .01em; }
+@media (min-width: 768px) { .badge-prix strong { font-size: 2.5rem; } }
+
+/* Titres de la page : bleu nuit, l'écriture à la main en bordeaux */
+.titre-carte { color: var(--rouge); font-size: 3.4rem; line-height: .95; letter-spacing: .02em; }
+.titre-carte em { color: var(--bordeaux); font-size: .66em; letter-spacing: 0; margin-right: .08em; }
+@media (min-width: 768px) { .titre-carte { font-size: clamp(3.8rem, 6vw, 4.8rem); } }
+.duo-titre, .faq-tete h2 { color: var(--rouge); font-size: 2.5rem; line-height: .95; letter-spacing: .03em; }
+@media (min-width: 768px) { .duo-titre, .faq-tete h2 { font-size: 2.8rem; } }
+.etapes-titre { color: var(--rouge); font-size: 1.9rem; letter-spacing: .03em; }
+.rayon-titre { color: var(--rouge); font-size: 2.6rem; letter-spacing: .02em; }
+@media (min-width: 1024px) { .rayon-titre { font-size: 3.2rem; } }
+.rayon-accroche { color: var(--rouge-fonce); }
+.rayon-accroche::before { color: var(--bordeaux); }
+.sticker { color: var(--bordeaux); }
+
+/* Encarts du haut */
+.offre h3 { font-size: 1.9rem; line-height: .95; letter-spacing: .02em; color: var(--rouge); }
+.offre-rouge h3 { color: var(--blanc); }
+@media (min-width: 768px) { .offre h3 { font-size: 2.2rem; } }
+.offre-rond-jaune { background: #fbe7b0; }
+
+/* Fiches de la carte : nom en capitales bleu nuit, prix sur pastille bordeaux */
+.plat h3 { color: var(--rouge); font-size: 1.45rem; line-height: 1; letter-spacing: .02em; }
+.plat-prix strong {
+  display: inline-block; background: var(--bordeaux); color: var(--blanc); border-radius: 10px; padding: 3px 11px 2px;
+  font-size: 1.05rem; transform: rotate(-2deg); box-shadow: 0 6px 12px -8px rgba(60, 8, 22, .8);
+}
+.fiche-corps h2 { color: var(--rouge); font-size: 2.3rem; line-height: .95; }
+.panier-tete h2 { font-size: 1.9rem; }
+.envoye > strong, .panier-vide > strong { font-size: 2.2rem; }
+
+/* « Nos assiettes » : bleu nuit, titres blancs, touches de doré */
+.carte-efes h2 { font-size: 3.5rem; color: var(--blanc); letter-spacing: .02em; text-transform: none; }
+@media (min-width: 900px) { .carte-efes h2 { font-size: 4.6rem; } }
+.ce-nom { font-size: 1.32rem; line-height: 1.05; letter-spacing: .02em; }
+.ce-nom small { letter-spacing: 0; }
+.ce-horaires { font-size: 2.2rem; line-height: 1; }
+.carte-efes::before, .carte-efes::after { display: none; }
+
+/* Bandeau « Commander » et bas de page */
+.bandeau-jaune .bj-texte h2 { color: var(--blanc); font-size: 2.6rem; line-height: .95; letter-spacing: .02em; }
+.bieres-tete h2 { color: var(--rouge); font-size: 2rem; }
+.page-texte h1 { font-size: clamp(2.4rem, 8vw, 3.4rem); line-height: 1; }
+.page-404 h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1; }
+
+/* Été (suite) : plus de blanc. « Nos assiettes » passe en clair ; le bas de page
+   (bandeau Commander + pied) forme une seule zone bleu nuit. */
+.diapo h2, .titre-carte, .carte-efes h2, .rayon-titre, .duo-titre, .faq-tete h2, .bandeau-jaune .bj-texte h2 {
+  -webkit-mask-image: url('../img/usure.webp'), linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6));
+  mask-image: url('../img/usure.webp'), linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6));
+  -webkit-mask-size: 250px, auto; mask-size: 250px, auto;
+}
+.carte-efes { background: var(--blanc); color: var(--rouge-fonce); border-top: 1px solid var(--creme-2); }
+.carte-efes h2 { color: var(--rouge); }
+.ce-sur { color: var(--bordeaux); }
+.ce-intro { color: var(--gris); }
+.ce-sauces li { border-color: rgba(16, 26, 51, .22); color: var(--rouge-fonce); }
+.ce-liste button { color: var(--rouge-fonce); border-bottom-color: var(--creme-2); }
+.ce-nom small { color: var(--gris); }
+.ce-liste i { border-bottom-color: rgba(224, 169, 46, .7); }
+.ce-liste b { color: var(--bordeaux); }
+@media (hover: hover) { .ce-liste button:hover { background: var(--creme); } }
+.ce-liste button:focus-visible { outline-color: var(--rouge); }
+@media (min-width: 900px) {
+  .ce-visuel img { filter: drop-shadow(0 26px 22px rgba(6, 12, 28, .3)); }
+  .ce-horaires { color: var(--rouge); }
+}
+/* Carte « Adresse et horaires » : bleu nuit au lieu du brun */
+.infos-carte { background: #0b1328; }
+.infos-carte > img { opacity: .2; }
+.pied-noir { background: #070d1c; }
+/* Facilité d'abord : « Ajouter » est toujours un bouton plein, sur téléphone comme sur ordinateur */
+@media (min-width: 768px) { .btn-ajouter { background: var(--encre); color: var(--blanc); border-color: var(--encre); } }
+@media (hover: hover) { .plat:hover .btn-ajouter, .btn-ajouter:focus-visible { background: var(--rouge-vif); border-color: var(--rouge-vif); color: var(--blanc); } }

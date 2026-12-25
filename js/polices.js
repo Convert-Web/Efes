@@ -1,14 +1,13 @@
 /* =====================================================================
-   RESTAURANT EFES · Polices de la carte (titres à empattements et écriture
-   calligraphiée), chargées une fois la page affichée : la page et la photo
-   du haut n'attendent pas ces 70 Ko. En attendant, Georgia prend le relais.
+   RESTAURANT EFES · Écriture à la main (Playball), chargée une fois la page
+   affichée : la page et la photo du haut ne l'attendent pas. Les titres
+   (Bebas Neue) sont déclarés dans la feuille de style.
    ===================================================================== */
 (function () {
   'use strict';
   if (!('fonts' in document) || typeof FontFace !== 'function') return;
   const base = document.querySelector('base') ? '/' : '';
   const polices = [
-    ['Playfair Display', 'assets/fonts/playfair-display-700-900.woff2', { weight: '700 900' }],
     ['Playball', 'assets/fonts/playball-400.woff2', {}],
   ];
   function charger() {
