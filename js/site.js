@@ -620,13 +620,29 @@
   })();
 
   /* ---------- Panier ---------- */
-  let panier = lire(CLE_PANIER, []).filter(l => parId[l.id]);
+  const cleLigne = (id, o) => [id, o.formule, o.boisson, o.base, o.viandes, o.option || '', (o.supp || []).join('+'), o.note].join('|');
+  const ligneVide = { formule: 'seul', boisson: '', base: '', viandes: '', option: '', supp: [], note: '', qte: 1 };
+  /* Panier gardé dans le navigateur : relu avec prudence (ancienne version du site, plat retiré
+     de la carte, donnée abîmée). Une ligne douteuse est réparée ou écartée, le site ne casse jamais. */
+  const texteSur = v => (typeof v === 'string' ? v.slice(0, 140) : '');
+  function ligneSure(l) {
+    if (!l || typeof l !== 'object' || !parId[l.id]) return null;
+    const o = {
+      id: l.id,
+      formule: l.formule === 'menu' && parId[l.id].menu ? 'menu' : 'seul',
+      boisson: texteSur(l.boisson), base: texteSur(l.base), viandes: texteSur(l.viandes), option: texteSur(l.option),
+      supp: Array.isArray(l.supp) ? l.supp.filter(x => typeof x === 'string') : [],
+      note: texteSur(l.note),
+      qte: Math.min(QTE_MAX, Math.max(1, Math.floor(Number(l.qte)) || 1)),
+    };
+    o.k = cleLigne(o.id, o);
+    return o;
+  }
+  const lignesSures = v => (Array.isArray(v) ? v.map(ligneSure).filter(Boolean) : []);
+  let panier = lignesSures(lire(CLE_PANIER, []));
   let commandeEnvoyee = false;
   let dernierRecap = { retrait: '', texte: '' };
   let panierOuvertA = Date.now();
-
-  const cleLigne = (id, o) => [id, o.formule, o.boisson, o.base, o.viandes, o.option || '', (o.supp || []).join('+'), o.note].join('|');
-  const ligneVide = { formule: 'seul', boisson: '', base: '', viandes: '', option: '', supp: [], note: '', qte: 1 };
   function ajouterAuPanier(id, o) {
     const k = cleLigne(id, o);
     const existante = panier.find(l => l.k === k);
@@ -691,7 +707,8 @@
   }
 
   /* Le prénom est retenu d'une fois sur l'autre ; l'heure et le mot pour la cuisine seulement pour la commande en cours (3 h) */
-  const brouillon = { nom: '', retrait: '', remarque: '', ...lire('efes.client.v1', {}) };
+  const brouillonLu = lire('efes.client.v1', {}) || {};
+  const brouillon = { nom: texteSur(brouillonLu.nom), retrait: texteSur(brouillonLu.retrait), remarque: texteSur(brouillonLu.remarque), date: Number(brouillonLu.date) || 0 };
   if (!(Date.now() - brouillon.date < 3 * 3600 * 1000)) brouillon.retrait = brouillon.remarque = '';
   const garderBrouillon = () => { brouillon.date = Date.now(); ecrire('efes.client.v1', brouillon); };
 
@@ -850,8 +867,8 @@
   const CLE_DERNIERE = 'efes.derniere-commande.v1';
   const derniereCommande = () => {
     const d = lire(CLE_DERNIERE, null);
-    if (!d || !Array.isArray(d.lignes)) return null;
-    const lignes = d.lignes.filter(l => parId[l.id] && l.qte > 0);
+    if (!d || typeof d !== 'object') return null;
+    const lignes = lignesSures(d.lignes);
     return lignes.length ? { date: d.date, lignes } : null;
   };
   function blocReprise(ou) {

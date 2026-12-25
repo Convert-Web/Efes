@@ -1199,7 +1199,7 @@ html.avec-apercu dialog { --haut-securite: env(safe-area-inset-top, 0px); }
 .apercu-mention { background: #fff; border-left: 4px solid var(--rouge); padding: 12px 14px; border-radius: 6px; }
 
 /* =====================================================================
-   Plus « fait main », moins « fait par une IA » (21/12/2026)
+   Plus sobre, plus « fait main » (21/12/2026)
    Ni étincelles, ni halo, ni rayons qui tournent, ni vague décorative,
    ni pastilles partout, ni petites capitales espacées, ni flèche sur
    les boutons. L'écriture manuscrite et les lettres usées restent.
@@ -1379,13 +1379,11 @@ select.saisie {
 @media (hover: hover) { .plat:hover .btn-ajouter, .btn-ajouter:focus-visible { background: var(--encre); color: var(--blanc); } }
 
 /* =====================================================================
-   ÉTÉ : COOL, CHIC, DANS L'ESPRIT JUMEAUX FACTORY (25/12/2026)
-   Demande de Wissam : « un truc cool, chic mais summer », bleu foncé et
-   blanc, des touches de doré (doré soleil, pas « royauté »), un peu de
-   bordeaux, dans le thème de Grill House (Jumeaux Factory).
-   Titres en capitales condensées (Bebas Neue, comme Jumeaux) avec les
-   lettres usées, écriture à la main gardée, fonds blancs, disque jaune
-   soleil, prix sur pastilles bordeaux.
+   ÉTÉ (25/12/2026) : bleu nuit et blanc, touches de doré soleil,
+   un peu de bordeaux.
+   Titres en capitales condensées (Bebas Neue) avec les lettres usées,
+   écriture à la main gardée, fonds blancs, disque jaune soleil,
+   prix sur pastilles bordeaux.
    ===================================================================== */
 @font-face { font-family: 'Bebas Neue'; src: url('../fonts/bebas-neue-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 :root {
@@ -1503,3 +1501,32 @@ body { background: var(--blanc); }
 /* Facilité : un seul bouton par plat. L'œil faisait doublon (« Ajouter » et la photo ouvrent déjà le plat) */
 .btn-oeil { display: none; }
 .plat-actions .btn-ajouter { max-width: 180px; }
+
+/* Relecture (25/12/2026) : sur petit téléphone, le prix « 5,00 € · avec frites 5,50 € » passait
+   sous le bouton « + » des incontournables. Il va maintenant à la ligne dans sa colonne. */
+.fav-texte { grid-template-columns: minmax(0, 1fr); }
+.fav-prix { white-space: normal; }
+
+/* Relecture (25/12/2026) : l'usure des lettres coupait les accents qui dépassent du titre
+   (le É de « Questions fréquentes », le Ö de « Döner » sur ordinateur). Un peu de place en haut,
+   reprise aussitôt par une marge négative : rien ne bouge, l'accent est entier. */
+.diapo h2, .titre-carte, .duo-titre, .faq-tete h2, .bandeau-jaune .bj-texte h2 { padding-top: .25em; margin-top: -.25em; }
+.diapo h2, .titre-carte, .carte-efes h2, .rayon-titre, .duo-titre, .faq-tete h2, .bandeau-jaune .bj-texte h2 { -webkit-mask-clip: no-clip; mask-clip: no-clip; }
+/* Prix « 5,00 € ou 5,50 € avec frites » : un petit espace entre la pastille et le texte (ils se touchaient sur ordinateur) */
+.plat-prix { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; }
+
+/* Relecture (25/12/2026) : sur téléphone, le tableau de la page Confidentialité était coupé à droite
+   (la colonne « Durée » ne se voyait qu'en glissant de côté). Chaque ligne devient un petit bloc lisible. */
+@media (max-width: 640px) {
+  .tableau-defilant { overflow: visible; }
+  .tableau-defilant table { min-width: 0; }
+  .tableau-defilant thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tableau-defilant tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--trait); }
+  .tableau-defilant td { display: block; border: 0; padding: 3px 0; }
+  .tableau-defilant td::before { content: attr(data-label) " : "; font-weight: 700; color: var(--rouge); }
+  .tableau-defilant td:first-child { font-weight: 600; }
+}
+/* Encadré « Site d'aperçu » : un fond gris clair, sans trait de couleur à gauche */
+.apercu-mention { border-left: 0; background: var(--creme); border: 1px solid var(--creme-2); }
+/* Phrase d'aide de la carte : pas un mot tout seul sur la dernière ligne */
+.carte-tete p, .etapes p { text-wrap: balance; }
